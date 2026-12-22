@@ -1,0 +1,21 @@
+# Maven / Java build artifacts
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# IDE / Editor metadata
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Local runtime SQLite database & logs (never commit user data)
+*.db
+*.db-wal
+*.db-shm
+logs/

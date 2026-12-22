@@ -1,0 +1,12 @@
+# TIBEB Bundled UI Assets & Licensing Record
+
+1. Fonts (`src/main/resources/com/tibeb/ui/fonts/`):
+   - `CormorantGaramond-SemiBold.ttf`, `CormorantGaramond-SemiBoldItalic.ttf`: SIL Open Font License 1.1 (OFL-1.1)
+   - `HankenGrotesk-Regular.ttf`, `HankenGrotesk-Medium.ttf`, `HankenGrotesk-SemiBold.ttf`: SIL Open Font License 1.1 (OFL-1.1)
+   - `NotoSansEthiopic-Bold.ttf`: SIL Open Font License 1.1 (OFL-1.1)
+
+2. Geometric Vector Artwork (`HomeArt`, `HomeBackdrop`, `TibebBrandIcon`, `TibebPatternBanner`):
+   - Original Java 2D diamond lattice, vector emerald-and-gold woven trim, mirrored Ethiopian tibeb corner medallions & sawtooth ornaments (terracotta `#A65E3A`), floating gold dust layer, loom wave curves, and Craft Provenance Motion Diagram fallback created specifically for TIBEB (100% offline vector graphics).
+
+3. Background Video Asset (`src/main/resources/videos/`):
+   - `cultural-heritage/tibeb-bg-1080.mp4`: Supplied directly by the project owner via `TIBEB Background Preview.zip` (`1920x1080`, H.264/AVC, `55 s`, muted offline MP4 background). Project owner retains responsibility for third-party distribution rights if distributed externally.
