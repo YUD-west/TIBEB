@@ -51,6 +51,7 @@ public class CataloguePanel extends JPanel implements TibebView {
     final JTable table;
     final JLabel countLabel = new JLabel("Showing 0 products");
     private List<CatalogueItemView> currentRows = List.of();
+    private long searchGeneration;
 
     public CataloguePanel(CatalogueService catalogueService,
                           Consumer<String> statusSink,
@@ -174,13 +175,18 @@ public class CataloguePanel extends JPanel implements TibebView {
 
     @Override
     public void refreshData() {
+        long gen = ++searchGeneration;
+        CatalogueFilter filter = buildFilter();
         AsyncTaskRunner.run(this, "Loading catalogue filters & results",
                 () -> new FilterSnapshot(
                         catalogueService.listActiveCategories(),
                         catalogueService.listSelectableOrigins(),
                         catalogueService.listActiveArtisans(),
-                        catalogueService.search(buildFilter())),
+                        catalogueService.search(filter)),
                 snap -> {
+                    if (gen != searchGeneration) {
+                        return;
+                    }
                     populateFilters(snap);
                     applyRows(snap.rows());
                 },
@@ -199,10 +205,16 @@ public class CataloguePanel extends JPanel implements TibebView {
     }
 
     public void executeSearch() {
+        long gen = ++searchGeneration;
         CatalogueFilter filter = buildFilter();
         AsyncTaskRunner.run(this, "Searching catalogue",
                 () -> catalogueService.search(filter),
-                this::applyRows,
+                rows -> {
+                    if (gen != searchGeneration) {
+                        return;
+                    }
+                    applyRows(rows);
+                },
                 statusSink,
                 null);
     }

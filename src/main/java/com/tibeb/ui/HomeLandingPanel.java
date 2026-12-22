@@ -119,8 +119,9 @@ final class HomeLandingPanel extends JPanel {
             add(c);
         }
         setComponentZOrder(hint, 0);
+        setComponentZOrder(search, 1);
         tabAdmin.setVisible(false);
-        search.setVisible(false);
+        search.setVisible(true);
         hint.setVisible(false);
         videoToggleBtn.setVisible(false);
         videoToggleBtn.addActionListener(e -> {
@@ -146,12 +147,16 @@ final class HomeLandingPanel extends JPanel {
         search.onSubmit(q -> {
             String trimmed = q == null ? "" : q.trim();
             if (!trimmed.isEmpty()) {
-                hint.set(null, null);
+                resetSearch();
                 onSmartSearch.accept(trimmed);
             }
         });
 
-        registerKeyboardAction((ActionEvent e) -> onOpenCard.accept(MainFrame.CARD_CATALOGUE),
+        registerKeyboardAction((ActionEvent e) -> {
+                    search.setVisible(true);
+                    search.expand();
+                    doLayout();
+                },
                 KeyStroke.getKeyStroke(KeyEvent.VK_F, InputEvent.CTRL_DOWN_MASK),
                 JComponent.WHEN_IN_FOCUSED_WINDOW);
 
@@ -178,6 +183,13 @@ final class HomeLandingPanel extends JPanel {
             adminBtn.setText(hasAnyAdmin ? "Admin Sign In" : "First-Run Admin Setup");
             adminBtn.setKind(HomeControls.PillButton.Kind.HDR_GOLD);
         }
+        doLayout();
+        repaint();
+    }
+
+    void resetSearch() {
+        hint.set(null, null);
+        search.reset();
         doLayout();
         repaint();
     }
@@ -375,33 +387,67 @@ final class HomeLandingPanel extends JPanel {
         videoBg.setBounds(0, 0, w, h);
         heroOverlay.setBounds(0, 0, w, h);
         int pad = clamp(20, w * 0.026, 40);
-        boolean wide = w >= 1180;
+        int brandGap = w < 1220 ? 12 : 24;
+        int tabGap = 2;
+        int gap = 10;
 
+        int rightEdge = w - pad;
+        Dimension ad = adminBtn.getPreferredSize();
+        int m = adminBtn.margin();
+        adminBtn.setBounds(rightEdge - ad.width + m, (hdr - 38) / 2 - m, ad.width, ad.height);
+        int right = rightEdge - (ad.width - 2 * m) - gap;
+
+        boolean wide = w >= 1180;
         brand.setShowTag(wide);
+        int tabsW = measureVisibleTabsWidth(tabGap);
+        int leftEnd = pad + brand.getPreferredSize().width + brandGap + tabsW;
+
+        int minExpandedSearch = 160;
+        Dimension pd = pill.getPreferredSize();
+        boolean expandingOrOpen = search.isOpen() || search.currentWidth() > HomeSearchBox.H;
+        boolean showPill = wide && (right - leftEnd) >= (pd.width + gap + (expandingOrOpen ? minExpandedSearch : HomeSearchBox.H) + gap);
+        if (!showPill && wide) {
+            brand.setShowTag(false);
+            leftEnd = pad + brand.getPreferredSize().width + brandGap + tabsW;
+            showPill = (right - leftEnd) >= (pd.width + gap + (expandingOrOpen ? minExpandedSearch : HomeSearchBox.H) + gap);
+        }
+
         brand.setBounds(pad, 0, brand.getPreferredSize().width, hdr);
-        int x = pad + brand.getWidth() + 36;
+        int x = pad + brand.getWidth() + brandGap;
         for (HomeControls.NavTab t : new HomeControls.NavTab[]{tabHome, tabCatalogue, tabStory, tabAdmin}) {
             if (!t.isVisible()) {
                 continue;
             }
             Dimension d = t.getPreferredSize();
             t.setBounds(x, 0, d.width, hdr);
-            x += d.width + 4;
+            x += d.width + tabGap;
         }
 
-        int right = w - pad;
-        Dimension ad = adminBtn.getPreferredSize();
-        int m = adminBtn.margin();
-        adminBtn.setBounds(right - ad.width + m, (hdr - 38) / 2 - m, ad.width, ad.height);
-        right -= ad.width - 2 * m + 12;
-        pill.setVisible(wide);
-        if (wide) {
-            Dimension pd = pill.getPreferredSize();
+        pill.setVisible(showPill);
+        if (showPill) {
             pill.setBounds(right - pd.width, (hdr - pd.height) / 2, pd.width, pd.height);
+            right -= pd.width + gap;
+        } else {
+            pill.setBounds(0, 0, 0, 0);
         }
-        search.setVisible(false);
-        search.setBounds(0, 0, 0, 0);
-        hint.setVisible(false);
+
+        int maxAllowedSearch = Math.max(HomeSearchBox.H, right - x - gap);
+        int desiredExpanded = Math.max(HomeSearchBox.H, Math.min(280, maxAllowedSearch));
+        search.setExpandedWidth(desiredExpanded);
+        int sw = Math.max(HomeSearchBox.H, Math.min(search.currentWidth(), maxAllowedSearch));
+        int sx = Math.max(x + gap, right - sw);
+        search.setVisible(true);
+        search.setBounds(sx, (hdr - HomeSearchBox.H) / 2, sw, HomeSearchBox.H);
+
+        if (hint.hasRoute()) {
+            Dimension hd = hint.getPreferredSize();
+            int hx = Math.max(pad, Math.min(sx + sw - hd.width, w - pad - hd.width));
+            hint.setBounds(hx, hdr + 8, hd.width, hd.height);
+            hint.setVisible(true);
+        } else {
+            hint.setVisible(false);
+            hint.setBounds(0, 0, 0, 0);
+        }
         if (videoToggleBtn.isVisible()) {
             Dimension vd = videoToggleBtn.getPreferredSize();
             int fx = clamp(20, w * 0.026, 40);
@@ -411,6 +457,22 @@ final class HomeLandingPanel extends JPanel {
             videoToggleBtn.setBounds(vx, vy, vd.width, vd.height);
         }
         positionButtons();
+    }
+
+    private int measureVisibleTabsWidth(int tabGap) {
+        int total = 0;
+        int count = 0;
+        for (HomeControls.NavTab t : new HomeControls.NavTab[]{tabHome, tabCatalogue, tabStory, tabAdmin}) {
+            if (!t.isVisible()) {
+                continue;
+            }
+            if (count > 0) {
+                total += tabGap;
+            }
+            total += t.getPreferredSize().width;
+            count++;
+        }
+        return total;
     }
 
     private void positionButtons() {

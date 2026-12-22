@@ -59,6 +59,7 @@ public class ArtisansPanel extends JPanel implements TibebView {
 
     private List<Artisan> currentRows = List.of();
     private Artisan selectedArtisan;
+    private boolean mutationInFlight;
 
     public ArtisansPanel(ArtisanService artisanService,
                          Consumer<String> statusSink,
@@ -225,8 +226,14 @@ public class ArtisansPanel extends JPanel implements TibebView {
         updateButtonStates();
     }
 
+    private void setMutationBusy(boolean busy) {
+        this.mutationInFlight = busy;
+        updateButtonStates();
+    }
+
     private void updateButtonStates() {
-        boolean hasSel = selectedArtisan != null && selectedArtisan.getId() != null;
+        boolean hasSel = !mutationInFlight && selectedArtisan != null && selectedArtisan.getId() != null;
+        registerButton.setEnabled(!mutationInFlight);
         updateButton.setEnabled(hasSel);
         deleteButton.setEnabled(hasSel);
         archiveButton.setEnabled(hasSel && selectedArtisan.getStatus() == ArchivalStatus.ACTIVE);
@@ -257,8 +264,12 @@ public class ArtisansPanel extends JPanel implements TibebView {
     }
 
     void registerArtisan() {
+        if (mutationInFlight) {
+            return;
+        }
         String name = fullNameField.getText();
         String region = regionField.getText();
+        setMutationBusy(true);
         AsyncTaskRunner.run(this, "Checking potential duplicate artisans",
                 () -> artisanService.findPotentialDuplicates(name, region),
                 dups -> {
@@ -272,11 +283,12 @@ public class ArtisansPanel extends JPanel implements TibebView {
                                         + "\n\nRegister as a distinct artisan record anyway?",
                                 "Potential Duplicate Artisan Warning",
                                 JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-                        if (choice != JOptionPane.YES_OPTION) {
+                        if (choice != JOptionPane.YES_OPTION || mutationInFlight) {
                             return;
                         }
                     }
                     Artisan draft = buildDraft(null, ArchivalStatus.ACTIVE);
+                    setMutationBusy(true);
                     AsyncTaskRunner.run(this, "Registering artisan",
                             () -> artisanService.registerArtisan(draft),
                             saved -> {
@@ -284,17 +296,20 @@ public class ArtisansPanel extends JPanel implements TibebView {
                                 refreshData();
                             },
                             statusSink,
-                            onAuthLost);
+                            onAuthLost,
+                            () -> setMutationBusy(false));
                 },
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setMutationBusy(false));
     }
 
     void updateArtisan() {
-        if (selectedArtisan == null) {
+        if (mutationInFlight || selectedArtisan == null) {
             return;
         }
         Artisan draft = buildDraft(selectedArtisan.getId(), selectedArtisan.getStatus());
+        setMutationBusy(true);
         AsyncTaskRunner.run(this, "Updating artisan",
                 () -> artisanService.updateArtisan(draft),
                 saved -> {
@@ -302,14 +317,16 @@ public class ArtisansPanel extends JPanel implements TibebView {
                     refreshData();
                 },
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setMutationBusy(false));
     }
 
     void changeStatus(boolean archive) {
-        if (selectedArtisan == null) {
+        if (mutationInFlight || selectedArtisan == null) {
             return;
         }
         long id = selectedArtisan.getId();
+        setMutationBusy(true);
         AsyncTaskRunner.run(this, archive ? "Archiving artisan" : "Reactivating artisan",
                 () -> archive ? artisanService.archiveArtisan(id) : artisanService.reactivateArtisan(id),
                 saved -> {
@@ -317,11 +334,12 @@ public class ArtisansPanel extends JPanel implements TibebView {
                     refreshData();
                 },
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setMutationBusy(false));
     }
 
     void deleteArtisan() {
-        if (selectedArtisan == null) {
+        if (mutationInFlight || selectedArtisan == null) {
             return;
         }
         long id = selectedArtisan.getId();
@@ -329,9 +347,10 @@ public class ArtisansPanel extends JPanel implements TibebView {
                 "Delete artisan '" + selectedArtisan.getFullName() + "'?\n"
                         + "(Blocked automatically if products or stories still reference this artisan.)",
                 "Confirm Artisan Deletion", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-        if (confirm != JOptionPane.YES_OPTION) {
+        if (confirm != JOptionPane.YES_OPTION || mutationInFlight) {
             return;
         }
+        setMutationBusy(true);
         AsyncTaskRunner.run(this, "Deleting artisan",
                 () -> {
                     artisanService.deleteArtisan(id);
@@ -342,7 +361,8 @@ public class ArtisansPanel extends JPanel implements TibebView {
                     refreshData();
                 },
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setMutationBusy(false));
     }
 
     private Artisan buildDraft(Long id, ArchivalStatus status) {

@@ -72,7 +72,9 @@ public class AdminReportsPanel extends JPanel implements TibebView {
     final JTable reportTable = new JTable(reportModel);
     final JTextArea summaryArea = new JTextArea(4, 30);
     final AnimatedSummaryBarChart chartPanel = new AnimatedSummaryBarChart();
-    private ReportTableData lastReportData;
+    private long reportGeneration;
+    private boolean hasReportData;
+    private boolean csvExportInFlight;
 
     // Tab 2: Admin Accounts
     final DefaultTableModel adminModel = new DefaultTableModel(
@@ -100,6 +102,7 @@ public class AdminReportsPanel extends JPanel implements TibebView {
     final JButton createBackupButton = TibebTheme.createPrimaryButton("Create Database Backup...");
     final JButton restoreBackupButton = TibebTheme.createDangerButton("Restore Database Backup...");
     final JTextArea backupInfoArea = new JTextArea(8, 36);
+    private boolean backupOrRestoreInFlight;
 
     public AdminReportsPanel(ReportService reportService,
                              AuthService authService,
@@ -304,18 +307,24 @@ public class AdminReportsPanel extends JPanel implements TibebView {
         if (gen == null) {
             return;
         }
-        AsyncTaskRunner.run(this, "Generating " + gen.getReportTitle(),
-                () -> {
-                    ReportFilter filter = buildFilter();
-                    return reportService.generateReport(gen, filter);
+        String actionLabel = "Generating " + gen.getReportTitle();
+        ReportFilter filter = captureFilterOnEdt(actionLabel);
+        if (filter == null) {
+            return;
+        }
+        long reqGen = ++reportGeneration;
+        AsyncTaskRunner.run(this, actionLabel,
+                () -> reportService.generateReport(gen, filter),
+                data -> {
+                    if (reqGen == reportGeneration) {
+                        applyReportData(data);
+                    }
                 },
-                this::applyReportData,
                 statusSink,
                 onSessionChanged);
     }
 
     private void applyReportData(ReportTableData data) {
-        this.lastReportData = data;
         reportModel.setColumnIdentifiers(data.headers().toArray());
         reportModel.setRowCount(0);
         for (List<String> row : data.rows()) {
@@ -323,11 +332,12 @@ public class AdminReportsPanel extends JPanel implements TibebView {
         }
         summaryArea.setText(String.join(System.lineSeparator(), data.summaryLines()));
         summaryArea.setCaretPosition(0);
-        exportCsvButton.setEnabled(true);
+        hasReportData = true;
+        exportCsvButton.setEnabled(!csvExportInFlight);
         chartPanel.setMetrics(buildChartMetrics(data));
     }
 
-    private List<AnimatedSummaryBarChart.BarMetric> buildChartMetrics(ReportTableData data) {
+    List<AnimatedSummaryBarChart.BarMetric> buildChartMetrics(ReportTableData data) {
         String title = data.title();
         List<AnimatedSummaryBarChart.BarMetric> bars = new ArrayList<>();
         if ("Sales & Earnings Report".equals(title)) {
@@ -347,7 +357,12 @@ public class AdminReportsPanel extends JPanel implements TibebView {
             bars.add(new AnimatedSummaryBarChart.BarMetric("Total Ledger Rows", data.rows().size(), data.rows().size() + " row(s)", TibebTheme.HERITAGE_GOLD));
             return bars;
         }
-        int colStatus = data.headers().indexOf("Status");
+        int colStatus = "Registered Products Report".equals(title)
+                ? data.headers().indexOf("Product Status")
+                : data.headers().indexOf("Status");
+        if (colStatus < 0) {
+            colStatus = data.headers().indexOf("Product Status");
+        }
         long active = 0;
         long other = 0;
         for (List<String> r : data.rows()) {
@@ -365,6 +380,9 @@ public class AdminReportsPanel extends JPanel implements TibebView {
     }
 
     private void chooseAndExportCsv() {
+        if (csvExportInFlight) {
+            return;
+        }
         ReportGenerator<?> gen = selectedGenerator();
         if (gen == null) {
             return;
@@ -385,11 +403,18 @@ public class AdminReportsPanel extends JPanel implements TibebView {
     }
 
     public void exportCsvToPath(ReportGenerator<?> gen, Path destinationFile, boolean showDialog) {
-        AsyncTaskRunner.run(this, "Exporting CSV report",
-                () -> {
-                    ReportFilter filter = buildFilter();
-                    return reportService.exportCsv(gen, filter, destinationFile);
-                },
+        if (csvExportInFlight) {
+            return;
+        }
+        String actionLabel = "Exporting CSV report";
+        ReportFilter filter = captureFilterOnEdt(actionLabel);
+        if (filter == null) {
+            return;
+        }
+        csvExportInFlight = true;
+        exportCsvButton.setEnabled(false);
+        AsyncTaskRunner.run(this, actionLabel,
+                () -> reportService.exportCsv(gen, filter, destinationFile),
                 written -> {
                     if (showDialog) {
                         JOptionPane.showMessageDialog(this,
@@ -398,7 +423,23 @@ public class AdminReportsPanel extends JPanel implements TibebView {
                     }
                 },
                 statusSink,
-                onSessionChanged);
+                onSessionChanged,
+                () -> {
+                    csvExportInFlight = false;
+                    exportCsvButton.setEnabled(hasReportData);
+                });
+    }
+
+    private ReportFilter captureFilterOnEdt(String actionLabel) {
+        try {
+            return buildFilter();
+        } catch (RuntimeException ex) {
+            if (statusSink != null) {
+                statusSink.accept("Attention needed: " + actionLabel);
+            }
+            UiErrorHandler.handle(this, actionLabel, ex, onSessionChanged);
+            return null;
+        }
     }
 
     private void loadAdmins() {
@@ -439,17 +480,23 @@ public class AdminReportsPanel extends JPanel implements TibebView {
     }
 
     void createAdmin() {
+        if (!createAdminButton.isEnabled()) {
+            return;
+        }
         String username = newUsernameField.getText();
         String fullName = newFullNameField.getText();
         char[] pw = newPasswordField.getPassword();
         char[] confirm = confirmPasswordField.getPassword();
+        newPasswordField.setText("");
+        confirmPasswordField.setText("");
         if (!Arrays.equals(pw, confirm)) {
             TibebTheme.clearChars(pw, confirm);
             UiErrorHandler.handle(this, "Create Administrator",
                     new ValidationException("Password and confirmation do not match."), onSessionChanged);
             return;
         }
-        Arrays.fill(confirm, '\0');
+        TibebTheme.clearChars(confirm);
+        createAdminButton.setEnabled(false);
         AsyncTaskRunner.run(this, "Creating administrator",
                 () -> {
                     try {
@@ -461,20 +508,21 @@ public class AdminReportsPanel extends JPanel implements TibebView {
                 created -> {
                     newUsernameField.setText("");
                     newFullNameField.setText("");
-                    newPasswordField.setText("");
-                    confirmPasswordField.setText("");
                     loadAdmins();
                 },
                 statusSink,
-                onSessionChanged);
+                onSessionChanged,
+                () -> createAdminButton.setEnabled(true));
     }
 
     void updateSelectedProfile() {
-        if (selectedAdmin == null) {
+        if (selectedAdmin == null || !updateProfileButton.isEnabled()) {
             return;
         }
         long id = selectedAdmin.id();
         String newName = editFullNameField.getText();
+        updateProfileButton.setEnabled(false);
+        toggleActiveButton.setEnabled(false);
         AsyncTaskRunner.run(this, "Updating administrator profile",
                 () -> authService.updateAdminProfile(id, newName),
                 updated -> {
@@ -482,15 +530,22 @@ public class AdminReportsPanel extends JPanel implements TibebView {
                     loadAdmins();
                 },
                 statusSink,
-                onSessionChanged);
+                onSessionChanged,
+                () -> {
+                    boolean hasSel = selectedAdmin != null;
+                    updateProfileButton.setEnabled(hasSel);
+                    toggleActiveButton.setEnabled(hasSel);
+                });
     }
 
     void toggleSelectedActive() {
-        if (selectedAdmin == null) {
+        if (selectedAdmin == null || !toggleActiveButton.isEnabled()) {
             return;
         }
         long id = selectedAdmin.id();
         boolean nextActive = !selectedAdmin.active();
+        updateProfileButton.setEnabled(false);
+        toggleActiveButton.setEnabled(false);
         AsyncTaskRunner.run(this, nextActive ? "Activating administrator" : "Deactivating administrator",
                 () -> authService.setAdminActive(id, nextActive),
                 updated -> {
@@ -500,10 +555,18 @@ public class AdminReportsPanel extends JPanel implements TibebView {
                     }
                 },
                 statusSink,
-                onSessionChanged);
+                onSessionChanged,
+                () -> {
+                    boolean hasSel = selectedAdmin != null;
+                    updateProfileButton.setEnabled(hasSel);
+                    toggleActiveButton.setEnabled(hasSel);
+                });
     }
 
     private void chooseAndCreateBackup() {
+        if (backupOrRestoreInFlight) {
+            return;
+        }
         JFileChooser chooser = new JFileChooser(backupsDirectory.toFile());
         chooser.setDialogTitle("Create TIBEB SQLite Backup");
         String ts = DateTimeFormatter.ofPattern("yyyyMMdd").format(LocalDate.now());
@@ -516,6 +579,10 @@ public class AdminReportsPanel extends JPanel implements TibebView {
     }
 
     public void createBackupToPath(Path destinationFile, boolean showDialog) {
+        if (backupOrRestoreInFlight) {
+            return;
+        }
+        setBackupButtonsBusy(true);
         AsyncTaskRunner.run(this, "Creating WAL-safe backup",
                 () -> backupService.createBackup(destinationFile),
                 created -> {
@@ -526,12 +593,17 @@ public class AdminReportsPanel extends JPanel implements TibebView {
                     }
                 },
                 statusSink,
-                onSessionChanged);
+                onSessionChanged,
+                () -> setBackupButtonsBusy(false));
     }
 
     private void chooseAndRestoreBackup() {
+        if (backupOrRestoreInFlight) {
+            return;
+        }
         JFileChooser chooser = new JFileChooser(backupsDirectory.toFile());
         chooser.setDialogTitle("Select TIBEB Backup File to Restore");
+        chooser.setFileFilter(new FileNameExtensionFilter("SQLite Database Backup (*.db)", "db"));
         if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {
             return;
         }
@@ -548,6 +620,10 @@ public class AdminReportsPanel extends JPanel implements TibebView {
     }
 
     public void restoreBackupFromPath(Path candidateFile, boolean showDialog) {
+        if (backupOrRestoreInFlight) {
+            return;
+        }
+        setBackupButtonsBusy(true);
         AsyncTaskRunner.run(this, "Restoring database backup",
                 () -> {
                     backupService.restoreBackup(candidateFile);
@@ -568,7 +644,14 @@ public class AdminReportsPanel extends JPanel implements TibebView {
                     }
                 },
                 statusSink,
-                onSessionChanged);
+                onSessionChanged,
+                () -> setBackupButtonsBusy(false));
+    }
+
+    private void setBackupButtonsBusy(boolean busy) {
+        this.backupOrRestoreInFlight = busy;
+        createBackupButton.setEnabled(!busy);
+        restoreBackupButton.setEnabled(!busy);
     }
 
     private ReportFilter buildFilter() {

@@ -67,6 +67,7 @@ public class ProductsPanel extends JPanel implements TibebView {
     private Map<Long, Artisan> artisanMap = Map.of();
     private Map<Long, CraftOrigin> originMap = Map.of();
     private Product selectedProduct;
+    private boolean mutationInFlight;
 
     public ProductsPanel(ProductService productService,
                          ArtisanService artisanService,
@@ -239,8 +240,14 @@ public class ProductsPanel extends JPanel implements TibebView {
         updateButtonStates();
     }
 
+    private void setMutationBusy(boolean busy) {
+        this.mutationInFlight = busy;
+        updateButtonStates();
+    }
+
     private void updateButtonStates() {
-        boolean hasSel = selectedProduct != null && selectedProduct.getId() != null;
+        boolean hasSel = !mutationInFlight && selectedProduct != null && selectedProduct.getId() != null;
+        registerButton.setEnabled(!mutationInFlight);
         updateButton.setEnabled(hasSel);
         applyStatusButton.setEnabled(hasSel);
         deleteButton.setEnabled(hasSel);
@@ -273,43 +280,65 @@ public class ProductsPanel extends JPanel implements TibebView {
     }
 
     void registerProduct() {
+        if (mutationInFlight) {
+            return;
+        }
+        Product draft = captureDraftOnEdt(null, "Registering product");
+        if (draft == null) {
+            return;
+        }
+        setMutationBusy(true);
         AsyncTaskRunner.run(this, "Registering product",
-                () -> {
-                    Product draft = buildDraft(null);
-                    return productService.registerProduct(draft);
-                },
+                () -> productService.registerProduct(draft),
                 saved -> {
                     selectedProduct = saved;
                     refreshData();
                 },
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setMutationBusy(false));
     }
 
     void updateProduct() {
-        if (selectedProduct == null) {
+        if (mutationInFlight || selectedProduct == null) {
             return;
         }
         long id = selectedProduct.getId();
+        Product draft = captureDraftOnEdt(id, "Updating product");
+        if (draft == null) {
+            return;
+        }
+        setMutationBusy(true);
         AsyncTaskRunner.run(this, "Updating product",
-                () -> {
-                    Product draft = buildDraft(id);
-                    return productService.updateProduct(draft);
-                },
+                () -> productService.updateProduct(draft),
                 saved -> {
                     selectedProduct = saved;
                     refreshData();
                 },
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setMutationBusy(false));
+    }
+
+    private Product captureDraftOnEdt(Long id, String actionLabel) {
+        try {
+            return buildDraft(id);
+        } catch (RuntimeException ex) {
+            if (statusSink != null) {
+                statusSink.accept("Attention needed: " + actionLabel);
+            }
+            UiErrorHandler.handle(this, actionLabel, ex, onAuthLost);
+            return null;
+        }
     }
 
     void applyStatusOnly() {
-        if (selectedProduct == null) {
+        if (mutationInFlight || selectedProduct == null) {
             return;
         }
         long id = selectedProduct.getId();
         ProductStatus next = (ProductStatus) statusCombo.getSelectedItem();
+        setMutationBusy(true);
         AsyncTaskRunner.run(this, "Updating product status",
                 () -> productService.updateProductStatus(id, next),
                 saved -> {
@@ -317,11 +346,12 @@ public class ProductsPanel extends JPanel implements TibebView {
                     refreshData();
                 },
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setMutationBusy(false));
     }
 
     void deleteProduct() {
-        if (selectedProduct == null) {
+        if (mutationInFlight || selectedProduct == null) {
             return;
         }
         long id = selectedProduct.getId();
@@ -329,9 +359,10 @@ public class ProductsPanel extends JPanel implements TibebView {
                 "Delete product '" + selectedProduct.getName() + "' (" + selectedProduct.getProductSku() + ")?\n"
                         + "(Blocked automatically if a digital identity or sales record exists.)",
                 "Confirm Product Deletion", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-        if (confirm != JOptionPane.YES_OPTION) {
+        if (confirm != JOptionPane.YES_OPTION || mutationInFlight) {
             return;
         }
+        setMutationBusy(true);
         AsyncTaskRunner.run(this, "Deleting product",
                 () -> {
                     productService.deleteProduct(id);
@@ -342,7 +373,8 @@ public class ProductsPanel extends JPanel implements TibebView {
                     refreshData();
                 },
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setMutationBusy(false));
     }
 
     private Product buildDraft(Long id) {

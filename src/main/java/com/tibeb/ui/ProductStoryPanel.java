@@ -38,6 +38,7 @@ public class ProductStoryPanel extends JPanel implements TibebView {
 
     final JLabel statusBanner = new JLabel("Enter a Passport Code (TIBEB-YYYY-NNNNNN), Product SKU (SKU-YYYY-NNNN), or open a product from Catalogue.");
     final JEditorPane detailPane = new JEditorPane("text/html", "");
+    private long lookupGeneration;
 
     public ProductStoryPanel(ProductStoryAccessService storyAccessService, Consumer<String> statusSink) {
         this.storyAccessService = storyAccessService;
@@ -102,30 +103,46 @@ public class ProductStoryPanel extends JPanel implements TibebView {
     }
 
     public void loadByProductId(long productId) {
+        long gen = ++lookupGeneration;
         AsyncTaskRunner.run(this, "Loading product story",
                 () -> storyAccessService.findByProductId(productId),
-                this::renderResult,
+                opt -> {
+                    if (gen == lookupGeneration) {
+                        renderResult(opt);
+                    }
+                },
                 statusSink,
                 null);
     }
 
     public void lookupByPassportCode(String code) {
+        long gen = ++lookupGeneration;
         AsyncTaskRunner.run(this, "Looking up passport code",
                 () -> storyAccessService.findByPassportCode(code),
-                this::renderResult,
+                opt -> {
+                    if (gen == lookupGeneration) {
+                        renderResult(opt);
+                    }
+                },
                 statusSink,
                 null);
     }
 
     public void lookupBySku(String sku) {
+        long gen = ++lookupGeneration;
         AsyncTaskRunner.run(this, "Looking up product SKU",
                 () -> storyAccessService.findByProductSku(sku),
-                this::renderResult,
+                opt -> {
+                    if (gen == lookupGeneration) {
+                        renderResult(opt);
+                    }
+                },
                 statusSink,
                 null);
     }
 
     private void resetView() {
+        lookupGeneration++;
         passportCodeField.setText("");
         productSkuField.setText("");
         statusBanner.setBackground(TibebTheme.WARM_PARCHMENT);

@@ -30,6 +30,10 @@ public class AnimatedSummaryBarChart extends JPanel {
         setPreferredSize(new Dimension(360, 170));
     }
 
+    public List<BarMetric> getMetrics() {
+        return metrics;
+    }
+
     public void setMetrics(List<BarMetric> nextMetrics) {
         this.metrics = nextMetrics == null ? List.of() : List.copyOf(nextMetrics);
         stopAnimation();

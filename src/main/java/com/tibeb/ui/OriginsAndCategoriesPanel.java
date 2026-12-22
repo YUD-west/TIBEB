@@ -69,6 +69,8 @@ public class OriginsAndCategoriesPanel extends JPanel implements TibebView {
     private List<CraftCategory> categories = List.of();
     private CraftOrigin selectedOrigin;
     private CraftCategory selectedCategory;
+    private boolean originMutationInFlight;
+    private boolean categoryMutationInFlight;
 
     public OriginsAndCategoriesPanel(CraftOriginService originService,
                                      CraftCategoryService categoryService,
@@ -293,16 +295,28 @@ public class OriginsAndCategoriesPanel extends JPanel implements TibebView {
         updateCategoryButtons();
     }
 
+    private void setOriginMutationBusy(boolean busy) {
+        this.originMutationInFlight = busy;
+        updateOriginButtons();
+    }
+
     private void updateOriginButtons() {
-        boolean hasSel = selectedOrigin != null && selectedOrigin.getId() != null;
+        boolean hasSel = !originMutationInFlight && selectedOrigin != null && selectedOrigin.getId() != null;
+        originCreateButton.setEnabled(!originMutationInFlight);
         originUpdateButton.setEnabled(hasSel);
         originDeleteButton.setEnabled(hasSel);
         originArchiveButton.setEnabled(hasSel && selectedOrigin.getStatus() == ArchivalStatus.ACTIVE);
         originReactivateButton.setEnabled(hasSel && selectedOrigin.getStatus() == ArchivalStatus.ARCHIVED);
     }
 
+    private void setCategoryMutationBusy(boolean busy) {
+        this.categoryMutationInFlight = busy;
+        updateCategoryButtons();
+    }
+
     private void updateCategoryButtons() {
-        boolean hasSel = selectedCategory != null && selectedCategory.getId() != null;
+        boolean hasSel = !categoryMutationInFlight && selectedCategory != null && selectedCategory.getId() != null;
+        categoryAddButton.setEnabled(!categoryMutationInFlight);
         categoryRenameButton.setEnabled(hasSel);
         categoryArchiveButton.setEnabled(hasSel && selectedCategory.getStatus() == ArchivalStatus.ACTIVE);
         categoryReactivateButton.setEnabled(hasSel && selectedCategory.getStatus() == ArchivalStatus.ARCHIVED);
@@ -330,7 +344,11 @@ public class OriginsAndCategoriesPanel extends JPanel implements TibebView {
     }
 
     void createOrigin() {
+        if (originMutationInFlight) {
+            return;
+        }
         CraftOrigin draft = buildOriginDraft(null, ArchivalStatus.ACTIVE);
+        setOriginMutationBusy(true);
         AsyncTaskRunner.run(this, "Creating craft origin",
                 () -> originService.createOrigin(draft),
                 saved -> {
@@ -338,14 +356,16 @@ public class OriginsAndCategoriesPanel extends JPanel implements TibebView {
                     refreshData();
                 },
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setOriginMutationBusy(false));
     }
 
     void updateOrigin() {
-        if (selectedOrigin == null) {
+        if (originMutationInFlight || selectedOrigin == null) {
             return;
         }
         CraftOrigin draft = buildOriginDraft(selectedOrigin.getId(), selectedOrigin.getStatus());
+        setOriginMutationBusy(true);
         AsyncTaskRunner.run(this, "Updating craft origin",
                 () -> originService.updateOrigin(draft),
                 saved -> {
@@ -353,14 +373,16 @@ public class OriginsAndCategoriesPanel extends JPanel implements TibebView {
                     refreshData();
                 },
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setOriginMutationBusy(false));
     }
 
     void toggleOriginArchive(boolean archive) {
-        if (selectedOrigin == null) {
+        if (originMutationInFlight || selectedOrigin == null) {
             return;
         }
         long id = selectedOrigin.getId();
+        setOriginMutationBusy(true);
         AsyncTaskRunner.run(this, archive ? "Archiving craft origin" : "Reactivating craft origin",
                 () -> archive ? originService.archiveOrigin(id) : originService.reactivateOrigin(id),
                 saved -> {
@@ -368,20 +390,22 @@ public class OriginsAndCategoriesPanel extends JPanel implements TibebView {
                     refreshData();
                 },
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setOriginMutationBusy(false));
     }
 
     void deleteOrigin() {
-        if (selectedOrigin == null) {
+        if (originMutationInFlight || selectedOrigin == null) {
             return;
         }
         long id = selectedOrigin.getId();
         int confirm = JOptionPane.showConfirmDialog(this,
                 "Delete craft origin '" + selectedOrigin.getOriginName() + "'?",
                 "Confirm Origin Deletion", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-        if (confirm != JOptionPane.YES_OPTION) {
+        if (confirm != JOptionPane.YES_OPTION || originMutationInFlight) {
             return;
         }
+        setOriginMutationBusy(true);
         AsyncTaskRunner.run(this, "Deleting craft origin",
                 () -> {
                     originService.deleteOrigin(id);
@@ -392,12 +416,17 @@ public class OriginsAndCategoriesPanel extends JPanel implements TibebView {
                     refreshData();
                 },
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setOriginMutationBusy(false));
     }
 
     void addCategory() {
+        if (categoryMutationInFlight) {
+            return;
+        }
         String name = categoryNameField.getText();
         String desc = categoryDescArea.getText();
+        setCategoryMutationBusy(true);
         AsyncTaskRunner.run(this, "Adding craft category",
                 () -> categoryService.addCategory(name, desc),
                 saved -> {
@@ -405,16 +434,18 @@ public class OriginsAndCategoriesPanel extends JPanel implements TibebView {
                     refreshData();
                 },
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setCategoryMutationBusy(false));
     }
 
     void renameCategory() {
-        if (selectedCategory == null) {
+        if (categoryMutationInFlight || selectedCategory == null) {
             return;
         }
         long id = selectedCategory.getId();
         String name = categoryNameField.getText();
         String desc = categoryDescArea.getText();
+        setCategoryMutationBusy(true);
         AsyncTaskRunner.run(this, "Updating craft category",
                 () -> categoryService.renameCategory(id, name, desc),
                 saved -> {
@@ -422,14 +453,16 @@ public class OriginsAndCategoriesPanel extends JPanel implements TibebView {
                     refreshData();
                 },
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setCategoryMutationBusy(false));
     }
 
     void toggleCategoryArchive(boolean archive) {
-        if (selectedCategory == null) {
+        if (categoryMutationInFlight || selectedCategory == null) {
             return;
         }
         long id = selectedCategory.getId();
+        setCategoryMutationBusy(true);
         AsyncTaskRunner.run(this, archive ? "Archiving craft category" : "Reactivating craft category",
                 () -> archive ? categoryService.archiveCategory(id) : categoryService.reactivateCategory(id),
                 saved -> {
@@ -437,7 +470,8 @@ public class OriginsAndCategoriesPanel extends JPanel implements TibebView {
                     refreshData();
                 },
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setCategoryMutationBusy(false));
     }
 
     private CraftOrigin buildOriginDraft(Long id, ArchivalStatus status) {

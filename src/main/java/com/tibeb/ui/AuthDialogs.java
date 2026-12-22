@@ -157,6 +157,9 @@ public final class AuthDialogs {
         }
 
         private void submit(AuthService authService, Consumer<String> statusSink) {
+            if (!submitButton.isEnabled()) {
+                return;
+            }
             String username = usernameField.getText();
             String fullName = fullNameField.getText();
             char[] pw = passwordField.getPassword();
@@ -168,6 +171,8 @@ public final class AuthDialogs {
                 return;
             }
             Arrays.fill(confirm, '\0');
+            passwordField.setText("");
+            confirmField.setText("");
             submitButton.setEnabled(false);
             char[] loginCopy = Arrays.copyOf(pw, pw.length);
             AsyncTaskRunner.run(this, "Creating initial administrator",
@@ -184,8 +189,8 @@ public final class AuthDialogs {
                         dispose();
                     },
                     statusSink,
-                    null);
-            submitButton.setEnabled(true);
+                    null,
+                    () -> submitButton.setEnabled(true));
         }
     }
 
@@ -222,8 +227,12 @@ public final class AuthDialogs {
         }
 
         private void submit(AuthService authService, Consumer<String> statusSink) {
+            if (!signInButton.isEnabled()) {
+                return;
+            }
             String username = usernameField.getText();
             char[] pw = passwordField.getPassword();
+            passwordField.setText("");
             signInButton.setEnabled(false);
             AsyncTaskRunner.run(this, "Administrator sign in",
                     () -> {
@@ -238,9 +247,8 @@ public final class AuthDialogs {
                         dispose();
                     },
                     statusSink,
-                    null);
-            passwordField.setText("");
-            signInButton.setEnabled(true);
+                    null,
+                    () -> signInButton.setEnabled(true));
         }
     }
 
@@ -281,6 +289,9 @@ public final class AuthDialogs {
         }
 
         private void submit(AuthService authService, Consumer<String> statusSink, Runnable onAuthLost) {
+            if (!updateButton.isEnabled()) {
+                return;
+            }
             char[] cur = currentField.getPassword();
             char[] next = newField.getPassword();
             char[] confirm = confirmField.getPassword();
@@ -291,6 +302,9 @@ public final class AuthDialogs {
                 return;
             }
             Arrays.fill(confirm, '\0');
+            currentField.setText("");
+            newField.setText("");
+            confirmField.setText("");
             updateButton.setEnabled(false);
             AsyncTaskRunner.run(this, "Updating password",
                     () -> {
@@ -306,11 +320,8 @@ public final class AuthDialogs {
                         dispose();
                     },
                     statusSink,
-                    onAuthLost);
-            currentField.setText("");
-            newField.setText("");
-            confirmField.setText("");
-            updateButton.setEnabled(true);
+                    onAuthLost,
+                    () -> updateButton.setEnabled(true));
         }
     }
 }

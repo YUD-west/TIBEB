@@ -25,8 +25,9 @@ public class SqliteDigitalIdentityDao implements DigitalIdentityDao {
     public DigitalIdentity insert(DigitalIdentity identity) {
         identity.validate();
         Instant now = Instant.now();
-        identity.setIssuedAt(now);
-        identity.setCreatedAt(now);
+        Instant issuedAt = identity.getIssuedAt() != null ? identity.getIssuedAt() : now;
+        identity.setIssuedAt(issuedAt);
+        identity.setCreatedAt(issuedAt);
         identity.setUpdatedAt(now);
         String sql = """
                 INSERT INTO digital_identities (
@@ -39,7 +40,7 @@ public class SqliteDigitalIdentityDao implements DigitalIdentityDao {
             ps.setString(3, identity.getQrPayload());
             ps.setString(4, identity.getPayloadChecksum());
             ps.setString(5, identity.getStatus().name());
-            ps.setString(6, now.toString());
+            ps.setString(6, issuedAt.toString());
             ps.setString(7, now.toString());
         }, "Failed to issue digital product identity");
         identity.setId(id);

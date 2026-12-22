@@ -22,6 +22,16 @@ public final class AsyncTaskRunner {
                                Consumer<T> onSuccess,
                                Consumer<String> statusSink,
                                Runnable onAuthLost) {
+        run(owner, actionLabel, backgroundTask, onSuccess, statusSink, onAuthLost, null);
+    }
+
+    public static <T> void run(Component owner,
+                               String actionLabel,
+                               Callable<T> backgroundTask,
+                               Consumer<T> onSuccess,
+                               Consumer<String> statusSink,
+                               Runnable onAuthLost,
+                               Runnable onFinally) {
         Objects.requireNonNull(backgroundTask, "backgroundTask");
         Runnable startTask = () -> {
             if (statusSink != null) {
@@ -42,8 +52,13 @@ public final class AsyncTaskRunner {
                     if (owner != null) {
                         owner.setCursor(previousCursor != null ? previousCursor : Cursor.getDefaultCursor());
                     }
+                    boolean finallyExecuted = false;
                     try {
                         T result = get();
+                        if (onFinally != null) {
+                            finallyExecuted = true;
+                            onFinally.run();
+                        }
                         if (statusSink != null) {
                             statusSink.accept("Ready — " + actionLabel + " complete.");
                         }
@@ -51,10 +66,18 @@ public final class AsyncTaskRunner {
                             onSuccess.accept(result);
                         }
                     } catch (Throwable ex) {
+                        if (onFinally != null && !finallyExecuted) {
+                            finallyExecuted = true;
+                            onFinally.run();
+                        }
                         if (statusSink != null) {
                             statusSink.accept("Attention needed: " + actionLabel);
                         }
                         UiErrorHandler.handle(owner, actionLabel, ex, onAuthLost);
+                    } finally {
+                        if (onFinally != null && !finallyExecuted) {
+                            onFinally.run();
+                        }
                     }
                 }
             };

@@ -447,6 +447,10 @@ final class HomeControls {
             repaint();
         }
 
+        boolean hasRoute() {
+            return !dest.isEmpty();
+        }
+
         private String head() {
             return "Enter opens " + dest + " · detected ";
         }

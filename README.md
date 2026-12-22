@@ -44,11 +44,21 @@ TIBEB/
         └── java/com/tibeb/{domain,persistence,service}/
 ```
 
-## Build Verification (Phase 1)
+## Build Verification
 
 ```powershell
 mvn -version
-mvn test-compile
+mvn test
+```
+
+## Running Standalone Shaded JAR vs. Packaged App
+
+- **Packaged Windows App (`TIBEB.exe`):** Bundles its jlinked Java 24 + OpenJFX runtime under `runtime/`, so it runs standalone.
+- **Standalone Shaded JAR (`target/tibeb-desktop-1.0.0.jar`):** Because `maven-shade-plugin` excludes `org.openjfx:*`, copy Windows OpenJFX runtime modules once and pass `--module-path` + `--add-modules`:
+
+```powershell
+mvn -q dependency:copy-dependencies "-DincludeGroupIds=org.openjfx" "-Dclassifier=win" "-DoutputDirectory=target/javafx-mods"
+java --module-path target/javafx-mods --add-modules javafx.swing,javafx.media,javafx.controls --enable-native-access=ALL-UNNAMED -Dflatlaf.useNativeLibrary=false -jar target/tibeb-desktop-1.0.0.jar
 ```
 
 ## Documentation

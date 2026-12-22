@@ -62,6 +62,7 @@ public class ArtisanStoriesPanel extends JPanel implements TibebView {
     private Map<Long, Product> productMap = Map.of();
     private List<ArtisanStory> stories = List.of();
     private ArtisanStory selectedStory;
+    private boolean mutationInFlight;
 
     public ArtisanStoriesPanel(ArtisanStoryService storyService,
                                ArtisanService artisanService,
@@ -268,8 +269,14 @@ public class ArtisanStoriesPanel extends JPanel implements TibebView {
         clearForm();
     }
 
+    private void setMutationBusy(boolean busy) {
+        this.mutationInFlight = busy;
+        updateButtons();
+    }
+
     private void updateButtons() {
-        boolean hasSel = selectedStory != null && selectedStory.getId() != null;
+        boolean hasSel = !mutationInFlight && selectedStory != null && selectedStory.getId() != null;
+        createButton.setEnabled(!mutationInFlight);
         updateButton.setEnabled(hasSel);
         deleteButton.setEnabled(hasSel);
     }
@@ -292,7 +299,11 @@ public class ArtisanStoriesPanel extends JPanel implements TibebView {
     }
 
     void createStory() {
+        if (mutationInFlight) {
+            return;
+        }
         ArtisanStory draft = buildDraft(null);
+        setMutationBusy(true);
         AsyncTaskRunner.run(this, "Creating story",
                 () -> storyService.createStory(draft),
                 saved -> {
@@ -301,14 +312,16 @@ public class ArtisanStoriesPanel extends JPanel implements TibebView {
                     loadStoriesForSelectedFilter();
                 },
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setMutationBusy(false));
     }
 
     void updateStory() {
-        if (selectedStory == null) {
+        if (mutationInFlight || selectedStory == null) {
             return;
         }
         ArtisanStory draft = buildDraft(selectedStory.getId());
+        setMutationBusy(true);
         AsyncTaskRunner.run(this, "Updating story",
                 () -> storyService.updateStory(draft),
                 saved -> {
@@ -317,20 +330,22 @@ public class ArtisanStoriesPanel extends JPanel implements TibebView {
                     loadStoriesForSelectedFilter();
                 },
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setMutationBusy(false));
     }
 
     void deleteStory() {
-        if (selectedStory == null) {
+        if (mutationInFlight || selectedStory == null) {
             return;
         }
         long id = selectedStory.getId();
         int confirm = JOptionPane.showConfirmDialog(this,
                 "Delete story '" + selectedStory.getTitle() + "'?",
                 "Confirm Story Deletion", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-        if (confirm != JOptionPane.YES_OPTION) {
+        if (confirm != JOptionPane.YES_OPTION || mutationInFlight) {
             return;
         }
+        setMutationBusy(true);
         AsyncTaskRunner.run(this, "Deleting story",
                 () -> {
                     storyService.deleteStory(id);
@@ -341,7 +356,8 @@ public class ArtisanStoriesPanel extends JPanel implements TibebView {
                     loadStoriesForSelectedFilter();
                 },
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setMutationBusy(false));
     }
 
     private ArtisanStory buildDraft(Long id) {

@@ -65,6 +65,7 @@ public class SalesPanel extends JPanel implements TibebView {
 
     private List<SaleLedgerView> ledgerRows = List.of();
     private boolean autoPopulatePrice = true;
+    private boolean mutationInFlight;
 
     public SalesPanel(SalesService salesService,
                       ProductService productService,
@@ -246,9 +247,15 @@ public class SalesPanel extends JPanel implements TibebView {
         updateVoidButton();
     }
 
+    private void setMutationBusy(boolean busy) {
+        this.mutationInFlight = busy;
+        recordSaleButton.setEnabled(!busy);
+        updateVoidButton();
+    }
+
     private void updateVoidButton() {
         int idx = ledgerTable.getSelectedRow();
-        boolean valid = idx >= 0 && idx < ledgerRows.size()
+        boolean valid = !mutationInFlight && idx >= 0 && idx < ledgerRows.size()
                 && ledgerRows.get(idx).recordStatus() == SaleRecordStatus.RECORDED;
         voidSaleButton.setEnabled(valid);
     }
@@ -287,42 +294,63 @@ public class SalesPanel extends JPanel implements TibebView {
     }
 
     void recordSale() {
+        if (mutationInFlight) {
+            return;
+        }
+        SaleRecord draft = captureSaleDraftOnEdt("Recording sale");
+        if (draft == null) {
+            return;
+        }
+        setMutationBusy(true);
         AsyncTaskRunner.run(this, "Recording sale",
-                () -> {
-                    Long productId = selectedProductId();
-                    int qty = ((Number) quantitySpinner.getValue()).intValue();
-                    MoneySantim unitPrice = MoneySantim.parseBoundedUnitPriceEtb(unitPriceField.getText());
-                    MoneySantim total = unitPrice.multiplyQuantity(qty);
-                    MoneySantim earning = MoneySantim.parseEtb(artisanEarningField.getText());
-                    LocalDate saleDate = TibebTheme.parseIsoDate(saleDateField.getText(), "Sale date");
-                    SaleRecord draft = new SaleRecord(
-                            null,
-                            saleRefField.getText(),
-                            productId,
-                            qty,
-                            unitPrice,
-                            total,
-                            earning,
-                            (DistributionChannel) channelCombo.getSelectedItem(),
-                            destinationField.getText(),
-                            saleDate,
-                            notesArea.getText(),
-                            SaleRecordStatus.RECORDED,
-                            "",
-                            null,
-                            null,
-                            null);
-                    return salesService.recordSale(draft);
-                },
+                () -> salesService.recordSale(draft),
                 saved -> {
                     clearForm();
                     refreshData();
                 },
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setMutationBusy(false));
+    }
+
+    private SaleRecord captureSaleDraftOnEdt(String actionLabel) {
+        try {
+            Long productId = selectedProductId();
+            int qty = ((Number) quantitySpinner.getValue()).intValue();
+            MoneySantim unitPrice = MoneySantim.parseBoundedUnitPriceEtb(unitPriceField.getText());
+            MoneySantim total = unitPrice.multiplyQuantity(qty);
+            MoneySantim earning = MoneySantim.parseEtb(artisanEarningField.getText());
+            LocalDate saleDate = TibebTheme.parseIsoDate(saleDateField.getText(), "Sale date");
+            return new SaleRecord(
+                    null,
+                    saleRefField.getText(),
+                    productId,
+                    qty,
+                    unitPrice,
+                    total,
+                    earning,
+                    (DistributionChannel) channelCombo.getSelectedItem(),
+                    destinationField.getText(),
+                    saleDate,
+                    notesArea.getText(),
+                    SaleRecordStatus.RECORDED,
+                    "",
+                    null,
+                    null,
+                    null);
+        } catch (RuntimeException ex) {
+            if (statusSink != null) {
+                statusSink.accept("Attention needed: " + actionLabel);
+            }
+            UiErrorHandler.handle(this, actionLabel, ex, onAuthLost);
+            return null;
+        }
     }
 
     void voidSelectedSale() {
+        if (mutationInFlight) {
+            return;
+        }
         int idx = ledgerTable.getSelectedRow();
         if (idx < 0 || idx >= ledgerRows.size()) {
             return;
@@ -338,6 +366,10 @@ public class SalesPanel extends JPanel implements TibebView {
     }
 
     public void voidSaleWithReason(long saleId, String reason) {
+        if (mutationInFlight) {
+            return;
+        }
+        setMutationBusy(true);
         AsyncTaskRunner.run(this, "Voiding sale record",
                 () -> {
                     salesService.voidSale(saleId, reason);
@@ -345,7 +377,8 @@ public class SalesPanel extends JPanel implements TibebView {
                 },
                 ok -> refreshData(),
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setMutationBusy(false));
     }
 
     private SaleRecordStatus resolveStatusFilter() {

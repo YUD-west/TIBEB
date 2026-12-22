@@ -15,17 +15,21 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import javax.imageio.ImageIO;
-import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JOptionPane;
+import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 import java.awt.AWTEvent;
 import java.awt.Component;
 import java.awt.Container;
+import java.awt.Rectangle;
 import java.awt.Toolkit;
-import java.awt.Window;
 import java.awt.event.AWTEventListener;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.InputEvent;
+import java.awt.event.KeyEvent;
 import java.awt.event.WindowEvent;
 import java.awt.image.BufferedImage;
 import java.nio.charset.StandardCharsets;
@@ -36,6 +40,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.BooleanSupplier;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -476,6 +481,8 @@ class TibebGuiWorkflowsTest {
                     setup.passwordField.setText("ethiopian_woven_heritage_2026");
                     setup.confirmField.setText("ethiopian_woven_heritage_2026");
                     setup.submitButton.doClick();
+                    assertFalse(setup.submitButton.isEnabled(),
+                            "Submit button must stay disabled while async first-admin PBKDF2 hashing runs");
                 });
                 waitUntil(() -> ctx.authService().getCurrentAdmin().isPresent(),
                         "FirstAdminSetupDialog created and authenticated admin");
@@ -503,14 +510,19 @@ class TibebGuiWorkflowsTest {
                     loginDlg.usernameField.setText("FirstAdmin");
                     loginDlg.passwordField.setText("wrong_password_123");
                     loginDlg.signInButton.doClick();
+                    assertFalse(loginDlg.signInButton.isEnabled(),
+                            "Sign In button must stay disabled while async PBKDF2 verification runs");
                 });
-                waitUntil(() -> capturedDialogs.size() > before, "Invalid login alert shown");
+                waitUntil(() -> capturedDialogs.size() > before && loginDlg.signInButton.isEnabled(),
+                        "Invalid login alert shown and Sign In re-enabled cleanly after failure");
                 assertEquals(0, onEdtGet(() -> loginDlg.passwordField.getPassword().length));
 
                 onEdt(() -> {
                     loginDlg.usernameField.setText("FirstAdmin");
                     loginDlg.passwordField.setText("ethiopian_woven_heritage_2026");
                     loginDlg.signInButton.doClick();
+                    assertFalse(loginDlg.signInButton.isEnabled(),
+                            "Sign In button must disable during login worker execution");
                 });
                 waitUntil(() -> ctx.authService().getCurrentAdmin().isPresent(), "AdminLoginDialog signed in");
             } finally {
@@ -532,6 +544,8 @@ class TibebGuiWorkflowsTest {
                     cpDlg.newField.setText("lalibela_rock_church_2026");
                     cpDlg.confirmField.setText("lalibela_rock_church_2026");
                     cpDlg.updateButton.doClick();
+                    assertFalse(cpDlg.updateButton.isEnabled(),
+                            "Update Password button must stay disabled during async PBKDF2 password change");
                 });
                 waitUntil(() -> cpDlg.succeeded, "ChangePasswordDialog updated password");
             } finally {
@@ -544,6 +558,478 @@ class TibebGuiWorkflowsTest {
             Thread.sleep(50);
         } finally {
             Toolkit.getDefaultToolkit().removeAWTEventListener(modalInterceptor);
+        }
+    }
+
+    @Test
+    void remediationRegressionsEdtValidationChartsAndHomeSmartSearch() throws Exception {
+        TibebTheme.install();
+        Path dataDir = tempDir.resolve("tibeb-remediation-regressions");
+        List<String> capturedDialogs = new CopyOnWriteArrayList<>();
+
+        AWTEventListener modalInterceptor = event -> {
+            if (event instanceof WindowEvent we && we.getID() == WindowEvent.WINDOW_OPENED
+                    && we.getWindow() instanceof JDialog dialog && dialog.isModal()) {
+                JOptionPane pane = findOptionPane(dialog);
+                if (pane != null) {
+                    Object msg = pane.getMessage();
+                    capturedDialogs.add(dialog.getTitle() + "::" + (msg == null ? "" : msg.toString()));
+                    SwingUtilities.invokeLater(dialog::dispose);
+                }
+            }
+        };
+        Toolkit.getDefaultToolkit().addAWTEventListener(modalInterceptor, AWTEvent.WINDOW_EVENT_MASK);
+
+        try (AppContext ctx = AppContext.open(dataDir)) {
+            MainFrame[] holder = new MainFrame[1];
+            onEdt(() -> {
+                MainFrame frame = new MainFrame(ctx);
+                frame.setVisible(false);
+                holder[0] = frame;
+            });
+            MainFrame frame = holder[0];
+            try {
+                // 1. Visitor Mode Home Landing smart search & Ctrl+F + non-overlap at 1120x720 and 1320x820
+                onEdt(() -> {
+                    frame.showCard(MainFrame.CARD_HOME);
+                    assertHomeHeaderClean(frame, 1120, 720, false);
+                    assertHomeHeaderClean(frame, 1320, 820, false);
+
+                    ActionListener ctrlF = frame.homeLandingPanel().getActionForKeyStroke(
+                            KeyStroke.getKeyStroke(KeyEvent.VK_F, InputEvent.CTRL_DOWN_MASK));
+                    assertNotNull(ctrlF);
+                    ctrlF.actionPerformed(new ActionEvent(frame.homeLandingPanel(), ActionEvent.ACTION_PERFORMED, "ctrl-f"));
+                    assertTrue(frame.homeLandingPanel().search.isOpen(),
+                            "Ctrl+F must open collapsible HomeSearchBox on Home screen");
+                    assertHomeHeaderClean(frame, 1120, 720, false);
+                    assertHomeHeaderClean(frame, 1320, 820, false);
+                });
+
+                // Authenticate & seed data for Home smart search, charts, EDT errors, and secondary UI flows
+                ctx.authService().createFirstAdministrator(
+                        "AdminCheck", "Almaz Mekonnen", "addis_ababa_tibeb_2026".toCharArray());
+                ctx.authService().login("AdminCheck", "addis_ababa_tibeb_2026".toCharArray());
+                onEdt(frame::syncSessionUi);
+
+                // Admin Mode Home header non-overlap at 1120x720 (minimum) & 1320x820 (both collapsed and expanded Ctrl+F)
+                onEdt(() -> {
+                    frame.showCard(MainFrame.CARD_HOME);
+                    frame.homeLandingPanel().search.collapse();
+                    assertHomeHeaderClean(frame, 1120, 720, true);
+                    assertHomeHeaderClean(frame, 1320, 820, true);
+
+                    ActionListener ctrlF = frame.homeLandingPanel().getActionForKeyStroke(
+                            KeyStroke.getKeyStroke(KeyEvent.VK_F, InputEvent.CTRL_DOWN_MASK));
+                    ctrlF.actionPerformed(new ActionEvent(frame.homeLandingPanel(), ActionEvent.ACTION_PERFORMED, "ctrl-f"));
+                    assertHomeHeaderClean(frame, 1120, 720, true);
+                    assertHomeHeaderClean(frame, 1320, 820, true);
+                });
+
+                var weaving = ctx.craftCategoryService().findAll().getFirst();
+                var origin = ctx.craftOriginService().createOrigin(new com.tibeb.domain.CraftOrigin(
+                        null, "Gondar Heritage Guild", "Amhara", weaving.getId(), weaving.getName(),
+                        "Centuries-old ceremonial weave", "Treadle loom", ArchivalStatus.ACTIVE, null, null));
+                var artisan = ctx.artisanService().registerArtisan(new com.tibeb.domain.Artisan(
+                        null, "ART-2026-0001", "Bekele Tadesse", "Amhara", "Gondar",
+                        "Tibeb Weaving", 14, "Master weaver", "", ArchivalStatus.ACTIVE, null, null));
+                var activeProd = ctx.productService().registerProduct(new com.tibeb.domain.Product(
+                        null, "SKU-2026-0001", "Royal Shemma Dress", artisan.getId(), origin.getId(),
+                        "Cotton", "Active dress", com.tibeb.domain.MoneySantim.parseEtb("3500.00"),
+                        ProductStatus.ACTIVE, null, null));
+                ctx.productService().registerProduct(new com.tibeb.domain.Product(
+                        null, "SKU-2026-0002", "Seasonal Scarf", artisan.getId(), origin.getId(),
+                        "Cotton", "Unavailable item", com.tibeb.domain.MoneySantim.parseEtb("800.00"),
+                        ProductStatus.UNAVAILABLE, null, null));
+                var identity = ctx.digitalIdentityService().issuePassport(activeProd.getId());
+
+                // 2. Live HomeSearchBox + RouteHint interactive routing (#7 & #8) in Visitor Mode
+                ctx.authService().logout();
+                onEdt(frame::syncSessionUi);
+                onEdt(() -> {
+                    frame.showCard(MainFrame.CARD_HOME);
+                    HomeLandingPanel home = frame.homeLandingPanel();
+                    home.setSize(1120, 720);
+                    home.doLayout();
+                    home.search.field.setText("Shemma");
+                    home.doLayout();
+                    assertTrue(home.hint.isVisible(), "RouteHint must become visible when typing on Home");
+                    assertTrue(home.hint.getWidth() > 0 && home.hint.getHeight() > 0);
+                    assertTrue(home.hint.getY() >= 60);
+                    home.search.field.postActionEvent();
+                });
+                waitUntil(() -> MainFrame.CARD_CATALOGUE.equals(frame.getCurrentCard())
+                        && frame.cataloguePanel().tableModel.getRowCount() == 1,
+                        "Home keyword search opens Catalogue (#8)");
+                onEdt(() -> {
+                    HomeLandingPanel home = frame.homeLandingPanel();
+                    assertFalse(home.search.isOpen(), "HomeSearchBox must reset closed after search submit");
+                    assertTrue(home.search.field.getText().isEmpty(), "HomeSearchBox query must clear after search submit");
+                    assertFalse(home.hint.isVisible(), "RouteHint must remain hidden after search reset");
+                });
+
+                // CataloguePanel.refreshData() EDT snapshot preserves pre-set keyword filter
+                onEdt(() -> {
+                    frame.cataloguePanel().keywordField.setText("Shemma");
+                    frame.cataloguePanel().refreshData();
+                });
+                waitUntil(() -> frame.statusBarLabel.getText().contains("Loading catalogue filters & results complete.")
+                        && frame.cataloguePanel().tableModel.getRowCount() == 1,
+                        "CataloguePanel.refreshData() preserves filter cleanly on EDT");
+
+                onEdt(() -> {
+                    frame.showCard(MainFrame.CARD_HOME);
+                    HomeLandingPanel home = frame.homeLandingPanel();
+                    home.search.field.setText(identity.getPassportCode());
+                    home.doLayout();
+                    assertTrue(home.hint.isVisible());
+                    home.search.field.postActionEvent();
+                });
+                waitUntil(() -> MainFrame.CARD_STORY.equals(frame.getCurrentCard())
+                        && frame.productStoryPanel().detailPane.getText().contains("Royal Shemma Dress"),
+                        "Home passport search opens Product Story Access (#7)");
+
+                onEdt(() -> {
+                    frame.showCard(MainFrame.CARD_HOME);
+                    frame.homeLandingPanel().search.field.setText("SKU-2026-0001");
+                    frame.homeLandingPanel().search.field.postActionEvent();
+                });
+                waitUntil(() -> MainFrame.CARD_STORY.equals(frame.getCurrentCard())
+                        && frame.productStoryPanel().detailPane.getText().contains("Bekele Tadesse"),
+                        "Home SKU search opens Product Story Access (#7)");
+
+                // Returning to Home after typing an unsubmitted partial query and navigating away resets search consistently
+                onEdt(() -> {
+                    frame.showCard(MainFrame.CARD_HOME);
+                    HomeLandingPanel home = frame.homeLandingPanel();
+                    assertFalse(home.search.isOpen());
+                    assertTrue(home.search.field.getText().isEmpty());
+                    assertFalse(home.hint.isVisible());
+
+                    home.search.field.setText("partial");
+                    home.doLayout();
+                    assertTrue(home.search.isOpen());
+                    assertTrue(home.hint.isVisible());
+                    home.tabCatalogue.doClick();
+                });
+                waitUntil(() -> MainFrame.CARD_CATALOGUE.equals(frame.getCurrentCard()),
+                        "Header Catalogue tab navigates away from Home");
+                onEdt(() -> {
+                    frame.showCard(MainFrame.CARD_HOME);
+                    HomeLandingPanel home = frame.homeLandingPanel();
+                    assertFalse(home.search.isOpen(),
+                            "Returning to Home after leaving must keep HomeSearchBox collapsed");
+                    assertTrue(home.search.field.getText().isEmpty(),
+                            "Returning to Home after leaving must clear unsubmitted partial query");
+                    assertFalse(home.hint.isVisible(),
+                            "Returning to Home after leaving must keep RouteHint hidden");
+                });
+
+                // 3. Re-sign in -> Priority 1 EDT validation capture + Priority 3 RegisteredProductsReport chart metrics
+                ctx.authService().login("AdminCheck", "addis_ababa_tibeb_2026".toCharArray());
+                onEdt(frame::syncSessionUi);
+
+                // ProductsPanel invalid unit price caught cleanly on EDT
+                ProductsPanel products = frame.productsPanel();
+                onEdt(() -> frame.showCard(MainFrame.CARD_PRODUCTS));
+                waitUntil(() -> products.artisanCombo.getItemCount() >= 1 && products.tableModel.getRowCount() == 2,
+                        "Products loaded");
+                int dialogsBeforeProduct = capturedDialogs.size();
+                onEdt(() -> {
+                    products.clearButton.doClick();
+                    products.nameField.setText("Invalid Price Craft");
+                    products.materialsField.setText("Cotton");
+                    products.unitPriceField.setText("invalid-price");
+                    products.registerButton.doClick();
+                });
+                waitUntil(() -> capturedDialogs.size() > dialogsBeforeProduct,
+                        "ProductsPanel EDT validation alert triggered");
+                assertTrue(capturedDialogs.getLast().contains("Validation Error"));
+
+                // ProductsPanel secondary UI: status-only toggle (#2) & duplicate-action guard
+                onEdt(() -> {
+                    selectTableRowByText(products.table, "Seasonal Scarf");
+                    products.statusCombo.setSelectedItem(ProductStatus.ARCHIVED);
+                    products.applyStatusButton.doClick();
+                    assertFalse(products.applyStatusButton.isEnabled(),
+                            "ProductsPanel status button must disable while async DB update runs");
+                    assertFalse(products.registerButton.isEnabled(),
+                            "ProductsPanel register button must disable while async DB update runs");
+                });
+                waitUntil(() -> containsRowText(products.tableModel, "ARCHIVED") && products.registerButton.isEnabled(),
+                        "Product status updated via applyStatusButton and buttons re-enabled");
+
+                // SalesPanel invalid sale date caught cleanly on EDT + valid sale duplicate-action guard (#9)
+                SalesPanel sales = frame.salesPanel();
+                onEdt(() -> frame.showCard(MainFrame.CARD_SALES));
+                waitUntil(() -> sales.productCombo.getItemCount() >= 1, "Sales panel loaded");
+                int dialogsBeforeSale = capturedDialogs.size();
+                onEdt(() -> {
+                    sales.saleDateField.setText("2026-99-99");
+                    sales.artisanEarningField.setText("1000.00");
+                    sales.recordSaleButton.doClick();
+                });
+                waitUntil(() -> capturedDialogs.size() > dialogsBeforeSale,
+                        "SalesPanel EDT validation alert triggered");
+                assertTrue(capturedDialogs.getLast().contains("Validation Error"));
+
+                onEdt(() -> {
+                    sales.saleDateField.setText("2026-12-22");
+                    sales.artisanEarningField.setText("2500.00");
+                    sales.recordSaleButton.doClick();
+                    assertFalse(sales.recordSaleButton.isEnabled(),
+                            "Record Sale button must disable while async sale persistence runs");
+                });
+                waitUntil(() -> sales.ledgerModel.getRowCount() == 1 && sales.recordSaleButton.isEnabled(),
+                        "Sale recorded and Record Sale button re-enabled");
+
+                // AdminReportsPanel: RegisteredProductsReport chart counts ACTIVE vs Other Status accurately (#10)
+                AdminReportsPanel adminPanel = frame.adminReportsPanel();
+                onEdt(() -> frame.showCard(MainFrame.CARD_ADMIN));
+                waitUntil(() -> adminPanel.generatorCombo.getItemCount() == 4, "All 4 report generators loaded");
+
+                int dialogsBeforeFilter = capturedDialogs.size();
+                onEdt(() -> {
+                    adminPanel.fromDateField.setText("bad-date");
+                    adminPanel.generateReportButton.doClick();
+                });
+                waitUntil(() -> capturedDialogs.size() > dialogsBeforeFilter,
+                        "AdminReportsPanel EDT filter validation alert triggered");
+                assertTrue(capturedDialogs.getLast().contains("Validation Error"));
+
+                onEdt(() -> {
+                    adminPanel.fromDateField.setText("");
+                    selectComboBySubstring(adminPanel.generatorCombo, "Registered Products Report");
+                    adminPanel.generateReportButton.doClick();
+                });
+                waitUntil(() -> adminPanel.reportModel.getRowCount() == 2
+                        && adminPanel.chartPanel.getMetrics().stream()
+                        .anyMatch(m -> "ACTIVE Status".equals(m.label()) && m.value() == 1L),
+                        "RegisteredProductsReport chart accurately counts 1 ACTIVE Status product");
+                List<AnimatedSummaryBarChart.BarMetric> metrics = onEdtGet(() -> adminPanel.chartPanel.getMetrics());
+                assertEquals(2L, metrics.stream().filter(m -> "Total Rows".equals(m.label())).findFirst().orElseThrow().value());
+                assertEquals(1L, metrics.stream().filter(m -> "ACTIVE Status".equals(m.label())).findFirst().orElseThrow().value());
+                assertEquals(1L, metrics.stream().filter(m -> "Other Status".equals(m.label())).findFirst().orElseThrow().value());
+
+                // Failed administrator creation must clear password & confirmation fields on mismatch and async error
+                int dialogsBeforeMismatch = capturedDialogs.size();
+                onEdt(() -> {
+                    adminPanel.newUsernameField.setText("BadPwAdmin");
+                    adminPanel.newFullNameField.setText("Failed Admin");
+                    adminPanel.newPasswordField.setText("first_mismatch_pw");
+                    adminPanel.confirmPasswordField.setText("second_mismatch_pw");
+                    adminPanel.createAdminButton.doClick();
+                });
+                waitUntil(() -> capturedDialogs.size() > dialogsBeforeMismatch,
+                        "Password mismatch alert shown for admin creation");
+                onEdt(() -> {
+                    assertEquals(0, adminPanel.newPasswordField.getPassword().length,
+                            "Mismatch failure must clear newPasswordField");
+                    assertEquals(0, adminPanel.confirmPasswordField.getPassword().length,
+                            "Mismatch failure must clear confirmPasswordField");
+                    assertEquals("BadPwAdmin", adminPanel.newUsernameField.getText());
+                    assertTrue(adminPanel.createAdminButton.isEnabled());
+                });
+
+                int dialogsBeforeAsyncFail = capturedDialogs.size();
+                onEdt(() -> {
+                    adminPanel.newPasswordField.setText("short_pw");
+                    adminPanel.confirmPasswordField.setText("short_pw");
+                    adminPanel.createAdminButton.doClick();
+                    assertFalse(adminPanel.createAdminButton.isEnabled(),
+                            "Create Administrator button must disable while async creation runs");
+                });
+                waitUntil(() -> capturedDialogs.size() > dialogsBeforeAsyncFail && adminPanel.createAdminButton.isEnabled(),
+                        "Async password policy alert shown and Create Administrator button re-enabled");
+                onEdt(() -> {
+                    assertEquals(0, adminPanel.newPasswordField.getPassword().length,
+                            "Async admin creation failure must clear newPasswordField");
+                    assertEquals(0, adminPanel.confirmPasswordField.getPassword().length,
+                            "Async admin creation failure must clear confirmPasswordField");
+                    assertEquals("BadPwAdmin", adminPanel.newUsernameField.getText());
+                });
+
+                // Backup button duplicate-action guard check
+                Path guardedBackup = tempDir.resolve("guarded-backup.db");
+                onEdt(() -> {
+                    adminPanel.createBackupToPath(guardedBackup, false);
+                    assertFalse(adminPanel.createBackupButton.isEnabled(),
+                            "Create Backup button must disable during async WAL-safe backup");
+                    assertFalse(adminPanel.restoreBackupButton.isEnabled(),
+                            "Restore Backup button must disable during async WAL-safe backup");
+                });
+                waitUntil(() -> Files.exists(guardedBackup)
+                        && adminPanel.createBackupButton.isEnabled()
+                        && adminPanel.restoreBackupButton.isEnabled(),
+                        "Guarded backup completed and backup/restore buttons re-enabled");
+
+                // AdminReportsPanel secondary UI: update selected admin profile (#10)
+                onEdt(() -> {
+                    selectTableRowByText(adminPanel.adminTable, "AdminCheck");
+                    adminPanel.editFullNameField.setText("Almaz Mekonnen Updated");
+                    adminPanel.updateProfileButton.doClick();
+                });
+                waitUntil(() -> containsRowText(adminPanel.adminModel, "Almaz Mekonnen Updated"),
+                        "Admin profile updated via AdminReportsPanel");
+            } finally {
+                onEdt(frame::dispose);
+                Thread.sleep(100);
+            }
+        } finally {
+            Toolkit.getDefaultToolkit().removeAWTEventListener(modalInterceptor);
+        }
+    }
+
+    @Test
+    void firstRunSetupStartupPromptWorksEndToEndOnEdt() throws Exception {
+        TibebTheme.install();
+        Path dataDir = tempDir.resolve("tibeb-first-run-startup");
+        AtomicInteger firstRunOpenedCount = new AtomicInteger();
+        AtomicInteger dialogMode = new AtomicInteger(0);
+        List<String> capturedDialogs = new CopyOnWriteArrayList<>();
+
+        AWTEventListener modalInterceptor = event -> {
+            if (event instanceof WindowEvent we && we.getID() == WindowEvent.WINDOW_OPENED) {
+                if (we.getWindow() instanceof AuthDialogs.FirstAdminSetupDialog setup) {
+                    firstRunOpenedCount.incrementAndGet();
+                    int mode = dialogMode.getAndIncrement();
+                    SwingUtilities.invokeLater(() -> {
+                        if (!setup.isDisplayable()) {
+                            return;
+                        }
+                        if (mode == 0) {
+                            setup.visitorButton.doClick();
+                        } else {
+                            setup.usernameField.setText("StartupLead");
+                            setup.fullNameField.setText("Tigist Kebede");
+                            setup.passwordField.setText("tibeb_startup_first_admin_2026");
+                            setup.confirmField.setText("tibeb_startup_first_admin_2026");
+                            setup.submitButton.doClick();
+                        }
+                    });
+                } else if (we.getWindow() instanceof JDialog dialog && dialog.isModal()) {
+                    JOptionPane pane = findOptionPane(dialog);
+                    if (pane != null) {
+                        Object msg = pane.getMessage();
+                        capturedDialogs.add(dialog.getTitle() + "::" + (msg == null ? "" : msg.toString()));
+                        SwingUtilities.invokeLater(dialog::dispose);
+                    }
+                }
+            }
+        };
+        Toolkit.getDefaultToolkit().addAWTEventListener(modalInterceptor, AWTEvent.WINDOW_EVENT_MASK);
+
+        try (AppContext ctx = AppContext.open(dataDir)) {
+            MainFrame[] firstHolder = new MainFrame[1];
+            onEdt(() -> {
+                MainFrame frame = new MainFrame(ctx);
+                frame.setVisible(false);
+                firstHolder[0] = frame;
+            });
+            MainFrame frame = firstHolder[0];
+            try {
+                // 1. Real startup prompt on empty DB opens FirstAdminSetupDialog; Visitor continuation keeps read-only mode
+                onEdt(frame::checkFirstRunSetupPrompt);
+                waitUntil(() -> firstRunOpenedCount.get() == 1 && frame.setupAdminButton.isEnabled(),
+                        "Startup first-run setup dialog opened and closed into Visitor Mode");
+
+                assertFalse(ctx.authService().hasAnyAdministrator());
+                assertTrue(ctx.authService().getCurrentAdmin().isEmpty());
+                onEdt(() -> {
+                    assertEquals("Visitor Mode (Read-Only)", frame.modePillLabel.getText());
+                    assertTrue(frame.setupAdminButton.isVisible());
+                    assertFalse(frame.signInButton.isVisible());
+                    assertEquals("First-Run Admin Setup", frame.homeLandingPanel().adminBtn.getText());
+                    frame.homeLandingPanel().adminBtn.doClick();
+                });
+
+                // 2. Clicking Home First-Run Admin Setup creates initial administrator and unlocks Admin workspace
+                waitUntil(() -> firstRunOpenedCount.get() == 2
+                        && ctx.authService().getCurrentAdmin().isPresent()
+                        && frame.adminNavSection.isVisible(),
+                        "First administrator created and signed in via real first-run setup dialog");
+                assertTrue(capturedDialogs.isEmpty(), "Unexpected alert dialogs: " + capturedDialogs);
+                assertTrue(ctx.authService().hasAnyAdministrator());
+                assertEquals("StartupLead", ctx.authService().getCurrentAdmin().orElseThrow().username());
+                onEdt(() -> {
+                    assertTrue(frame.modePillLabel.getText().contains("Tigist Kebede"));
+                    assertTrue(frame.homeLandingPanel().tabAdmin.isVisible());
+                    assertEquals("Return to Visitor Mode", frame.homeLandingPanel().adminBtn.getText());
+                    assertTrue(frame.statusBarLabel.getText().contains("Tigist Kebede"));
+                });
+            } finally {
+                onEdt(frame::dispose);
+                Thread.sleep(80);
+            }
+
+            // 3. Subsequent startup on populated DB skips FirstAdminSetupDialog and shows Admin Sign In
+            ctx.authService().logout();
+            MainFrame[] secondHolder = new MainFrame[1];
+            onEdt(() -> {
+                MainFrame secondFrame = new MainFrame(ctx);
+                secondFrame.setVisible(false);
+                secondHolder[0] = secondFrame;
+            });
+            MainFrame secondFrame = secondHolder[0];
+            try {
+                onEdt(secondFrame::checkFirstRunSetupPrompt);
+                waitUntil(() -> secondFrame.signInButton.isVisible()
+                        && "Admin Sign In".equals(secondFrame.homeLandingPanel().adminBtn.getText()),
+                        "Subsequent startup switched header & Home button to Admin Sign In");
+                Thread.sleep(150);
+                onEdt(() -> {
+                    assertEquals(2, firstRunOpenedCount.get(),
+                            "Subsequent startup with existing administrator must not open FirstAdminSetupDialog");
+                    assertFalse(secondFrame.setupAdminButton.isVisible());
+                    assertTrue(secondFrame.signInButton.isVisible());
+                    assertEquals("Visitor Mode (Read-Only)", secondFrame.modePillLabel.getText());
+                });
+            } finally {
+                onEdt(secondFrame::dispose);
+                Thread.sleep(80);
+            }
+        } finally {
+            Toolkit.getDefaultToolkit().removeAWTEventListener(modalInterceptor);
+        }
+    }
+
+    private static void assertHomeHeaderClean(MainFrame frame, int width, int height, boolean adminMode) {
+        HomeLandingPanel home = frame.homeLandingPanel();
+        home.setSize(width, height);
+        home.doLayout();
+
+        assertTrue(home.search.isVisible(), "HomeSearchBox must be visible at " + width + "x" + height);
+        assertEquals(HomeSearchBox.H, home.search.getHeight());
+        assertTrue(home.search.getWidth() >= HomeSearchBox.H);
+        assertEquals(adminMode, home.tabAdmin.isVisible());
+
+        List<Component> headerItems = new ArrayList<>(List.of(
+                home.brand, home.tabHome, home.tabCatalogue, home.tabStory, home.tabAdmin,
+                home.search, home.pill, home.adminBtn));
+        List<Rectangle> visibleBounds = new ArrayList<>();
+        List<String> names = List.of("brand", "tabHome", "tabCatalogue", "tabStory", "tabAdmin", "search", "pill", "adminBtn");
+        List<String> visibleNames = new ArrayList<>();
+
+        for (int i = 0; i < headerItems.size(); i++) {
+            Component c = headerItems.get(i);
+            if (!c.isVisible()) {
+                continue;
+            }
+            Rectangle r = c.getBounds();
+            assertTrue(r.width > 0 && r.height > 0, names.get(i) + " must have positive size at " + width + "x" + height);
+            assertTrue(r.x >= 0 && r.x + r.width <= width,
+                    names.get(i) + " overflows horizontally at " + width + ": " + r);
+            assertTrue(r.y >= 0 && r.y + r.height <= 64,
+                    names.get(i) + " overflows header vertically at " + width + ": " + r);
+            visibleBounds.add(r);
+            visibleNames.add(names.get(i));
+        }
+        for (int i = 0; i < visibleBounds.size(); i++) {
+            for (int j = i + 1; j < visibleBounds.size(); j++) {
+                assertFalse(visibleBounds.get(i).intersects(visibleBounds.get(j)),
+                        "Overlap at " + width + "x" + height + " (admin=" + adminMode + ", searchOpen=" + home.search.isOpen()
+                                + ") between " + visibleNames.get(i) + "=" + visibleBounds.get(i)
+                                + " and " + visibleNames.get(j) + "=" + visibleBounds.get(j));
+            }
         }
     }
 

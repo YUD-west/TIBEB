@@ -57,6 +57,8 @@ public class DigitalIdentityQrPanel extends JPanel implements TibebView {
 
     private List<ProductIdentityRow> rows = List.of();
     private ProductIdentityRow selectedRow;
+    private boolean mutationInFlight;
+    private boolean exportInFlight;
 
     public DigitalIdentityQrPanel(DigitalIdentityService identityService,
                                   QrCodeService qrCodeService,
@@ -236,8 +238,19 @@ public class DigitalIdentityQrPanel extends JPanel implements TibebView {
         updateButtonStates();
     }
 
+    private void setMutationBusy(boolean busy) {
+        this.mutationInFlight = busy;
+        updateButtonStates();
+    }
+
+    private void setExportBusy(boolean busy) {
+        this.exportInFlight = busy;
+        updateButtonStates();
+    }
+
     private void updateButtonStates() {
-        boolean hasRow = selectedRow != null;
+        boolean activeGuard = !mutationInFlight;
+        boolean hasRow = activeGuard && selectedRow != null;
         boolean hasIdentity = hasRow && selectedRow.identity() != null;
         boolean isActiveIdentity = hasIdentity && selectedRow.identity().getStatus() == IdentityStatus.ACTIVE;
 
@@ -245,59 +258,67 @@ public class DigitalIdentityQrPanel extends JPanel implements TibebView {
         refreshSnapshotButton.setEnabled(hasIdentity);
         revokeButton.setEnabled(hasIdentity && isActiveIdentity);
         reactivateButton.setEnabled(hasIdentity && !isActiveIdentity);
-        exportPngButton.setEnabled(hasIdentity);
+        exportPngButton.setEnabled(selectedRow != null && selectedRow.identity() != null && !exportInFlight);
     }
 
     void issuePassport() {
-        if (selectedRow == null) {
+        if (mutationInFlight || selectedRow == null) {
             return;
         }
         long productId = selectedRow.product().getId();
+        setMutationBusy(true);
         AsyncTaskRunner.run(this, "Issuing digital passport",
                 () -> identityService.issuePassport(productId),
                 saved -> refreshData(),
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setMutationBusy(false));
     }
 
     void refreshSnapshot() {
-        if (selectedRow == null) {
+        if (mutationInFlight || selectedRow == null) {
             return;
         }
         long productId = selectedRow.product().getId();
+        setMutationBusy(true);
         AsyncTaskRunner.run(this, "Refreshing passport snapshot",
                 () -> identityService.refreshPassportSnapshot(productId),
                 saved -> refreshData(),
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setMutationBusy(false));
     }
 
     void revokePassport() {
-        if (selectedRow == null) {
+        if (mutationInFlight || selectedRow == null) {
             return;
         }
         long productId = selectedRow.product().getId();
+        setMutationBusy(true);
         AsyncTaskRunner.run(this, "Revoking passport",
                 () -> identityService.revokePassport(productId),
                 saved -> refreshData(),
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setMutationBusy(false));
     }
 
     void reactivatePassport() {
-        if (selectedRow == null) {
+        if (mutationInFlight || selectedRow == null) {
             return;
         }
         long productId = selectedRow.product().getId();
+        setMutationBusy(true);
         AsyncTaskRunner.run(this, "Reactivating passport",
                 () -> identityService.reactivatePassport(productId),
                 saved -> refreshData(),
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setMutationBusy(false));
     }
 
     void exportPng() {
-        if (selectedRow == null || selectedRow.identity() == null) {
+        if (exportInFlight || selectedRow == null || selectedRow.identity() == null) {
             return;
         }
         JFileChooser chooser = new JFileChooser();
@@ -315,6 +336,10 @@ public class DigitalIdentityQrPanel extends JPanel implements TibebView {
     }
 
     public void exportPngToPath(long productId, Path destinationFile, boolean showConfirmation) {
+        if (exportInFlight) {
+            return;
+        }
+        setExportBusy(true);
         AsyncTaskRunner.run(this, "Exporting QR PNG label",
                 () -> qrCodeService.exportQrPng(productId, destinationFile, QrCodeService.DEFAULT_QR_SIZE_PX),
                 written -> {
@@ -325,7 +350,8 @@ public class DigitalIdentityQrPanel extends JPanel implements TibebView {
                     }
                 },
                 statusSink,
-                onAuthLost);
+                onAuthLost,
+                () -> setExportBusy(false));
     }
 
     public record ProductIdentityRow(Product product, DigitalIdentity identity, boolean stale) {

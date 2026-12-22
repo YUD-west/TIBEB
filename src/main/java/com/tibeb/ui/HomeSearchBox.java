@@ -53,6 +53,11 @@ final class HomeSearchBox extends JComponent {
 
         field.getDocument().addDocumentListener(new DocumentListener() {
             void fire() {
+                if (!open && !field.getText().isEmpty()) {
+                    open = true;
+                    t = 1f;
+                    field.setVisible(true);
+                }
                 onChange.accept(field.getText());
             }
 
@@ -123,6 +128,10 @@ final class HomeSearchBox extends JComponent {
         });
     }
 
+    boolean isOpen() {
+        return open;
+    }
+
     void stopAnimation() {
         anim.stop();
     }
@@ -147,6 +156,10 @@ final class HomeSearchBox extends JComponent {
         open = true;
         anim.start();
         field.setVisible(true);
+        if (getParent() != null) {
+            getParent().doLayout();
+            getParent().repaint();
+        }
         field.requestFocusInWindow();
     }
 
@@ -155,6 +168,23 @@ final class HomeSearchBox extends JComponent {
         anim.start();
         if (field.hasFocus() && getParent() != null) {
             getParent().requestFocusInWindow();
+        }
+    }
+
+    void reset() {
+        open = false;
+        t = 0f;
+        anim.stop();
+        field.setVisible(false);
+        if (!field.getText().isEmpty()) {
+            field.setText("");
+        }
+        if (field.hasFocus() && getParent() != null) {
+            getParent().requestFocusInWindow();
+        }
+        if (getParent() != null) {
+            getParent().doLayout();
+            getParent().repaint();
         }
     }
 

@@ -52,6 +52,9 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.PreparedStatement;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneOffset;
 import java.util.EnumMap;
 import java.util.Map;
 
@@ -496,6 +499,35 @@ class QrCanonicalizationAndServiceTest {
             assertThrows(AuthorizationException.class, () -> env.qrCodeService().renderQrImage(activeProduct.getId(), 300));
             assertThrows(AuthorizationException.class,
                     () -> env.qrCodeService().exportQrPng(activeProduct.getId(), tempDir.resolve("denied.png"), 300));
+        }
+    }
+
+    @Test
+    void digitalIdentityDaoPreservesClockIssuedAtTimestamp() throws Exception {
+        try (Env env = openAuthenticatedEnv("qr-clock-issued-at")) {
+            CraftCategory weaving = env.categoryDao().findByName("Traditional Weaving").orElseThrow();
+            CraftOrigin origin = env.originDao().insert(new CraftOrigin(
+                    null, "Dorze", "South Ethiopia", weaving.getId(), weaving.getName(),
+                    "Highland weave", "Loom", ArchivalStatus.ACTIVE, null, null));
+            Artisan artisan = env.artisanDao().insert(new Artisan(
+                    null, "ART-2025-0001", "Tadesse Lemma", "South Ethiopia", "Dorze",
+                    "Weaving", 15, "Bio", "", ArchivalStatus.ACTIVE, null, null));
+            Product product = env.productDao().insert(new Product(
+                    null, "SKU-2025-0001", "Dorze Shamma", artisan.getId(), origin.getId(),
+                    "Cotton", "", MoneySantim.parseEtb("2100.00"), ProductStatus.ACTIVE, null, null));
+
+            Instant fixedInstant = Instant.parse("2025-07-15T08:30:00Z");
+            Clock fixedClock = Clock.fixed(fixedInstant, ZoneOffset.UTC);
+            DigitalIdentityService clockedService = new DigitalIdentityService(
+                    env.identityDao(), env.passportQueryDao(), env.productDao(),
+                    env.storyDao(), env.formatter(), env.authService(), fixedClock);
+
+            DigitalIdentity issued = clockedService.issuePassport(product.getId());
+            assertEquals("TIBEB-2025-000001", issued.getPassportCode());
+            assertEquals(fixedInstant, issued.getIssuedAt());
+
+            DigitalIdentity reloaded = env.identityDao().findByProductId(product.getId()).orElseThrow();
+            assertEquals(fixedInstant, reloaded.getIssuedAt());
         }
     }
 }

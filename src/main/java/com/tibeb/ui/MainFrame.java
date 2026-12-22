@@ -69,6 +69,12 @@ public class MainFrame extends JFrame {
     final AdminReportsPanel adminReportsPanel;
 
     private String currentCard = CARD_HOME;
+    private boolean cachedHasAnyAdmin;
+    private boolean adminPresenceCheckInFlight;
+    private boolean adminPresenceCheckQueued;
+    private boolean adminLoginCheckInFlight;
+    private boolean firstAdminSetupInFlight;
+    private boolean disposed;
 
     public MainFrame(AppContext context) {
         super("TIBEB — Ethiopian Artisan Digital Identity & Craft Storytelling Platform");
@@ -156,7 +162,7 @@ public class MainFrame extends JFrame {
         // Workspace Panels
         productStoryPanel = new ProductStoryPanel(context.productStoryAccessService(), this::setStatus);
         cataloguePanel = new CataloguePanel(context.catalogueService(), this::setStatus, productId -> {
-            showCard(CARD_STORY);
+            showCard(CARD_STORY, false);
             productStoryPanel.loadByProductId(productId);
         });
         homeLandingPanel = new HomeLandingPanel(
@@ -237,14 +243,14 @@ public class MainFrame extends JFrame {
             return;
         }
         if (HomeLandingPanel.isDirectStoryQuery(q)) {
-            showCard(CARD_STORY);
-            if (q.toUpperCase().startsWith("SKU-")) {
+            showCard(CARD_STORY, false);
+            if (q.toUpperCase(java.util.Locale.ROOT).startsWith("SKU-")) {
                 productStoryPanel.lookupBySku(q);
             } else {
                 productStoryPanel.lookupByPassportCode(q);
             }
         } else {
-            showCard(CARD_CATALOGUE);
+            showCard(CARD_CATALOGUE, false);
             cataloguePanel.searchForKeyword(q);
         }
     }
@@ -253,8 +259,12 @@ public class MainFrame extends JFrame {
         AsyncTaskRunner.run(this, "Checking administrator initialization",
                 () -> context.authService().hasAnyAdministrator(),
                 hasAdmin -> {
-                    syncSessionUi();
-                    if (!hasAdmin) {
+                    if (disposed) {
+                        return;
+                    }
+                    this.cachedHasAnyAdmin = hasAdmin;
+                    applySessionUi(context.authService().getCurrentAdmin(), hasAdmin);
+                    if (!hasAdmin && !firstAdminSetupInFlight && context.authService().getCurrentAdmin().isEmpty()) {
                         openFirstAdminSetup();
                     }
                 },
@@ -263,29 +273,106 @@ public class MainFrame extends JFrame {
     }
 
     public void openFirstAdminSetup() {
-        AdminSummary admin = AuthDialogs.showFirstAdminSetup(this, context.authService(), this::setStatus);
-        if (admin != null) {
-            setStatus("Initial administrator created and signed in: " + admin.fullName());
+        if (disposed || firstAdminSetupInFlight) {
+            return;
         }
-        syncSessionUi();
+        firstAdminSetupInFlight = true;
+        setAuthActionTriggersEnabled(false);
+        try {
+            AdminSummary admin = AuthDialogs.showFirstAdminSetup(this, context.authService(), this::setStatus);
+            if (admin != null) {
+                this.cachedHasAnyAdmin = true;
+                setStatus("Initial administrator created and signed in: " + admin.fullName());
+            }
+            syncSessionUi();
+        } finally {
+            firstAdminSetupInFlight = false;
+            setAuthActionTriggersEnabled(true);
+        }
     }
 
     public void openAdminLogin() {
-        if (!context.authService().hasAnyAdministrator()) {
-            openFirstAdminSetup();
+        if (adminLoginCheckInFlight) {
             return;
         }
-        AdminSummary admin = AuthDialogs.showLogin(this, context.authService(), this::setStatus);
-        if (admin != null) {
-            setStatus("Signed in as Administrator: " + admin.fullName());
-        }
-        syncSessionUi();
+        adminLoginCheckInFlight = true;
+        setAuthActionTriggersEnabled(false);
+        AsyncTaskRunner.run(this, "Checking administrator status",
+                () -> context.authService().hasAnyAdministrator(),
+                hasAnyAdmin -> {
+                    this.cachedHasAnyAdmin = hasAnyAdmin;
+                    applySessionUi(context.authService().getCurrentAdmin(), hasAnyAdmin);
+                    if (!hasAnyAdmin) {
+                        openFirstAdminSetup();
+                    } else {
+                        AdminSummary admin = AuthDialogs.showLogin(this, context.authService(), this::setStatus);
+                        if (admin != null) {
+                            this.cachedHasAnyAdmin = true;
+                            setStatus("Signed in as Administrator: " + admin.fullName());
+                        }
+                        syncSessionUi();
+                    }
+                },
+                this::setStatus,
+                this::syncSessionUi,
+                () -> {
+                    adminLoginCheckInFlight = false;
+                    setAuthActionTriggersEnabled(true);
+                });
     }
 
     public void syncSessionUi() {
         Optional<AdminSummary> current = context.authService().getCurrentAdmin();
+        if (current.isPresent()) {
+            this.cachedHasAnyAdmin = true;
+        }
+        applySessionUi(current, this.cachedHasAnyAdmin);
+        if (current.isEmpty()) {
+            refreshAdminPresenceAsync();
+        }
+    }
+
+    private void refreshAdminPresenceAsync() {
+        if (disposed) {
+            return;
+        }
+        if (adminPresenceCheckInFlight) {
+            adminPresenceCheckQueued = true;
+            return;
+        }
+        adminPresenceCheckInFlight = true;
+        AsyncTaskRunner.run(null, "Refreshing administrator availability",
+                () -> context.authService().hasAnyAdministrator(),
+                hasAnyAdmin -> {
+                    if (disposed) {
+                        return;
+                    }
+                    Optional<AdminSummary> live = context.authService().getCurrentAdmin();
+                    boolean resolved = live.isPresent() || hasAnyAdmin;
+                    if (resolved != this.cachedHasAnyAdmin) {
+                        this.cachedHasAnyAdmin = resolved;
+                        applySessionUi(live, resolved);
+                    }
+                },
+                null,
+                null,
+                () -> {
+                    adminPresenceCheckInFlight = false;
+                    if (adminPresenceCheckQueued && !disposed) {
+                        adminPresenceCheckQueued = false;
+                        refreshAdminPresenceAsync();
+                    }
+                });
+    }
+
+    private void setAuthActionTriggersEnabled(boolean enabled) {
+        setupAdminButton.setEnabled(enabled);
+        signInButton.setEnabled(enabled);
+        homeLandingPanel.adminBtn.setEnabled(enabled);
+    }
+
+    private void applySessionUi(Optional<AdminSummary> current, boolean hasAnyAdmin) {
         boolean isAdmin = current.isPresent();
-        boolean hasAnyAdmin = context.authService().hasAnyAdministrator();
 
         if (isAdmin) {
             AdminSummary a = current.get();
@@ -314,8 +401,16 @@ public class MainFrame extends JFrame {
     }
 
     public void showCard(String cardId) {
+        showCard(cardId, true);
+    }
+
+    private void showCard(String cardId, boolean refreshView) {
+        String previousCard = this.currentCard;
         this.currentCard = cardId;
         boolean isHome = CARD_HOME.equals(cardId);
+        if (!isHome && CARD_HOME.equals(previousCard)) {
+            homeLandingPanel.resetSearch();
+        }
         headerWrapper.setVisible(!isHome);
         sidebar.setVisible(!isHome);
         statusBar.setVisible(!isHome);
@@ -332,9 +427,11 @@ public class MainFrame extends JFrame {
             btn.setForeground(active ? TibebTheme.IVORY : TibebTheme.CHARCOAL_INK);
             btn.setFont(active ? TibebTheme.FONT_BOLD : TibebTheme.FONT_BODY);
         }
-        TibebView view = views.get(cardId);
-        if (view != null) {
-            view.refreshData();
+        if (refreshView) {
+            TibebView view = views.get(cardId);
+            if (view != null) {
+                view.refreshData();
+            }
         }
         revalidate();
         repaint();
@@ -346,6 +443,7 @@ public class MainFrame extends JFrame {
 
     @Override
     public void dispose() {
+        this.disposed = true;
         homeLandingPanel.disposeResources();
         super.dispose();
     }

@@ -70,8 +70,21 @@ Copy-Item $ShadedJar (Join-Path $InputDir "tibeb-desktop-1.0.0.jar")
 if ($LASTEXITCODE -ne 0) { throw "jpackage failed." }
 
 Write-Host "=== 5. Compiling Inno Setup 6 installer ==="
-$Iscc = "C:\Users\Administrator\AppData\Local\Programs\Inno Setup 6\ISCC.exe"
-if (-not (Test-Path $Iscc)) { throw "Missing Inno Setup ISCC.exe at $Iscc" }
+$Iscc = $null
+$IsccCmd = Get-Command iscc.exe -ErrorAction SilentlyContinue
+if ($IsccCmd) {
+    $Iscc = $IsccCmd.Source
+} else {
+    $CandidateIsccPaths = @(
+        (Join-Path $env:LOCALAPPDATA "Programs\Inno Setup 6\ISCC.exe"),
+        (Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"),
+        (Join-Path $env:ProgramFiles "Inno Setup 6\ISCC.exe")
+    ) | Where-Object { $_ }
+    $Iscc = $CandidateIsccPaths | Where-Object { Test-Path $_ } | Select-Object -First 1
+}
+if (-not $Iscc -or -not (Test-Path $Iscc)) {
+    throw "Missing Inno Setup 6 compiler (ISCC.exe). Install Inno Setup 6 or ensure iscc.exe is on PATH."
+}
 & $Iscc (Join-Path $ProjectRoot "installer\tibeb-installer.iss")
 if ($LASTEXITCODE -ne 0) { throw "ISCC failed." }
 
