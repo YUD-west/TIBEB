@@ -8,6 +8,7 @@ import com.tibeb.domain.Product;
 import com.tibeb.domain.ProductStatus;
 import com.tibeb.service.ArtisanService;
 import com.tibeb.service.CraftOriginService;
+import com.tibeb.service.MediaCatalogService;
 import com.tibeb.service.ProductService;
 import com.tibeb.ui.ComboItem;
 import javafx.beans.property.ReadOnlyObjectWrapper;
@@ -57,6 +58,7 @@ public final class ProductsScreen extends BorderPane implements FxView {
     final TextArea descArea = new TextArea();
     final Label optionANote = new Label(
             "Option A rule: Artisan assignment locks permanently once linked stories or sales exist; unrelated fields remain editable even if referenced artisan/origin/category is later archived.");
+    final VBox productMediaPanel = FxMediaSupport.buildCompactContextMediaPanel("Category Visual Reference (Illustrative)", 96, 62);
 
     final Button registerButton = FxTheme.primaryButton("Register Product");
     final Button updateButton = FxTheme.goldButton("Save Changes");
@@ -157,8 +159,8 @@ public final class ProductsScreen extends BorderPane implements FxView {
         FlowPane btns = FxTheme.buttonRow(
                 registerButton, updateButton, applyStatusButton, clearButton, deleteButton);
 
-        VBox formBody = new VBox(10, optionANote, FxAdminUi.wrapFormScroll(formGrid), btns);
-        VBox.setVgrow(formBody.getChildren().get(1), Priority.ALWAYS);
+        VBox formBody = new VBox(8, optionANote, productMediaPanel, FxAdminUi.wrapFormScroll(formGrid), btns);
+        VBox.setVgrow(formBody.getChildren().get(2), Priority.ALWAYS);
         VBox formCard = FxTheme.card("Product Form", formBody);
         formCard.setMinWidth(350);
         formCard.setPrefWidth(400);
@@ -167,10 +169,14 @@ public final class ProductsScreen extends BorderPane implements FxView {
 
         wireEvents();
         updateButtonStates();
+        updateProductMediaPreview();
     }
 
     private void wireEvents() {
         table.getSelectionModel().selectedItemProperty().addListener((obs, o, n) -> onRowSelected(n));
+        originCombo.valueProperty().addListener((obs, o, n) -> updateProductMediaPreview());
+        nameField.textProperty().addListener((obs, o, n) -> updateProductMediaPreview());
+        materialsField.textProperty().addListener((obs, o, n) -> updateProductMediaPreview());
         suggestSkuButton.setOnAction(e -> suggestSku());
         clearButton.setOnAction(e -> clearForm());
         registerButton.setOnAction(e -> registerProduct());
@@ -256,6 +262,7 @@ public final class ProductsScreen extends BorderPane implements FxView {
         statusCombo.setValue(p.getStatus());
         descArea.setText(p.getDescription());
         updateButtonStates();
+        updateProductMediaPreview();
     }
 
     private void setMutationBusy(boolean busy) {
@@ -283,6 +290,26 @@ public final class ProductsScreen extends BorderPane implements FxView {
         statusCombo.setValue(ProductStatus.ACTIVE);
         descArea.clear();
         updateButtonStates();
+        updateProductMediaPreview();
+    }
+
+    private void updateProductMediaPreview() {
+        ComboItem<CraftOrigin> orgItem = originCombo.getValue();
+        CraftOrigin origin = orgItem != null ? orgItem.value() : null;
+        String category = origin != null ? origin.getCraftCategoryName() : "";
+        String originMeta = origin != null ? origin.getOriginName() + " " + origin.getRegion() : "";
+        String title = nameField.getText();
+        String materials = materialsField.getText();
+        String seed = selectedProduct != null && selectedProduct.getProductSku() != null
+                ? "prod:" + selectedProduct.getProductSku()
+                : "cat:" + category + ":" + title;
+        FxMediaSupport.updateContextMediaPanel(
+                productMediaPanel,
+                MediaCatalogService.bundled().selectCraftMedia(
+                        category, title, materials + " " + originMeta, seed, FxMediaSupport.currentRotationEpoch()),
+                category,
+                "Category Ref.",
+                "Vector craft emblem (illustrative photo shown for matched categories)");
     }
 
     private void suggestSku() {

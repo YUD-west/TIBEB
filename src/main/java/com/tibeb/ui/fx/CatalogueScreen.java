@@ -7,6 +7,8 @@ import com.tibeb.domain.CraftCategory;
 import com.tibeb.domain.CraftOrigin;
 import com.tibeb.domain.ProductStatus;
 import com.tibeb.service.CatalogueService;
+import com.tibeb.service.MediaAssetRecord;
+import com.tibeb.service.MediaCatalogService;
 import com.tibeb.ui.ComboItem;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -33,6 +35,7 @@ import javafx.scene.layout.VBox;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.LongConsumer;
 
@@ -59,6 +62,7 @@ public final class CatalogueScreen extends BorderPane implements FxView {
 
     final ToggleButton cardsToggle = new ToggleButton("Cards");
     final ToggleButton tableToggle = new ToggleButton("Full Table");
+    final Button refreshVisualsButton = FxTheme.secondaryButton("Next Visuals");
     final FlowPane craftChipsRow = new FlowPane(8, 8);
 
     final FlowPane cardsGrid = new FlowPane(16, 16);
@@ -97,7 +101,11 @@ public final class CatalogueScreen extends BorderPane implements FxView {
             }
             syncResultsVisibility();
         });
-        FlowPane viewModeRow = FxTheme.buttonRow(cardsToggle, tableToggle);
+        refreshVisualsButton.setOnAction(e -> {
+            FxMediaSupport.advanceRotationEpoch();
+            rebuildCards();
+        });
+        FlowPane viewModeRow = FxTheme.buttonRow(cardsToggle, tableToggle, refreshVisualsButton);
 
         HBox header = FxTheme.screenHeader(
                 "በእጅ የተሠራ",
@@ -492,12 +500,30 @@ public final class CatalogueScreen extends BorderPane implements FxView {
 
             StackPane artBanner = new StackPane();
             artBanner.getStyleClass().add("tibeb-product-card-art");
-            artBanner.setPrefHeight(104);
-            artBanner.getChildren().add(TibebVectorArt.forCraft(item.craftCategoryName(), 220, 96, false));
+            artBanner.setPrefSize(224, 104);
+            artBanner.setMaxWidth(Double.MAX_VALUE);
+            Region mediaSlot = new Region();
+            mediaSlot.getProperties().put("tibeb.mediaLayer", Boolean.TRUE);
             Label stBadge = FxTheme.statusBadge(item.productStatus().name());
             StackPane.setAlignment(stBadge, Pos.TOP_RIGHT);
             StackPane.setMargin(stBadge, new Insets(6));
-            artBanner.getChildren().add(stBadge);
+            artBanner.getChildren().addAll(mediaSlot, stBadge);
+
+            Optional<MediaAssetRecord> craftMedia = MediaCatalogService.bundled().selectCraftMedia(
+                    item.craftCategoryName(),
+                    item.productName(),
+                    item.originName() + " " + item.originRegion(),
+                    "prod:" + item.productSku(),
+                    FxMediaSupport.currentRotationEpoch());
+            FxMediaSupport.loadCraftMedia(
+                    artBanner,
+                    craftMedia,
+                    item.craftCategoryName(),
+                    224,
+                    104,
+                    false,
+                    craftMedia.isPresent() ? "Category Ref." : null,
+                    null);
 
             VBox info = new VBox(4);
             info.setPadding(new Insets(4, 12, 12, 12));

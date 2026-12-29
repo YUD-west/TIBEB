@@ -1,5 +1,7 @@
 package com.tibeb.ui.fx;
 
+import com.tibeb.service.MediaAssetRecord;
+import com.tibeb.service.MediaCatalogService;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.canvas.Canvas;
@@ -17,25 +19,37 @@ import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
 
 import java.util.Objects;
+import java.util.Optional;
 import java.util.function.Consumer;
 
 /**
- * Step 2: JavaFX Home / Landing screen matching Home.png with vector Ethiopian craft art
- * (mesob basket and clay jebena), no video playback, dual primary CTAs, and 4 craft links.
+ * Step 2: JavaFX Home / Landing screen matching Home.png with rotating offline heritage
+ * photography + vector craft fallback, no automatic video playback, dual CTAs, and 4 craft links.
  */
 public final class HomeScreen extends BorderPane implements FxView {
 
     final Button exploreButton = FxTheme.primaryButton("Explore collection");
     final Button verifyStoryButton = new Button("Verify a story");
+    final Button refreshVisualButton = new Button("Next visual");
     final FlowPane heroCtaRow;
     final FlowPane craftLinksRow = new FlowPane(12, 8);
+    final StackPane showcaseViewport = new StackPane();
+    final Label showcaseCaptionLabel = new Label("Ethiopian Handmade Craft Heritage");
 
     private final Consumer<FxRoute> onNavigate;
     private final Consumer<String> onExploreCraft;
+    private final MediaCatalogService mediaCatalog;
 
     public HomeScreen(Consumer<FxRoute> onNavigate, Consumer<String> onExploreCraft) {
+        this(onNavigate, onExploreCraft, MediaCatalogService.bundled());
+    }
+
+    public HomeScreen(Consumer<FxRoute> onNavigate,
+                      Consumer<String> onExploreCraft,
+                      MediaCatalogService mediaCatalog) {
         this.onNavigate = Objects.requireNonNull(onNavigate, "onNavigate");
         this.onExploreCraft = Objects.requireNonNull(onExploreCraft, "onExploreCraft");
+        this.mediaCatalog = Objects.requireNonNull(mediaCatalog, "mediaCatalog");
 
         getStyleClass().add("tibeb-hero");
         setMinSize(0, 0);
@@ -96,17 +110,43 @@ public final class HomeScreen extends BorderPane implements FxView {
 
         copyColumn.getChildren().addAll(eyebrow, headline, subtitle, heroCtaRow, searchHint);
 
-        // Right vector craft art column (mesob + jebena, pure Canvas)
-        StackPane artPane = new StackPane();
-        artPane.setAlignment(Pos.CENTER);
-        artPane.setMinSize(220, 190);
-        artPane.setPrefSize(400, 320);
-        Canvas artCanvas = new Canvas(340, 290);
-        artPane.getChildren().add(artCanvas);
-        artPane.widthProperty().addListener((o, ov, nv) -> redrawArt(artCanvas, artPane));
-        artPane.heightProperty().addListener((o, ov, nv) -> redrawArt(artCanvas, artPane));
-        TibebVectorArt.paintHeroCraftTableau(artCanvas, 340, 290);
+        // Right heritage visual showcase (framed curated craft photo + vector craft art fallback)
+        VBox artPane = new VBox(8);
+        artPane.getStyleClass().add("tibeb-home-showcase");
+        artPane.setAlignment(Pos.CENTER_LEFT);
+        artPane.setMinWidth(260);
+        artPane.setPrefWidth(340);
+        artPane.setMaxWidth(368);
+        artPane.setMaxHeight(Region.USE_PREF_SIZE);
+
+        showcaseViewport.setMinSize(240, 152);
+        showcaseViewport.setPrefSize(320, 196);
+        showcaseViewport.setMaxSize(346, 212);
+        showcaseViewport.setAlignment(Pos.CENTER);
+
+        showcaseCaptionLabel.getStyleClass().add("tibeb-home-showcase-caption");
+        showcaseCaptionLabel.setWrapText(true);
+        showcaseCaptionLabel.setMaxWidth(240);
+
+        refreshVisualButton.getStyleClass().add("tibeb-btn-hero-outline");
+        refreshVisualButton.setMinWidth(Region.USE_PREF_SIZE);
+        refreshVisualButton.setOnAction(e -> {
+            FxMediaSupport.advanceRotationEpoch();
+            loadHeroVisual();
+        });
+
+        HBox showcaseFooter = new HBox(8, showcaseCaptionLabel, new Region(), refreshVisualButton);
+        HBox.setHgrow(showcaseFooter.getChildren().get(1), Priority.ALWAYS);
+        showcaseFooter.setAlignment(Pos.CENTER_LEFT);
+
+        HBox topTag = new HBox(6,
+                TibebVectorArt.brandEmblem(18),
+                labelWithClass("HERITAGE ARCHIVE VISUAL", "tibeb-hero-eyebrow"));
+        topTag.setAlignment(Pos.CENTER_LEFT);
+
+        artPane.getChildren().addAll(topTag, showcaseViewport, showcaseFooter);
         HBox.setHgrow(artPane, Priority.SOMETIMES);
+        loadHeroVisual();
 
         heroColumns.getChildren().addAll(copyColumn, artPane);
         heroArea.getChildren().addAll(backdropHost, heroColumns);
@@ -134,12 +174,30 @@ public final class HomeScreen extends BorderPane implements FxView {
         setBottom(footerStrip);
     }
 
-    private static void redrawArt(Canvas canvas, Pane container) {
-        double w = Math.max(200, Math.min(460, container.getWidth()));
-        double h = Math.max(190, Math.min(380, container.getHeight()));
-        canvas.setWidth(w);
-        canvas.setHeight(h);
-        TibebVectorArt.paintHeroCraftTableau(canvas, w, h);
+    private static Label labelWithClass(String text, String styleClass) {
+        Label lbl = new Label(text);
+        lbl.getStyleClass().add(styleClass);
+        return lbl;
+    }
+
+    private void loadHeroVisual() {
+        Optional<MediaAssetRecord> spotlight = mediaCatalog.selectSpotlight(
+                "home-hero", FxMediaSupport.currentRotationEpoch());
+        FxMediaSupport.loadCraftMedia(
+                showcaseViewport,
+                spotlight,
+                "Traditional Weaving",
+                320,
+                196,
+                false,
+                spotlight.isPresent() ? "Heritage Ref." : null,
+                applied -> {
+                    if (applied != null) {
+                        showcaseCaptionLabel.setText(applied.craftCategory() + " — " + applied.attribution());
+                    } else {
+                        showcaseCaptionLabel.setText("Handwoven Ethiopian Tibeb & Ceramic Heritage");
+                    }
+                });
     }
 
     private void addCraftLink(String geez, String english) {
@@ -159,6 +217,6 @@ public final class HomeScreen extends BorderPane implements FxView {
 
     @Override
     public void refreshData() {
-        // Home uses offline vector craft artwork and live header search without blocking queries.
+        loadHeroVisual();
     }
 }

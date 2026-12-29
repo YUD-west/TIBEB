@@ -29,6 +29,10 @@ public final class FxAsyncRunner {
     private FxAsyncRunner() {
     }
 
+    static ExecutorService executor() {
+        return WORKER_POOL;
+    }
+
     public static <T> void run(Node ownerNode,
                                String actionLabel,
                                Callable<T> backgroundTask,

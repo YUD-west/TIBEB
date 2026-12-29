@@ -5,6 +5,8 @@ import com.tibeb.domain.ValidationException;
 import com.tibeb.service.AdminSummary;
 import com.tibeb.service.AuthService;
 import com.tibeb.service.BackupService;
+import com.tibeb.service.MediaAssetRecord;
+import com.tibeb.service.MediaCatalogService;
 import com.tibeb.service.ReportFilter;
 import com.tibeb.service.ReportGenerator;
 import com.tibeb.service.ReportService;
@@ -46,6 +48,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.function.Consumer;
 
 /**
@@ -213,11 +216,59 @@ public final class AdminScreen extends BorderPane implements FxView {
         generateReportButton.setOnAction(e -> runSelectedReport());
         exportCsvButton.setOnAction(e -> chooseAndExportCsv());
 
-        VBox content = new VBox(10, filterCard, split);
+        VBox spotlightCard = buildDashboardMediaSpotlightCard();
+
+        VBox content = new VBox(10, filterCard, split, spotlightCard);
         content.setPadding(new Insets(8, 0, 8, 0));
         javafx.scene.control.ScrollPane scroll = FxAdminUi.wrapFormScroll(content);
         scroll.setPadding(Insets.EMPTY);
         return scroll;
+    }
+
+    private VBox buildDashboardMediaSpotlightCard() {
+        javafx.scene.layout.StackPane thumb = new javafx.scene.layout.StackPane();
+        thumb.getStyleClass().add("tibeb-media-viewport");
+        thumb.setMinSize(148, 86);
+        thumb.setPrefSize(148, 86);
+        thumb.setMaxSize(148, 86);
+
+        Label titleLbl = new Label("Curated Craft Archive Spotlight");
+        titleLbl.getStyleClass().add("tibeb-media-context-title");
+        Label descLbl = new Label("Loading curated Ethiopian craft imagery...");
+        descLbl.setWrapText(true);
+        Label creditLbl = new Label();
+        creditLbl.getStyleClass().add("tibeb-media-attribution");
+        creditLbl.setWrapText(true);
+
+        Button nextBtn = FxTheme.secondaryButton("Next Visual");
+        Runnable reload = () -> {
+            Optional<MediaAssetRecord> spotlight = MediaCatalogService.bundled()
+                    .selectSpotlight("admin-dashboard", FxMediaSupport.currentRotationEpoch());
+            FxMediaSupport.loadCraftMedia(thumb, spotlight, "Traditional Weaving", 148, 86, false,
+                    spotlight.isPresent() ? "Archive Ref." : null,
+                    applied -> {
+                        if (applied != null) {
+                            titleLbl.setText(applied.craftCategory() + " — " + applied.fileName());
+                            descLbl.setText(applied.description());
+                            creditLbl.setText(applied.attribution() + " · " + applied.license());
+                        } else {
+                            titleLbl.setText("Vector Craft Fallback Active");
+                            descLbl.setText("Offline heritage vector placeholder.");
+                            creditLbl.setText("");
+                        }
+                    });
+        };
+        nextBtn.setOnAction(e -> {
+            FxMediaSupport.advanceRotationEpoch();
+            reload.run();
+        });
+        reload.run();
+
+        VBox textCol = new VBox(4, titleLbl, descLbl, creditLbl);
+        HBox.setHgrow(textCol, Priority.ALWAYS);
+        HBox row = new HBox(12, thumb, textCol, nextBtn);
+        row.setAlignment(Pos.CENTER_LEFT);
+        return FxTheme.card("Heritage Cultural Archive Spotlight (Illustrative Offline Media)", row);
     }
 
     private javafx.scene.Node buildAdminsTab() {

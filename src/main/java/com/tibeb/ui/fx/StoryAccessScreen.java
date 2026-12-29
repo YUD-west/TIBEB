@@ -9,6 +9,8 @@ import com.tibeb.domain.IdentityStatus;
 import com.tibeb.domain.Product;
 import com.tibeb.domain.ProductPassportView;
 import com.tibeb.domain.ProductStatus;
+import com.tibeb.service.MediaAssetRecord;
+import com.tibeb.service.MediaCatalogService;
 import com.tibeb.service.ProductStoryAccessService;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -47,18 +49,22 @@ public final class StoryAccessScreen extends BorderPane implements FxView {
     final Button lookupSkuButton = FxTheme.goldButton("Look up SKU");
     final Button clearButton = FxTheme.secondaryButton("Clear");
 
-    // Left dark vector panel
+    // Left dark vector & heritage visual panel
     final VBox artPanel = new VBox(10);
     final StackPane artCanvasHost = new StackPane();
     final Label artPassportLabel = new Label("Passport Verification");
     final Label artCaptionLabel = new Label("Awaiting offline passport or SKU lookup");
+    final Label artCreditLabel = new Label();
     final FlowPane artBadgeRow = new FlowPane(6, 4);
+    final Button watchFilmButton = new Button("Watch Heritage Film");
+    final Button nextPhotoButton = new Button("Next Photo");
 
     // Right detail card
     final VBox statusBannerHost = new VBox();
     final VBox detailContent = new VBox(14);
     final ScrollPane detailScroll = new ScrollPane(detailContent);
 
+    private Optional<ProductPassportView> lastResult = Optional.empty();
     private long lookupGeneration;
 
     public StoryAccessScreen(ProductStoryAccessService storyAccessService, Consumer<String> statusSink) {
@@ -118,7 +124,10 @@ public final class StoryAccessScreen extends BorderPane implements FxView {
         artPanel.setMinHeight(0);
         artPanel.setAlignment(Pos.TOP_CENTER);
 
-        artCanvasHost.setPadding(new Insets(16, 14, 8, 14));
+        artCanvasHost.setPadding(new Insets(12, 14, 4, 14));
+        artCanvasHost.setMinSize(224, 148);
+        artCanvasHost.setPrefSize(236, 154);
+        artCanvasHost.setMaxSize(256, 168);
         artCanvasHost.setAlignment(Pos.CENTER);
 
         VBox meta = new VBox(6);
@@ -128,8 +137,15 @@ public final class StoryAccessScreen extends BorderPane implements FxView {
         artPassportLabel.setWrapText(true);
         artCaptionLabel.getStyleClass().add("tibeb-story-art-caption");
         artCaptionLabel.setWrapText(true);
+        artCreditLabel.getStyleClass().add("tibeb-home-showcase-caption");
+        artCreditLabel.setWrapText(true);
         artBadgeRow.setAlignment(Pos.CENTER_LEFT);
-        meta.getChildren().addAll(artPassportLabel, artCaptionLabel, artBadgeRow);
+
+        watchFilmButton.getStyleClass().add("tibeb-btn-hero-outline");
+        nextPhotoButton.getStyleClass().add("tibeb-btn-hero-outline");
+        FlowPane mediaButtons = FxTheme.buttonRow(nextPhotoButton, watchFilmButton);
+
+        meta.getChildren().addAll(artPassportLabel, artCaptionLabel, artCreditLabel, artBadgeRow, mediaButtons);
 
         Region push = new Region();
         VBox.setVgrow(push, Priority.ALWAYS);
@@ -173,6 +189,16 @@ public final class StoryAccessScreen extends BorderPane implements FxView {
         lookupSkuButton.setOnAction(e -> lookupBySku(productSkuField.getText()));
         productSkuField.setOnAction(e -> lookupBySku(productSkuField.getText()));
         clearButton.setOnAction(e -> resetView());
+        watchFilmButton.setOnAction(e -> FxMediaSupport.openHeritageVideoDialog(
+                FxAdminUi.windowOf(this), MediaCatalogService.bundled()));
+        nextPhotoButton.setOnAction(e -> {
+            FxMediaSupport.advanceRotationEpoch();
+            if (lastResult.isPresent()) {
+                renderResult(lastResult);
+            } else {
+                refreshAwaitingVisual();
+            }
+        });
     }
 
     @Override
@@ -233,8 +259,9 @@ public final class StoryAccessScreen extends BorderPane implements FxView {
     }
 
     private void renderAwaitingState() {
+        this.lastResult = Optional.empty();
         setBanner(DEFAULT_BANNER, FxTheme.BannerKind.INFO);
-        artCanvasHost.getChildren().setAll(TibebVectorArt.mesobBasket(176, 146, false));
+        refreshAwaitingVisual();
         FxFonts.applyMixedText(artPassportLabel, "TIBEB Digital Passport", 13.0,
                 javafx.scene.paint.Color.web("#E0A12E"), true, false, true);
         FxFonts.applyMixedText(artCaptionLabel,
@@ -249,6 +276,7 @@ public final class StoryAccessScreen extends BorderPane implements FxView {
     }
 
     private void renderResult(Optional<ProductPassportView> optView) {
+        this.lastResult = optView;
         if (optView.isEmpty()) {
             setBanner("No matching product or digital passport was found for the entered code or SKU.", FxTheme.BannerKind.WARN);
             artCanvasHost.getChildren().setAll(TibebVectorArt.jebenaPot(176, 146, true));
@@ -257,6 +285,7 @@ public final class StoryAccessScreen extends BorderPane implements FxView {
             FxFonts.applyMixedText(artCaptionLabel,
                     "Verify the Passport code (TIBEB-YYYY-NNNNNN) or SKU (SKU-YYYY-NNNN).", 11.5,
                     javafx.scene.paint.Color.web("#F6EBD7"), false, false, true);
+            artCreditLabel.setText("");
             artBadgeRow.getChildren().setAll(FxTheme.statusBadge("NOT FOUND"));
 
             detailContent.getChildren().setAll(emptyHintBox(
@@ -292,8 +321,15 @@ public final class StoryAccessScreen extends BorderPane implements FxView {
                     FxTheme.BannerKind.SUCCESS);
         }
 
-        // Update left vector craft card
-        artCanvasHost.getChildren().setAll(TibebVectorArt.forCraft(c.getName(), 176, 146, false));
+        // Update left heritage visual + vector fallback card
+        int epoch = FxMediaSupport.currentRotationEpoch();
+        MediaCatalogService mediaCatalog = MediaCatalogService.bundled();
+        Optional<MediaAssetRecord> craftPhoto = mediaCatalog.selectCraftMedia(
+                c.getName(), p.getName(), p.getMaterials() + " " + o.getOriginName(),
+                "story:" + p.getProductSku(), epoch);
+        FxMediaSupport.loadCraftMedia(artCanvasHost, craftPhoto, c.getName(), 228, 148, false,
+                craftPhoto.isPresent() ? "Illustrative Craft Ref." : null,
+                applied -> artCreditLabel.setText(applied != null ? applied.attribution() : ""));
         FxFonts.applyMixedText(artPassportLabel, di != null ? di.getPassportCode() : "Passport Pending",
                 13.0, javafx.scene.paint.Color.web("#E0A12E"), true, false, true);
         FxFonts.applyMixedText(artCaptionLabel,
@@ -357,34 +393,66 @@ public final class StoryAccessScreen extends BorderPane implements FxView {
         String location = a.getTownOrCommunity().isBlank()
                 ? a.getRegion()
                 : a.getTownOrCommunity() + ", " + a.getRegion();
+        VBox artisanTextCol = new VBox(6);
+        HBox.setHgrow(artisanTextCol, Priority.ALWAYS);
         Label artisanName = bodyLabel(a.getFullName() + " (" + a.getArtisanCode() + ")", true, 14.0, "#1F120C");
         Label artisanMeta = bodyLabel("Location: " + location + "  |  Specialty: "
                 + a.getCraftSpecialty() + " (" + a.getYearsExperience() + " yrs)", false, 13.0, "#3B2218");
-        artisanSection.getChildren().addAll(artisanName, artisanMeta);
+        artisanTextCol.getChildren().addAll(artisanName, artisanMeta);
 
         if (!a.getBackgroundBio().isBlank()) {
-            artisanSection.getChildren().add(bodyLabel("Biography: " + a.getBackgroundBio(), false, 13.0, "#3B2218"));
+            artisanTextCol.getChildren().add(bodyLabel("Biography: " + a.getBackgroundBio(), false, 13.0, "#3B2218"));
         }
         if (!a.getContactInfo().isBlank()) {
             Label contact = bodyLabel("Contact Info: " + a.getContactInfo(), false, 12.5, "#6B574A");
             contact.getStyleClass().add("tibeb-subtitle");
-            artisanSection.getChildren().add(contact);
+            artisanTextCol.getChildren().add(contact);
         }
+        VBox artisanVisual = FxMediaSupport.buildContextMediaPanel("Craft Practice Reference", 204, 114);
+        FxMediaSupport.updateContextMediaPanel(
+                artisanVisual,
+                mediaCatalog.selectArtisanMedia(a.getCraftSpecialty(), a.getRegion(), "art:" + a.getArtisanCode(), epoch),
+                a.getCraftSpecialty(),
+                "Illustrative Craft",
+                "Artisan emblem placeholder (no individual artisan photo stored)");
+        HBox artisanSplit = new HBox(12, artisanTextCol, artisanVisual);
+        artisanSplit.setAlignment(Pos.TOP_LEFT);
+        artisanSection.getChildren().add(artisanSplit);
         detailContent.getChildren().add(artisanSection);
 
         // 4. Craft Origin & Cultural Heritage
         VBox originSection = sectionBox("Craft Origin & Cultural Heritage");
+        VBox originTextCol = new VBox(6);
+        HBox.setHgrow(originTextCol, Priority.ALWAYS);
         Label originLine = bodyLabel("Category: " + c.getName() + "  |  Origin: "
                 + o.getOriginName() + " (" + o.getRegion() + ")", true, 13.0, "#1F120C");
-        originSection.getChildren().add(originLine);
+        originTextCol.getChildren().add(originLine);
 
         if (!o.getCulturalBackground().isBlank()) {
-            originSection.getChildren().add(bodyLabel("Cultural Background: " + o.getCulturalBackground(), false, 13.0, "#3B2218"));
+            originTextCol.getChildren().add(bodyLabel("Cultural Background: " + o.getCulturalBackground(), false, 13.0, "#3B2218"));
         }
         if (!o.getTraditionalTechniques().isBlank()) {
-            originSection.getChildren().add(bodyLabel("Traditional Techniques: " + o.getTraditionalTechniques(), false, 13.0, "#3B2218"));
+            originTextCol.getChildren().add(bodyLabel("Traditional Techniques: " + o.getTraditionalTechniques(), false, 13.0, "#3B2218"));
         }
+        VBox originVisual = FxMediaSupport.buildContextMediaPanel("Regional Origin Heritage", 204, 114);
+        FxMediaSupport.updateContextMediaPanel(
+                originVisual,
+                mediaCatalog.selectOriginMedia(o.getOriginName(), o.getRegion(), "org:" + o.getId(), epoch),
+                c.getName(),
+                "Origin Ref.",
+                "Regional craft emblem (no specific site photograph matched)");
+        HBox originSplit = new HBox(12, originTextCol, originVisual);
+        originSplit.setAlignment(Pos.TOP_LEFT);
+        originSection.getChildren().add(originSplit);
         detailContent.getChildren().add(originSection);
+    }
+
+    private void refreshAwaitingVisual() {
+        Optional<MediaAssetRecord> spotlight = MediaCatalogService.bundled()
+                .selectSpotlight("story-await", FxMediaSupport.currentRotationEpoch());
+        FxMediaSupport.loadCraftMedia(artCanvasHost, spotlight, "Traditional Weaving", 228, 148, false,
+                spotlight.isPresent() ? "Heritage Visual" : null,
+                applied -> artCreditLabel.setText(applied != null ? applied.attribution() : ""));
     }
 
     private static Label bodyLabel(String text, boolean bold, double size, String colorHex) {

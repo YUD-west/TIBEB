@@ -5,6 +5,7 @@ import com.tibeb.domain.CraftCategory;
 import com.tibeb.domain.CraftOrigin;
 import com.tibeb.service.CraftCategoryService;
 import com.tibeb.service.CraftOriginService;
+import com.tibeb.service.MediaCatalogService;
 import com.tibeb.ui.ComboItem;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -47,6 +48,7 @@ public final class OriginsAndCategoriesScreen extends BorderPane implements FxVi
     final ComboBox<ComboItem<CraftCategory>> originCategoryCombo = new ComboBox<>();
     final TextArea originCulturalArea = new TextArea();
     final TextArea originTechniqueArea = new TextArea();
+    final VBox originMediaPanel = FxMediaSupport.buildCompactContextMediaPanel("Regional Origin Heritage (Illustrative)", 96, 62);
     final Button originCreateButton = FxTheme.primaryButton("Create Origin");
     final Button originUpdateButton = FxTheme.goldButton("Save Changes");
     final Button originArchiveButton = FxTheme.secondaryButton("Archive");
@@ -144,11 +146,12 @@ public final class OriginsAndCategoriesScreen extends BorderPane implements FxVi
         FlowPane btns = FxTheme.buttonRow(
                 originCreateButton, originUpdateButton, originArchiveButton,
                 originReactivateButton, originClearButton, originDeleteButton);
-        VBox formBody = new VBox(10, FxAdminUi.wrapFormScroll(oForm), btns);
-        VBox.setVgrow(formBody.getChildren().getFirst(), Priority.ALWAYS);
+        VBox formBody = new VBox(8, originMediaPanel, FxAdminUi.wrapFormScroll(oForm), btns);
+        VBox.setVgrow(formBody.getChildren().get(1), Priority.ALWAYS);
         VBox formCard = FxTheme.card("Origin & Cultural Background", formBody);
         formCard.setMinWidth(350);
         formCard.setPrefWidth(390);
+        updateOriginMediaPreview();
 
         return FxAdminUi.splitWorkspace(listCard, formCard, 0.54);
     }
@@ -273,6 +276,7 @@ public final class OriginsAndCategoriesScreen extends BorderPane implements FxVi
         originCulturalArea.setText(o.getCulturalBackground());
         originTechniqueArea.setText(o.getTraditionalTechniques());
         updateOriginButtons();
+        updateOriginMediaPreview();
     }
 
     private void onCategorySelected(CraftCategory c) {
@@ -325,6 +329,23 @@ public final class OriginsAndCategoriesScreen extends BorderPane implements FxVi
         originCulturalArea.clear();
         originTechniqueArea.clear();
         updateOriginButtons();
+        updateOriginMediaPreview();
+    }
+
+    private void updateOriginMediaPreview() {
+        ComboItem<CraftCategory> catSel = originCategoryCombo.getValue();
+        String cat = catSel != null ? catSel.label() : "Traditional Weaving";
+        String name = originNameField.getText();
+        String reg = originRegionField.getText();
+        String seed = selectedOrigin != null && selectedOrigin.getId() != null
+                ? "org:" + selectedOrigin.getId()
+                : "org:" + name + ":" + reg;
+        FxMediaSupport.updateContextMediaPanel(
+                originMediaPanel,
+                MediaCatalogService.bundled().selectOriginMedia(name, reg, seed, FxMediaSupport.currentRotationEpoch()),
+                cat,
+                "Origin Ref.",
+                "Regional emblem (landscape shown for Harar, Lalibela, Aksum, Dorze, Gondar / Amhara / Tigray)");
     }
 
     public void clearCategoryForm() {

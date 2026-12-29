@@ -1,0 +1,1078 @@
+{
+    "version":  "1.0",
+    "project":  "TIBEB — The Artisan\u0027s Story in Every Product",
+    "notes":  "All photographs are locally bundled illustrative cultural/craft references obtained from verified open-license or public-domain Wikimedia Commons sources. Illustrative archive photos must never be presented as literal photographs of a specific registered SKU item or private individual unless explicitly recorded as such.",
+    "items":  [
+                  {
+                      "id":  "craft-textiles-dorze-1",
+                      "fileName":  "dorze-cotton-weavings-1.jpg",
+                      "resourcePath":  "/media/crafts/textiles/dorze-cotton-weavings-1.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Traditional Weaving",
+                      "categoryMatches":  [
+                                              "Traditional Weaving",
+                                              "Textiles",
+                                              "Netela",
+                                              "Gabi",
+                                              "Tibeb Embroidery"
+                                          ],
+                      "regionMatches":  [
+                                            "SNNPR",
+                                            "South Ethiopia",
+                                            "Gamo",
+                                            "Dorze",
+                                            "Arba Minch",
+                                            "Chencha"
+                                        ],
+                      "keywords":  [
+                                       "weaving",
+                                       "textile",
+                                       "netela",
+                                       "gabi",
+                                       "tibeb",
+                                       "cotton",
+                                       "dorze",
+                                       "cloth",
+                                       "shamma"
+                                   ],
+                      "description":  "Handwoven Ethiopian Dorze cotton textiles with traditional striped tibeb bands",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Dorze_cotton_weavings_for_sale_(1)_(28519736133).jpg",
+                      "creator":  "Richard Mortel from Riyadh, Saudi Arabia",
+                      "license":  "CC BY 2.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: Richard Mortel (CC BY 2.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by/2.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-textiles-dorze-2",
+                      "fileName":  "dorze-cotton-weavings-2.jpg",
+                      "resourcePath":  "/media/crafts/textiles/dorze-cotton-weavings-2.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Traditional Weaving",
+                      "categoryMatches":  [
+                                              "Traditional Weaving",
+                                              "Textiles",
+                                              "Netela",
+                                              "Gabi",
+                                              "Tibeb Embroidery"
+                                          ],
+                      "regionMatches":  [
+                                            "SNNPR",
+                                            "South Ethiopia",
+                                            "Gamo",
+                                            "Dorze",
+                                            "Arba Minch"
+                                        ],
+                      "keywords":  [
+                                       "weaving",
+                                       "textile",
+                                       "netela",
+                                       "gabi",
+                                       "scarf",
+                                       "cotton",
+                                       "dorze"
+                                   ],
+                      "description":  "Colorful handspun Ethiopian cotton shawls displayed after weaving",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Dorze_cotton_weavings_for_sale_(2)_(29105328326).jpg",
+                      "creator":  "Richard Mortel from Riyadh, Saudi Arabia",
+                      "license":  "CC BY 2.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: Richard Mortel (CC BY 2.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by/2.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-textiles-embroidery",
+                      "fileName":  "ethiopian-embroidery-detail.jpg",
+                      "resourcePath":  "/media/crafts/textiles/ethiopian-embroidery-detail.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Traditional Weaving",
+                      "categoryMatches":  [
+                                              "Traditional Weaving",
+                                              "Textiles",
+                                              "Tibeb Embroidery"
+                                          ],
+                      "regionMatches":  [
+                                            "Addis Ababa",
+                                            "Amhara",
+                                            "Ethiopia"
+                                        ],
+                      "keywords":  [
+                                       "embroidery",
+                                       "tibeb",
+                                       "stitching",
+                                       "textile",
+                                       "kemis",
+                                       "netela",
+                                       "weaving"
+                                   ],
+                      "description":  "Close-up detail of geometric Ethiopian embroidery exhibited at the National Museum in Addis Ababa",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Detail,_Ethiopian_Embroidery_(2132372998).jpg",
+                      "creator":  "A. Davey from Where I Live Now: Pacific Northwest",
+                      "license":  "CC BY 2.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: A. Davey (CC BY 2.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by/2.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-textiles-loom-01",
+                      "fileName":  "loom-weaving-01.jpg",
+                      "resourcePath":  "/media/crafts/textiles/loom-weaving-01.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Traditional Weaving",
+                      "categoryMatches":  [
+                                              "Traditional Weaving",
+                                              "Textiles"
+                                          ],
+                      "regionMatches":  [
+                                            "Addis Ababa",
+                                            "Shiro Meda",
+                                            "Amhara",
+                                            "SNNPR"
+                                        ],
+                      "keywords":  [
+                                       "loom",
+                                       "shemane",
+                                       "weaver",
+                                       "weaving",
+                                       "cotton",
+                                       "textile"
+                                   ],
+                      "description":  "Ethiopian weaver operating a traditional wooden handloom",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Weaving_01.jpg",
+                      "creator":  "Yididya Efrem",
+                      "license":  "CC BY-SA 4.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: Yididya Efrem (CC BY-SA 4.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-textiles-shemane",
+                      "fileName":  "shemane-traditional-loom.jpg",
+                      "resourcePath":  "/media/crafts/textiles/shemane-traditional-loom.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Traditional Weaving",
+                      "categoryMatches":  [
+                                              "Traditional Weaving",
+                                              "Textiles"
+                                          ],
+                      "regionMatches":  [
+                                            "Addis Ababa",
+                                            "Gondar",
+                                            "Amhara"
+                                        ],
+                      "keywords":  [
+                                       "shemane",
+                                       "loom",
+                                       "weaving",
+                                       "warp",
+                                       "shuttle",
+                                       "textile"
+                                   ],
+                      "description":  "Traditional Ethiopian Shemane working at an outdoor pit-treadle loom",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Ethiopian_%22Shemane%22!.jpg",
+                      "creator":  "Nathan Abebe",
+                      "license":  "CC BY-SA 4.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: Nathan Abebe (CC BY-SA 4.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-pottery-gondar",
+                      "fileName":  "gondar-black-clay-pottery.jpg",
+                      "resourcePath":  "/media/crafts/pottery/gondar-black-clay-pottery.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Pottery",
+                      "categoryMatches":  [
+                                              "Pottery",
+                                              "Ceramics"
+                                          ],
+                      "regionMatches":  [
+                                            "Amhara",
+                                            "Gondar",
+                                            "Wolleka"
+                                        ],
+                      "keywords":  [
+                                       "pottery",
+                                       "clay",
+                                       "ceramic",
+                                       "gondar",
+                                       "vessel",
+                                       "earthenware"
+                                   ],
+                      "description":  "Hand-formed blackened and terracotta clay vessels crafted in Gondar, Ethiopia",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Falasha_village,_Gonder_Ethiopia_Pottery.JPG",
+                      "creator":  "Deirdre Snook",
+                      "license":  "CC BY-SA 3.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: Deirdre Snook (CC BY-SA 3.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-pottery-museum-pots",
+                      "fileName":  "ethnographic-museum-coffee-pots.jpg",
+                      "resourcePath":  "/media/crafts/pottery/ethnographic-museum-coffee-pots.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Pottery",
+                      "categoryMatches":  [
+                                              "Pottery",
+                                              "Ceramics"
+                                          ],
+                      "regionMatches":  [
+                                            "Addis Ababa",
+                                            "Ethiopia"
+                                        ],
+                      "keywords":  [
+                                       "pottery",
+                                       "jebena",
+                                       "clay",
+                                       "ceramic",
+                                       "vessel",
+                                       "ethnographic"
+                                   ],
+                      "description":  "Historic Ethiopian earthen vessels at the Ethnographic Museum in Addis Ababa",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Antique_Coffee_Pots_-_Institute_of_Ethiopian_Studies_(Ethnographic_Museum)_-_Addis_Ababa_University_-_Addis_Ababa_-_Ethiopia_(8668597604).jpg",
+                      "creator":  "Adam Jones from Kelowna, BC, Canada",
+                      "license":  "CC BY-SA 2.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: Adam Jones (CC BY-SA 2.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by-sa/2.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-pottery-harar-aflala",
+                      "fileName":  "harar-aflala-pottery.jpg",
+                      "resourcePath":  "/media/crafts/pottery/harar-aflala-pottery.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Pottery",
+                      "categoryMatches":  [
+                                              "Pottery",
+                                              "Ceramics",
+                                              "Traditional Cultural Household Objects"
+                                          ],
+                      "regionMatches":  [
+                                            "Harari",
+                                            "Harar",
+                                            "East Ethiopia"
+                                        ],
+                      "keywords":  [
+                                       "pottery",
+                                       "aflala",
+                                       "harar",
+                                       "household",
+                                       "vessel",
+                                       "ceramics"
+                                   ],
+                      "description":  "Traditional Harari clay and enamel household Aflala vessels arranged in a Harari home",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Pots_%E2%80%9CAflalas%E2%80%9D_dans_une_maison_harari.jpg",
+                      "creator":  "Imagesdumonde",
+                      "license":  "CC BY-SA 4.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: Imagesdumonde (CC BY-SA 4.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-basketry-harar",
+                      "fileName":  "harari-woven-baskets.jpg",
+                      "resourcePath":  "/media/crafts/basketry/harari-woven-baskets.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Basketry",
+                      "categoryMatches":  [
+                                              "Basketry",
+                                              "Mesob"
+                                          ],
+                      "regionMatches":  [
+                                            "Harari",
+                                            "Harar"
+                                        ],
+                      "keywords":  [
+                                       "basketry",
+                                       "basket",
+                                       "harari",
+                                       "sefet",
+                                       "coiled",
+                                       "grass",
+                                       "wall"
+                                   ],
+                      "description":  "Geometric polychrome coiled baskets (sefet) displayed on a traditional Harari wall",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Paniers_traditionnels_hararis.jpg",
+                      "creator":  "Imagesdumonde",
+                      "license":  "CC BY-SA 4.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: Imagesdumonde (CC BY-SA 4.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-basketry-mesob",
+                      "fileName":  "mesob-coiled-baskets-display.jpg",
+                      "resourcePath":  "/media/crafts/basketry/mesob-coiled-baskets-display.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Basketry",
+                      "categoryMatches":  [
+                                              "Basketry",
+                                              "Mesob",
+                                              "Traditional Cultural Household Objects"
+                                          ],
+                      "regionMatches":  [
+                                            "Ethiopia",
+                                            "Tigray",
+                                            "Amhara",
+                                            "Oromia",
+                                            "Addis Ababa"
+                                        ],
+                      "keywords":  [
+                                       "mesob",
+                                       "basketry",
+                                       "basket",
+                                       "coiled",
+                                       "sefet",
+                                       "dining",
+                                       "reed"
+                                   ],
+                      "description":  "Woven Mesob dining baskets arranged by craft color and pattern in Ethiopia",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Handicarafts,_Ethiopia_2008._Photo-_Lucy_Horodny,_AusAID_(10699741965).jpg",
+                      "creator":  "Lucy Horodny/AusAID",
+                      "license":  "CC BY 2.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: Lucy Horodny/AusAID (CC BY 2.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by/2.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-jewelry-walters-cross",
+                      "fileName":  "walters-processional-cross.jpg",
+                      "resourcePath":  "/media/crafts/jewelry/walters-processional-cross.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Metalwork \u0026 Crosses",
+                      "categoryMatches":  [
+                                              "Metalwork \u0026 Crosses",
+                                              "Jewelry"
+                                          ],
+                      "regionMatches":  [
+                                            "Amhara",
+                                            "Tigray",
+                                            "Lalibela",
+                                            "Aksum",
+                                            "Gondar"
+                                        ],
+                      "keywords":  [
+                                       "cross",
+                                       "processional",
+                                       "metalwork",
+                                       "brass",
+                                       "bronze",
+                                       "lost-wax",
+                                       "silver"
+                                   ],
+                      "description":  "Ornate Ethiopian lost-wax cast brass processional cross (Walters Art Museum collection)",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Ethiopian_-_Processional_Cross_-_Walters_542894_-_Side_A.jpg",
+                      "creator":  "Anonymous Ethiopian artisan (Walters Art Museum)",
+                      "license":  "Public domain",
+                      "attributionRequired":  false,
+                      "attribution":  "Public Domain (Walters Art Museum via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/publicdomain/mark/1.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-jewelry-brooklyn-cross",
+                      "fileName":  "brooklyn-amhara-cross.jpg",
+                      "resourcePath":  "/media/crafts/jewelry/brooklyn-amhara-cross.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Metalwork \u0026 Crosses",
+                      "categoryMatches":  [
+                                              "Metalwork \u0026 Crosses",
+                                              "Jewelry"
+                                          ],
+                      "regionMatches":  [
+                                            "Amhara",
+                                            "Lalibela",
+                                            "Gondar"
+                                        ],
+                      "keywords":  [
+                                       "cross",
+                                       "amhara",
+                                       "metalwork",
+                                       "silver",
+                                       "filigree",
+                                       "pendant"
+                                   ],
+                      "description":  "Intricate openwork metal processional cross from the Amhara region of Ethiopia",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_2000.123.1_Processional_Cross_cropped.jpg",
+                      "creator":  "Brooklyn Museum (Gift of Eric Goode)",
+                      "license":  "CC BY-SA 4.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: Brooklyn Museum (CC BY-SA 4.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-jewelry-harar-rings",
+                      "fileName":  "harar-silver-wedding-rings.jpg",
+                      "resourcePath":  "/media/crafts/jewelry/harar-silver-wedding-rings.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Jewelry",
+                      "categoryMatches":  [
+                                              "Jewelry"
+                                          ],
+                      "regionMatches":  [
+                                            "Harari",
+                                            "Harar"
+                                        ],
+                      "keywords":  [
+                                       "jewelry",
+                                       "silver",
+                                       "ring",
+                                       "pendant",
+                                       "harar",
+                                       "ornament"
+                                   ],
+                      "description":  "Handcrafted Ethiopian silver wedding ring pendants from Harar",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:1013_Wedding_ring_pendant,_Harar,_Ethiopia_(4030613545).jpg",
+                      "creator":  "Ann Porteus from Tasmania, Australia",
+                      "license":  "CC BY 2.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: Ann Porteus (CC BY 2.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by/2.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-jewelry-hairpins",
+                      "fileName":  "ethiopian-silver-hairpins.jpg",
+                      "resourcePath":  "/media/crafts/jewelry/ethiopian-silver-hairpins.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Jewelry",
+                      "categoryMatches":  [
+                                              "Jewelry"
+                                          ],
+                      "regionMatches":  [
+                                            "Ethiopia",
+                                            "Tigray",
+                                            "Amhara"
+                                        ],
+                      "keywords":  [
+                                       "jewelry",
+                                       "silver",
+                                       "hairpin",
+                                       "filigree",
+                                       "ornament",
+                                       "silversmith"
+                                   ],
+                      "description":  "Traditional engraved silver ornamental Ethiopian hairpins",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:5840_ethiopian_hair_pins_(2293758258).jpg",
+                      "creator":  "Ann Porteus from Tasmania, Australia",
+                      "license":  "CC BY 2.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: Ann Porteus (CC BY 2.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by/2.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-woodwork-lalibela-door",
+                      "fileName":  "lalibela-carved-wooden-door.jpg",
+                      "resourcePath":  "/media/crafts/woodwork/lalibela-carved-wooden-door.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Wood Carving",
+                      "categoryMatches":  [
+                                              "Wood Carving",
+                                              "Woodwork"
+                                          ],
+                      "regionMatches":  [
+                                            "Amhara",
+                                            "Lalibela",
+                                            "Tigray"
+                                        ],
+                      "keywords":  [
+                                       "wood",
+                                       "carving",
+                                       "woodwork",
+                                       "door",
+                                       "lalibela",
+                                       "timber",
+                                       "joinery"
+                                   ],
+                      "description":  "Hand-carved geometric timber door detail in Lalibela, Ethiopia",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Detail_of_Door_of_Bet_Debre_Sina_(Bet_Mikael)_Rock-Hewn_Church_-_Lalibela_-_Ethiopia_-_01_(8725996220).jpg",
+                      "creator":  "Adam Jones from Kelowna, BC, Canada",
+                      "license":  "CC BY-SA 2.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: Adam Jones (CC BY-SA 2.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by-sa/2.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-woodwork-kebero-drums",
+                      "fileName":  "lalibela-wooden-kebero-drums.jpg",
+                      "resourcePath":  "/media/crafts/woodwork/lalibela-wooden-kebero-drums.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Wood Carving",
+                      "categoryMatches":  [
+                                              "Wood Carving",
+                                              "Woodwork"
+                                          ],
+                      "regionMatches":  [
+                                            "Amhara",
+                                            "Lalibela",
+                                            "Oromia",
+                                            "Jimma"
+                                        ],
+                      "keywords":  [
+                                       "wood",
+                                       "carving",
+                                       "kebero",
+                                       "drum",
+                                       "timber",
+                                       "instrument",
+                                       "woodwork"
+                                   ],
+                      "description":  "Conical hollowed-wood Ethiopian Kebero liturgical drums laced with rawhide thongs",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:A_Collection_of_Ethiopian_Liturgical_Drums_(3424574812).jpg",
+                      "creator":  "A. Davey from Where I Live Now: Pacific Northwest",
+                      "license":  "CC BY 2.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: A. Davey (CC BY 2.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by/2.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-leather-cases",
+                      "fileName":  "ethiopian-leather-cases.jpg",
+                      "resourcePath":  "/media/crafts/leather/ethiopian-leather-cases.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Leatherwork",
+                      "categoryMatches":  [
+                                              "Leatherwork"
+                                          ],
+                      "regionMatches":  [
+                                            "Addis Ababa",
+                                            "Oromia",
+                                            "Amhara"
+                                        ],
+                      "keywords":  [
+                                       "leather",
+                                       "leatherwork",
+                                       "hide",
+                                       "case",
+                                       "pouch",
+                                       "bag",
+                                       "tannery"
+                                   ],
+                      "description":  "Contemporary Ethiopian vegetable-tanned leather craft cases and stitched accessories",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Ethiopian_leather_products.jpg",
+                      "creator":  "Sindugab",
+                      "license":  "CC0",
+                      "attributionRequired":  false,
+                      "attribution":  "CC0 Public Domain (Sindugab via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/publicdomain/zero/1.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-leather-shield",
+                      "fileName":  "national-museum-leather-shield.jpg",
+                      "resourcePath":  "/media/crafts/leather/national-museum-leather-shield.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Leatherwork",
+                      "categoryMatches":  [
+                                              "Leatherwork"
+                                          ],
+                      "regionMatches":  [
+                                            "Addis Ababa",
+                                            "Amhara",
+                                            "Ethiopia"
+                                        ],
+                      "keywords":  [
+                                       "leather",
+                                       "shield",
+                                       "gasha",
+                                       "hide",
+                                       "boss",
+                                       "metal",
+                                       "leatherwork"
+                                   ],
+                      "description":  "Tooled ceremonial Ethiopian hide shield (gasha) mounted with decorative metal bosses",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Detail_of_Leather_Shield_-_National_Museum_of_Ethiopia_-_Addis_Ababa_-_Ethiopia_(8744258758).jpg",
+                      "creator":  "Adam Jones from Kelowna, BC, Canada",
+                      "license":  "CC BY-SA 2.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: Adam Jones (CC BY-SA 2.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by-sa/2.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-leather-met-manuscript",
+                      "fileName":  "met-arganonamaryam-parchment.jpg",
+                      "resourcePath":  "/media/crafts/leather/met-arganonamaryam-parchment.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Traditional Painting \u0026 Manuscripts",
+                      "categoryMatches":  [
+                                              "Traditional Painting \u0026 Manuscripts",
+                                              "Leatherwork"
+                                          ],
+                      "regionMatches":  [
+                                            "Amhara",
+                                            "Gondar",
+                                            "Tigray"
+                                        ],
+                      "keywords":  [
+                                       "manuscript",
+                                       "painting",
+                                       "parchment",
+                                       "branna",
+                                       "geez",
+                                       "scroll",
+                                       "book",
+                                       "leather"
+                                   ],
+                      "description":  "Illuminated Ethiopian Ge\u0027ez parchment manuscript Arganona Maryam with blind-tooled leather binding",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Prayer_Book-_Arganon%C3%A4_Maryam_(The_Organ_of_Mary)_MET_DP367344.jpg",
+                      "creator":  "Attributed to Baselyos (The Ground Hornbill Master) / Metropolitan Museum of Art",
+                      "license":  "CC0",
+                      "attributionRequired":  false,
+                      "attribution":  "CC0 Public Domain (Metropolitan Museum of Art via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/publicdomain/zero/1.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-coffee-axum-jebena",
+                      "fileName":  "axum-clay-jebena.jpg",
+                      "resourcePath":  "/media/crafts/coffee/axum-clay-jebena.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Pottery",
+                      "categoryMatches":  [
+                                              "Pottery",
+                                              "Coffee"
+                                          ],
+                      "regionMatches":  [
+                                            "Tigray",
+                                            "Aksum",
+                                            "Axum"
+                                        ],
+                      "keywords":  [
+                                       "coffee",
+                                       "jebena",
+                                       "bunna",
+                                       "clay",
+                                       "pot",
+                                       "pottery",
+                                       "axum"
+                                   ],
+                      "description":  "Burnished black clay Jebena coffee pot from Aksum resting on a woven palm trivet",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Jebena_Axum.jpg",
+                      "creator":  "O.Mustafin",
+                      "license":  "CC0",
+                      "attributionRequired":  false,
+                      "attribution":  "CC0 Public Domain (O.Mustafin via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/publicdomain/zero/1.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-coffee-bunna-kit",
+                      "fileName":  "bunna-ceremony-kit.jpg",
+                      "resourcePath":  "/media/crafts/coffee/bunna-ceremony-kit.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Coffee",
+                      "categoryMatches":  [
+                                              "Coffee",
+                                              "Pottery"
+                                          ],
+                      "regionMatches":  [
+                                            "Ethiopia",
+                                            "Oromia",
+                                            "Addis Ababa"
+                                        ],
+                      "keywords":  [
+                                       "coffee",
+                                       "bunna",
+                                       "ceremony",
+                                       "jebena",
+                                       "roasting",
+                                       "menkeshesh",
+                                       "fini"
+                                   ],
+                      "description":  "Complete traditional Ethiopian Buna coffee ceremony set with clay jebena, charcoal brazier, and cups",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Bunna1_-_Kit_for_coffee_ceremony.jpg",
+                      "creator":  "Jean Rebiffé",
+                      "license":  "CC BY-SA 4.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: Jean Rebiffé (CC BY-SA 4.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-coffee-lalibela-ceremony",
+                      "fileName":  "lalibela-coffee-ceremony.jpg",
+                      "resourcePath":  "/media/crafts/coffee/lalibela-coffee-ceremony.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Coffee",
+                      "categoryMatches":  [
+                                              "Coffee",
+                                              "Pottery"
+                                          ],
+                      "regionMatches":  [
+                                            "Amhara",
+                                            "Lalibela"
+                                        ],
+                      "keywords":  [
+                                       "coffee",
+                                       "bunna",
+                                       "ceremony",
+                                       "jebena",
+                                       "rekebot",
+                                       "lalibela"
+                                   ],
+                      "description":  "Coffee ceremony in Lalibela with decorated wooden rekebot tray and traditional porcelain cups",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Coffee_ceremony,_Lalibela.jpg",
+                      "creator":  "Niels Van Iperen",
+                      "license":  "CC BY-SA 4.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: Niels Van Iperen (CC BY-SA 4.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-coffee-laketana",
+                      "fileName":  "lake-tana-coffee-jebena.jpg",
+                      "resourcePath":  "/media/crafts/coffee/lake-tana-coffee-jebena.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Coffee",
+                      "categoryMatches":  [
+                                              "Coffee",
+                                              "Pottery"
+                                          ],
+                      "regionMatches":  [
+                                            "Amhara",
+                                            "Bahir Dar",
+                                            "Lake Tana"
+                                        ],
+                      "keywords":  [
+                                       "coffee",
+                                       "bunna",
+                                       "jebena",
+                                       "ceremony",
+                                       "brewing",
+                                       "roast"
+                                   ],
+                      "description":  "Artisan preparing fresh roasted coffee inside a clay jebena by Lake Tana",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Ethiopia_LakeTana_WomanPreparingTraditionalCoffee.JPG",
+                      "creator":  "Charliefleurene",
+                      "license":  "CC BY 4.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: Charliefleurene (CC BY 4.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by/4.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "artisan-basket-coop",
+                      "fileName":  "coiled-basket-artisans-coop.jpg",
+                      "resourcePath":  "/media/artisans/coiled-basket-artisans-coop.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "ARTISAN",
+                      "craftCategory":  "Basketry",
+                      "categoryMatches":  [
+                                              "Basketry",
+                                              "Mesob",
+                                              "Traditional Cultural Household Objects"
+                                          ],
+                      "regionMatches":  [
+                                            "Ethiopia",
+                                            "Amhara",
+                                            "Oromia",
+                                            "Tigray"
+                                        ],
+                      "keywords":  [
+                                       "basketry",
+                                       "mesob",
+                                       "sefet",
+                                       "weaving",
+                                       "coop",
+                                       "women",
+                                       "artisan"
+                                   ],
+                      "description":  "Illustrative Ethiopian women\u0027s cooperative crafting coiled grass mesob and decorative baskets",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Handicarafts,_Ethiopia_2008._Photo-_Lucy_Horodny,_AusAID_(10699774554).jpg",
+                      "creator":  "Lucy Horodny/AusAID",
+                      "license":  "CC BY 2.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: Lucy Horodny/AusAID (CC BY 2.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by/2.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "artisan-thread-spinning",
+                      "fileName":  "thread-spinning-bobbin-artisan.jpg",
+                      "resourcePath":  "/media/artisans/thread-spinning-bobbin-artisan.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "ARTISAN",
+                      "craftCategory":  "Traditional Weaving",
+                      "categoryMatches":  [
+                                              "Traditional Weaving",
+                                              "Textiles"
+                                          ],
+                      "regionMatches":  [
+                                            "Ethiopia",
+                                            "Addis Ababa",
+                                            "Amhara",
+                                            "SNNPR",
+                                            "Dorze"
+                                        ],
+                      "keywords":  [
+                                       "spinning",
+                                       "cotton",
+                                       "bobbin",
+                                       "thread",
+                                       "weaving",
+                                       "textile",
+                                       "loom",
+                                       "artisan"
+                                   ],
+                      "description":  "Illustrative Ethiopian textile artisan winding handspun cotton thread onto wooden bobbins",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Ethiopian_woman_weaving.jpg",
+                      "creator":  "Nathan Abebe",
+                      "license":  "CC BY-SA 4.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: Nathan Abebe (CC BY-SA 4.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "origin-harar-jugol",
+                      "fileName":  "harar-jugol-cityscape.jpg",
+                      "resourcePath":  "/media/cultural-origins/harar-jugol-cityscape.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "ORIGIN",
+                      "craftCategory":  "Cultural Origin",
+                      "categoryMatches":  [
+                                              "Basketry",
+                                              "Jewelry",
+                                              "Pottery",
+                                              "Cultural Origin"
+                                          ],
+                      "regionMatches":  [
+                                            "Harari",
+                                            "Harar",
+                                            "Jugol",
+                                            "Dire Dawa"
+                                        ],
+                      "keywords":  [
+                                       "harar",
+                                       "jugol",
+                                       "harari",
+                                       "east"
+                                   ],
+                      "description":  "Historic walled city of Harar Jugol, famed heritage center for polychrome basketry and silver craft",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:A_View_of_Harar,_Ethiopia_(2144242835).jpg",
+                      "creator":  "A. Davey from Where I Live Now: Pacific Northwest",
+                      "license":  "CC BY 2.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: A. Davey (CC BY 2.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by/2.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "origin-lalibela-biet-giorgis",
+                      "fileName":  "lalibela-biet-giorgis.jpg",
+                      "resourcePath":  "/media/cultural-origins/lalibela-biet-giorgis.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "ORIGIN",
+                      "craftCategory":  "Cultural Origin",
+                      "categoryMatches":  [
+                                              "Metalwork \u0026 Crosses",
+                                              "Wood Carving",
+                                              "Traditional Painting \u0026 Manuscripts",
+                                              "Cultural Origin"
+                                          ],
+                      "regionMatches":  [
+                                            "Lalibela",
+                                            "Amhara",
+                                            "Lasta"
+                                        ],
+                      "keywords":  [
+                                       "lalibela",
+                                       "giorgis",
+                                       "lasta",
+                                       "cross",
+                                       "stone",
+                                       "wood",
+                                       "amhara"
+                                   ],
+                      "description":  "Rock-hewn monolithic Church of Biete Ghiorgis in Lalibela, center of Amhara metalwork and carving heritage",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Biet_Giorgis,_Lalibela,_Ethiopia_(24076354516).jpg",
+                      "creator":  "Rod Waddington from Kergunyah, Australia",
+                      "license":  "CC BY-SA 2.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: Rod Waddington (CC BY-SA 2.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by-sa/2.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "origin-aksum-tigray",
+                      "fileName":  "aksum-tigray-heritage.jpg",
+                      "resourcePath":  "/media/cultural-origins/aksum-tigray-heritage.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "ORIGIN",
+                      "craftCategory":  "Cultural Origin",
+                      "categoryMatches":  [
+                                              "Metalwork \u0026 Crosses",
+                                              "Pottery",
+                                              "Jewelry",
+                                              "Cultural Origin"
+                                          ],
+                      "regionMatches":  [
+                                            "Tigray",
+                                            "Aksum",
+                                            "Axum"
+                                        ],
+                      "keywords":  [
+                                       "aksum",
+                                       "axum",
+                                       "tigray",
+                                       "stelae",
+                                       "obelisk"
+                                   ],
+                      "description":  "Aksum historic obelisk field in Tigray, highland origin of ancient stonework, filigree, and pottery",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Aksum,_Tigray.jpg",
+                      "creator":  "Rod Waddington",
+                      "license":  "CC BY-SA 2.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: Rod Waddington (CC BY-SA 2.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by-sa/2.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "origin-dorze-beehive",
+                      "fileName":  "dorze-woven-beehive-house.jpg",
+                      "resourcePath":  "/media/cultural-origins/dorze-woven-beehive-house.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "ORIGIN",
+                      "craftCategory":  "Cultural Origin",
+                      "categoryMatches":  [
+                                              "Traditional Weaving",
+                                              "Basketry",
+                                              "Cultural Origin"
+                                          ],
+                      "regionMatches":  [
+                                            "SNNPR",
+                                            "South Ethiopia",
+                                            "Dorze",
+                                            "Gamo",
+                                            "Arba Minch",
+                                            "Chencha"
+                                        ],
+                      "keywords":  [
+                                       "dorze",
+                                       "gamo",
+                                       "bamboo",
+                                       "beehive",
+                                       "snnpr",
+                                       "weaving"
+                                   ],
+                      "description":  "Traditional Dorze bamboo-woven architectural dwelling in the Gamo highlands above Arba Minch",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Dorze_Beehive_House_(11483949906).jpg",
+                      "creator":  "David Stanley from Nanaimo, Canada",
+                      "license":  "CC BY 2.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: David Stanley (CC BY 2.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by/2.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "origin-gondar-fasil-ghebbi",
+                      "fileName":  "gondar-fasil-ghebbi-arches.jpg",
+                      "resourcePath":  "/media/cultural-origins/gondar-fasil-ghebbi-arches.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "ORIGIN",
+                      "craftCategory":  "Cultural Origin",
+                      "categoryMatches":  [
+                                              "Pottery",
+                                              "Traditional Weaving",
+                                              "Traditional Painting \u0026 Manuscripts",
+                                              "Leatherwork",
+                                              "Cultural Origin"
+                                          ],
+                      "regionMatches":  [
+                                            "Gondar",
+                                            "Gonder",
+                                            "Amhara",
+                                            "Bahir Dar",
+                                            "Lake Tana"
+                                        ],
+                      "keywords":  [
+                                       "gondar",
+                                       "gonder",
+                                       "fasil",
+                                       "amhara",
+                                       "tana"
+                                   ],
+                      "description":  "Historic stone arches of Fasil Ghebbi in Gondar, Amhara heartland of clay vessels, manuscripts, and cotton weaving",
+                      "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Architecture_in_Royal_Enclosure_(Fasil_Ghebbi)_-_Gondar_-_Ethiopia_-_02_(8686408858).jpg",
+                      "creator":  "Adam Jones from Kelowna, BC, Canada",
+                      "license":  "CC BY-SA 2.0",
+                      "attributionRequired":  true,
+                      "attribution":  "Photo: Adam Jones (CC BY-SA 2.0 via Wikimedia Commons)",
+                      "licenseUrl":  "https://creativecommons.org/licenses/by-sa/2.0/",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "video-heritage-background",
+                      "fileName":  "tibeb-bg-1080.mp4",
+                      "resourcePath":  "/videos/cultural-heritage/tibeb-bg-1080.mp4",
+                      "mediaType":  "video/mp4",
+                      "domain":  "VIDEO",
+                      "craftCategory":  "Cultural Heritage Film",
+                      "categoryMatches":  [
+                                              "Traditional Weaving",
+                                              "Basketry",
+                                              "Pottery",
+                                              "Coffee",
+                                              "Cultural Origin"
+                                          ],
+                      "regionMatches":  [
+                                            "Ethiopia"
+                                        ],
+                      "keywords":  [
+                                       "heritage",
+                                       "film",
+                                       "video",
+                                       "cultural",
+                                       "process"
+                                   ],
+                      "description":  "Muted 55-second 1080p H.264/AVC Ethiopian cultural heritage motion reel for on-demand offline playback",
+                      "sourceUrl":  "Local project resource: /videos/cultural-heritage/tibeb-bg-1080.mp4",
+                      "creator":  "Supplied by TIBEB project owner",
+                      "license":  "Owner-supplied project media (see assets/LICENSES.txt)",
+                      "attributionRequired":  false,
+                      "attribution":  "TIBEB Owner-Supplied Cultural Heritage Film",
+                      "licenseUrl":  "",
+                      "modifications":  "Original owner-supplied MP4 reel (unmodified)"
+                  }
+              ]
+}

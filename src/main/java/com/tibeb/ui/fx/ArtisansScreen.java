@@ -3,6 +3,7 @@ package com.tibeb.ui.fx;
 import com.tibeb.domain.ArchivalStatus;
 import com.tibeb.domain.Artisan;
 import com.tibeb.service.ArtisanService;
+import com.tibeb.service.MediaCatalogService;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.geometry.Insets;
@@ -48,6 +49,7 @@ public final class ArtisansScreen extends BorderPane implements FxView {
     final TextField contactField = new TextField();
     final TextArea bioArea = new TextArea();
     final Label selectionLabel = new Label("Creating New Artisan (blank code auto-generates ART-YYYY-NNNN)");
+    final VBox artisanMediaPanel = FxMediaSupport.buildCompactContextMediaPanel("Craft Practice Context (Illustrative)", 96, 62);
 
     final Button registerButton = FxTheme.primaryButton("Register Artisan");
     final Button updateButton = FxTheme.goldButton("Save Changes");
@@ -144,8 +146,8 @@ public final class ArtisansScreen extends BorderPane implements FxView {
         FlowPane actionButtons = FxTheme.buttonRow(
                 registerButton, updateButton, archiveButton, reactivateButton, clearButton, deleteButton);
 
-        VBox formBody = new VBox(10, selectionLabel, FxAdminUi.wrapFormScroll(formGrid), actionButtons);
-        VBox.setVgrow(formBody.getChildren().get(1), Priority.ALWAYS);
+        VBox formBody = new VBox(8, selectionLabel, artisanMediaPanel, FxAdminUi.wrapFormScroll(formGrid), actionButtons);
+        VBox.setVgrow(formBody.getChildren().get(2), Priority.ALWAYS);
         VBox formCard = FxTheme.card("Artisan Profile Form", formBody);
         formCard.setMinWidth(350);
         formCard.setPrefWidth(400);
@@ -154,11 +156,14 @@ public final class ArtisansScreen extends BorderPane implements FxView {
 
         wireEvents();
         updateButtonStates();
+        updateArtisanMediaPreview();
     }
 
     private void wireEvents() {
         statusFilterCombo.setOnAction(e -> refreshData());
         table.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> populateSelected(newV));
+        specialtyField.textProperty().addListener((obs, o, n) -> updateArtisanMediaPreview());
+        regionField.textProperty().addListener((obs, o, n) -> updateArtisanMediaPreview());
         suggestCodeButton.setOnAction(e -> suggestCode());
         clearButton.setOnAction(e -> clearForm());
         registerButton.setOnAction(e -> registerArtisan());
@@ -250,6 +255,21 @@ public final class ArtisansScreen extends BorderPane implements FxView {
         bioArea.clear();
         selectionLabel.setText("Creating New Artisan (blank code auto-generates ART-YYYY-NNNN)");
         updateButtonStates();
+        updateArtisanMediaPreview();
+    }
+
+    private void updateArtisanMediaPreview() {
+        String spec = specialtyField.getText();
+        String reg = regionField.getText();
+        String seed = selectedArtisan != null && selectedArtisan.getArtisanCode() != null
+                ? "art:" + selectedArtisan.getArtisanCode()
+                : "art:" + spec;
+        FxMediaSupport.updateContextMediaPanel(
+                artisanMediaPanel,
+                MediaCatalogService.bundled().selectArtisanMedia(spec, reg, seed, FxMediaSupport.currentRotationEpoch()),
+                spec,
+                "Practice Ref.",
+                "Vector craft emblem (illustrative artisan photo appears for Weaving / Basketry / Coffee)");
     }
 
     private void suggestCode() {

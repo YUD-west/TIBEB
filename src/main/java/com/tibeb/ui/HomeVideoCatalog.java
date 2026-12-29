@@ -16,7 +16,7 @@ import java.util.stream.Stream;
  * Discovers and caches offline MP4 background video assets under src/main/resources/videos/
  * into a local file URI readable by JavaFX MediaPlayer without compressed-JAR seeking issues.
  */
-final class HomeVideoCatalog {
+public final class HomeVideoCatalog {
 
     private static final String[] RESOURCE_FOLDERS = {
             "cultural-heritage",
@@ -31,7 +31,7 @@ final class HomeVideoCatalog {
     private HomeVideoCatalog() {
     }
 
-    static Optional<String> resolvePrimaryVideoUri() {
+    public static Optional<String> resolvePrimaryVideoUri() {
         List<Path> localFiles = discoverExternalVideoFiles();
         for (String name : List.of("tibeb-bg-1080.mp4", "tibeb-bg-720.mp4")) {
             for (Path p : localFiles) {
