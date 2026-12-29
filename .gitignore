@@ -1,10 +1,13 @@
-# Maven / Java build artifacts
+# Maven / Java build artifacts & binaries
 target/
 *.class
 *.jar
 *.war
 *.ear
 *.log
+*.exe
+*.msi
+hs_err_pid*
 
 # IDE / Editor metadata
 .idea/
@@ -14,15 +17,46 @@ target/
 .project
 .settings/
 
-# Local runtime SQLite database & logs (never commit user data)
+# Local runtime SQLite database, WAL/SHM, backups & logs (never commit user data)
 *.db
 *.db-wal
 *.db-shm
+*.db-journal
+*.db.prev.tmp
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*-wal
+*-shm
+*.bak
+backups/
 logs/
 
-# Local OAuth / client credentials (never commit secrets)
+# Local OAuth, keys & environment credentials (never commit secrets)
 google-oauth.properties
 *client_secret*.json
 *oauth-secret*
+*credentials*.json
 .env
 .env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Temporary QA databases, screenshots & scratch files
+qa_*/
+qa_screenshots/
+scratch/
+tmp/
+*.tmp
+
+# OS generated metadata
+Thumbs.db
+Desktop.ini
+.DS_Store
