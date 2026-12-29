@@ -260,8 +260,9 @@ TIBEB is developed openly as a continuous university software engineering projec
 
 Before submitting a pull request:
 
-1. Run `mvn -o test` and verify all tests pass.
-2. Confirm `git status` and `git diff --check` contain no `.db`, `.db-wal`, `.db-shm`, `google-oauth.properties`, `.env`, `target/`, or temporary QA files.
+1. Read [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md).
+2. Run `mvn -o test` and verify all tests pass.
+3. Confirm `git status` and `git diff --check` contain no `.db`, `.db-wal`, `.db-shm`, `google-oauth.properties`, `.env`, `target/`, or temporary QA files.
 
 ---
 
