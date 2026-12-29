@@ -177,30 +177,40 @@ class AuthServiceAndSecurityTest {
     }
 
     @Test
-    void passwordPolicyEnforcesOwnerApprovedRulesWithoutMaxCapOrComboFormulas() {
-        // Short, blank/whitespace-only, and whitespace-padded < 12 char trimmed rejected
-        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("short11char".toCharArray(), "admin1"));
-        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("  abcdefghij".toCharArray(), "admin1"));
-        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("            ".toCharArray(), "admin1"));
-        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("\t \n \t      ".toCharArray(), "admin1"));
+    void passwordPolicyEnforcesEightCharMinimumAndRejectsCommonOrWeakPasswords() {
+        // Short (< 8 trimmed), blank/whitespace-only rejected
+        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("1234567".toCharArray(), "admin_one"));
+        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("tibebb".toCharArray(), "admin_one"));
+        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("Ab1@xy".toCharArray(), "admin_one"));
+        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("  abcde ".toCharArray(), "admin_one"));
+        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("        ".toCharArray(), "admin_one"));
+        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("\t \n \t        ".toCharArray(), "admin_one"));
 
-        // Weak/common denylist rejected (including trimmed case-insensitive matches)
-        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("password1234".toCharArray(), "admin1"));
-        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("  password1234  ".toCharArray(), "admin1"));
-        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("123456789012".toCharArray(), "admin1"));
-        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("ADMINISTRATOR".toCharArray(), "other"));
+        // Case-insensitive username or email reuse rejected
+        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("admin_one".toCharArray(), "Admin_One"));
+        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("selam@tibeb.org".toCharArray(), "Selam@Tibeb.ORG"));
 
-        // Case-insensitive username reuse rejected
-        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("adminone1234".toCharArray(), "AdminOne1234"));
-        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("  AdminOne1234 ".toCharArray(), "adminone1234"));
+        // Repeated character, monotonic sequences, and common passwords rejected
+        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("aaaaaaaa".toCharArray(), "selam"));
+        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("11111111".toCharArray(), "selam"));
+        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("12345678".toCharArray(), "selam"));
+        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("87654321".toCharArray(), "selam"));
+        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("abcdefgh".toCharArray(), "selam"));
+        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("password".toCharArray(), "selam"));
+        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("Password123".toCharArray(), "selam"));
+        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("qwerty123".toCharArray(), "selam"));
+        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("admin123".toCharArray(), "other"));
+        assertThrows(ValidationException.class, () -> PasswordPolicy.validate("tibeb2026".toCharArray(), "selam"));
 
-        // Accepted: > 128 chars passphrase, uniform characters, all-lowercase, full-name substring
+        // Accepted: 8+ non-predictable passphrases, mixed strings, numbers, > 128 chars
+        assertDoesNotThrow(() -> PasswordPolicy.validate("tibeb_craft".toCharArray(), "admin"));
+        assertDoesNotThrow(() -> PasswordPolicy.validate("gondar_26".toCharArray(), "admin"));
+        assertDoesNotThrow(() -> PasswordPolicy.validate("Ab1@xy99".toCharArray(), "admin"));
+        assertDoesNotThrow(() -> PasswordPolicy.validate("84920175".toCharArray(), "admin"));
         char[] over128 = ("tibeb_weaver_heritage_".repeat(7)).toCharArray();
         assertTrue(over128.length > 128);
         assertDoesNotThrow(() -> PasswordPolicy.validate(over128, "selam"));
-        assertDoesNotThrow(() -> PasswordPolicy.validate("aaaaaaaaaaaa".toCharArray(), "selam"));
-        assertDoesNotThrow(() -> PasswordPolicy.validate("alllowercasepass".toCharArray(), "selam"));
-        assertDoesNotThrow(() -> PasswordPolicy.validate("Selamawit Tesfaye Craft".toCharArray(), "adminuser"));
+        assertDoesNotThrow(() -> PasswordPolicy.validate("Selamawit Craft Loom".toCharArray(), "adminuser"));
     }
 
     @Test

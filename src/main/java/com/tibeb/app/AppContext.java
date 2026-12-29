@@ -9,6 +9,7 @@ import com.tibeb.persistence.CraftCategoryDao;
 import com.tibeb.persistence.CraftOriginDao;
 import com.tibeb.persistence.DatabaseManager;
 import com.tibeb.persistence.DigitalIdentityDao;
+import com.tibeb.persistence.ExternalIdentityDao;
 import com.tibeb.persistence.PassportQueryDao;
 import com.tibeb.persistence.ProductDao;
 import com.tibeb.persistence.ReportQueryDao;
@@ -20,11 +21,14 @@ import com.tibeb.persistence.SqliteCatalogueQueryDao;
 import com.tibeb.persistence.SqliteCraftCategoryDao;
 import com.tibeb.persistence.SqliteCraftOriginDao;
 import com.tibeb.persistence.SqliteDigitalIdentityDao;
+import com.tibeb.persistence.SqliteExternalIdentityDao;
 import com.tibeb.persistence.SqlitePassportQueryDao;
 import com.tibeb.persistence.SqliteProductDao;
 import com.tibeb.persistence.SqliteReportQueryDao;
 import com.tibeb.persistence.SqliteSaleRecordDao;
+import com.tibeb.persistence.SqliteUserAccountDao;
 import com.tibeb.persistence.TransactionManager;
+import com.tibeb.persistence.UserAccountDao;
 import com.tibeb.service.ArtisanService;
 import com.tibeb.service.ArtisanStoryService;
 import com.tibeb.service.AuthService;
@@ -33,6 +37,8 @@ import com.tibeb.service.CatalogueService;
 import com.tibeb.service.CraftCategoryService;
 import com.tibeb.service.CraftOriginService;
 import com.tibeb.service.DigitalIdentityService;
+import com.tibeb.service.GoogleAuthService;
+import com.tibeb.service.GoogleOAuthConfig;
 import com.tibeb.service.OfflinePassportQrFormatter;
 import com.tibeb.service.ProductService;
 import com.tibeb.service.ProductStoryAccessService;
@@ -74,6 +80,8 @@ public final class AppContext implements AutoCloseable {
         this.backupManager = new BackupManager(this.databaseManager);
 
         AdministratorDao administratorDao = new SqliteAdministratorDao(transactionManager);
+        UserAccountDao userAccountDao = new SqliteUserAccountDao(transactionManager);
+        ExternalIdentityDao externalIdentityDao = new SqliteExternalIdentityDao(transactionManager);
         ArtisanDao artisanDao = new SqliteArtisanDao(transactionManager);
         CraftCategoryDao craftCategoryDao = new SqliteCraftCategoryDao(transactionManager);
         CraftOriginDao craftOriginDao = new SqliteCraftOriginDao(transactionManager);
@@ -85,7 +93,10 @@ public final class AppContext implements AutoCloseable {
         PassportQueryDao passportQueryDao = new SqlitePassportQueryDao(transactionManager);
         ReportQueryDao reportQueryDao = new SqliteReportQueryDao(transactionManager);
 
-        this.authService = new AuthService(administratorDao);
+        GoogleAuthService googleAuthService = new GoogleAuthService(
+                GoogleOAuthConfig.load(this.databaseManager.getDataDirectory()));
+        this.authService = new AuthService(
+                administratorDao, userAccountDao, externalIdentityDao, googleAuthService);
         this.artisanService = new ArtisanService(artisanDao, authService);
         this.craftCategoryService = new CraftCategoryService(craftCategoryDao, authService);
         this.craftOriginService = new CraftOriginService(craftOriginDao, craftCategoryDao, authService);

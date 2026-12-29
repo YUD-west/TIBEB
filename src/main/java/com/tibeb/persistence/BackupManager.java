@@ -28,7 +28,7 @@ import java.util.concurrent.locks.ReentrantReadWriteLock;
 public class BackupManager {
 
     private static final Logger LOG = LoggerFactory.getLogger(BackupManager.class);
-    private static final List<String> REQUIRED_TABLES = List.of(
+    private static final List<String> REQUIRED_TABLES_V1 = List.of(
             "artisans",
             "craft_categories",
             "craft_origins",
@@ -37,6 +37,19 @@ public class BackupManager {
             "digital_identities",
             "sales_records",
             "administrators"
+    );
+
+    private static final List<String> REQUIRED_TABLES_V2 = List.of(
+            "artisans",
+            "craft_categories",
+            "craft_origins",
+            "products",
+            "artisan_stories",
+            "digital_identities",
+            "sales_records",
+            "administrators",
+            "user_accounts",
+            "external_identities"
     );
 
     private final DatabaseManager databaseManager;
@@ -279,7 +292,8 @@ public class BackupManager {
                     presentTables.add(rs.getString(1));
                 }
             }
-            for (String required : REQUIRED_TABLES) {
+            List<String> requiredTables = version >= 2 ? REQUIRED_TABLES_V2 : REQUIRED_TABLES_V1;
+            for (String required : requiredTables) {
                 if (!presentTables.contains(required)) {
                     throw new PersistenceException(
                             "Invalid TIBEB database file: missing required table '" + required + "'.");

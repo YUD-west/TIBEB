@@ -470,8 +470,8 @@ class TibebGuiWorkflowsTest {
                 onEdt(() -> {
                     setup.usernameField.setText("FirstAdmin");
                     setup.fullNameField.setText("Hanna Kebede");
-                    setup.passwordField.setText("short_pw");
-                    setup.confirmField.setText("short_pw");
+                    setup.passwordField.setText("12345");
+                    setup.confirmField.setText("12345");
                     setup.submitButton.doClick();
                 });
                 waitUntil(() -> capturedDialogs.stream().anyMatch(s -> s.contains("Validation Error")),
@@ -832,8 +832,8 @@ class TibebGuiWorkflowsTest {
 
                 int dialogsBeforeAsyncFail = capturedDialogs.size();
                 onEdt(() -> {
-                    adminPanel.newPasswordField.setText("short_pw");
-                    adminPanel.confirmPasswordField.setText("short_pw");
+                    adminPanel.newPasswordField.setText("12345");
+                    adminPanel.confirmPasswordField.setText("12345");
                     adminPanel.createAdminButton.doClick();
                     assertFalse(adminPanel.createAdminButton.isEnabled(),
                             "Create Administrator button must disable while async creation runs");

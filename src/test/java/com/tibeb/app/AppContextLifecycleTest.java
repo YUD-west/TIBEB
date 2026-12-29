@@ -59,7 +59,11 @@ class AppContextLifecycleTest {
         assertEquals(0, icoBytes[3]);
         assertTrue(TibebAssetSupport.loadLicensedImage("unverified-external.png").isEmpty());
 
-        // Bundled offline landing assets (SIL OFL fonts, 1080p background MP4, and LICENSES.txt)
+        // Bundled offline landing assets (JavaFX stylesheet, SIL OFL fonts, MP4 fallback check, and LICENSES.txt)
+        assertNotNull(AppContextLifecycleTest.class.getResource("/com/tibeb/ui/fx/tibeb.css"),
+                "Missing JavaFX stylesheet /com/tibeb/ui/fx/tibeb.css");
+        assertFalse(javafx.application.Application.class.isAssignableFrom(Main.class),
+                "Main entry point must not extend javafx.application.Application for classpath & jpackage compatibility");
         assertNotNull(AppContextLifecycleTest.class.getResource("/assets/LICENSES.txt"));
         assertNotNull(AppContextLifecycleTest.class.getResource("/videos/cultural-heritage/tibeb-bg-1080.mp4"),
                 "Missing bundled offline homepage video tibeb-bg-1080.mp4");

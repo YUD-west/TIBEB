@@ -24,10 +24,11 @@ import java.util.List;
  */
 public class SchemaMigrator {
 
-    public static final int TARGET_VERSION = 1;
+    public static final int TARGET_VERSION = 2;
 
     private static final Logger LOG = LoggerFactory.getLogger(SchemaMigrator.class);
     private static final String SCHEMA_RESOURCE = "/db/schema.sql";
+    private static final String MIGRATION_V2_RESOURCE = "/db/migration_v2.sql";
     private static final List<String> DEFAULT_CATEGORIES = List.of(
             "Traditional Weaving",
             "Pottery",
@@ -69,7 +70,24 @@ public class SchemaMigrator {
                 .resolve("tibeb-pre-v" + TARGET_VERSION + "-" + timestamp + ".db");
         new BackupManager(databaseManager).createBackup(preMigrationBackup);
         LOG.info("Created pre-migration WAL backup at {}", preMigrationBackup);
-        // Sequential future version migrations will run here inside transactionManager.inWriteTransactionVoid(...)
+
+        if (currentVersion < 2) {
+            applyMigrationV2(currentVersion);
+        }
+    }
+
+    private void applyMigrationV2(int fromVersion) {
+        String script = loadScriptResource(MIGRATION_V2_RESOURCE);
+        List<String> statements = SqlScriptSplitter.splitStatements(script);
+        transactionManager.inWriteTransactionVoid(conn -> {
+            try (Statement stmt = conn.createStatement()) {
+                for (String sql : statements) {
+                    stmt.execute(sql);
+                }
+                stmt.execute("PRAGMA user_version = 2;");
+            }
+        });
+        LOG.info("Migrated TIBEB SQLite schema from version {} to version 2.", fromVersion);
     }
 
     private int readUserVersion() {
@@ -85,7 +103,7 @@ public class SchemaMigrator {
     }
 
     private void initializeVersionOne() {
-        String script = loadSchemaScript();
+        String script = loadScriptResource(SCHEMA_RESOURCE);
         List<String> statements = SqlScriptSplitter.splitStatements(script);
         transactionManager.inWriteTransactionVoid(conn -> {
             try (Statement stmt = conn.createStatement()) {
@@ -118,14 +136,14 @@ public class SchemaMigrator {
         }
     }
 
-    private String loadSchemaScript() {
-        try (InputStream is = SchemaMigrator.class.getResourceAsStream(SCHEMA_RESOURCE)) {
+    private String loadScriptResource(String resourcePath) {
+        try (InputStream is = SchemaMigrator.class.getResourceAsStream(resourcePath)) {
             if (is == null) {
-                throw new PersistenceException("Missing database schema resource: " + SCHEMA_RESOURCE);
+                throw new PersistenceException("Missing database schema resource: " + resourcePath);
             }
             return new String(is.readAllBytes(), StandardCharsets.UTF_8);
         } catch (IOException ex) {
-            throw new PersistenceException("Failed to read database schema resource.", ex);
+            throw new PersistenceException("Failed to read database schema resource: " + resourcePath, ex);
         }
     }
 }

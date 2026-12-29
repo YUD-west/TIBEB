@@ -1,6 +1,7 @@
 package com.tibeb.domain;
 
 import java.time.Instant;
+import java.util.Locale;
 
 /**
  * Authorized system administrator account with persistent failed-login tracking.
@@ -8,6 +9,8 @@ import java.time.Instant;
 public class Administrator extends Person implements Identifiable {
 
     private String username;
+    private String email;
+    private boolean emailVerified;
     private String passwordHash;
     private boolean active;
     private int failedLoginAttempts;
@@ -15,6 +18,8 @@ public class Administrator extends Person implements Identifiable {
 
     public Administrator() {
         this.username = "";
+        this.email = null;
+        this.emailVerified = false;
         this.passwordHash = "";
         this.active = true;
         this.failedLoginAttempts = 0;
@@ -23,12 +28,29 @@ public class Administrator extends Person implements Identifiable {
     public Administrator(Long id, String username, String passwordHash, String fullName,
                          boolean active, int failedLoginAttempts, Instant lockedUntil,
                          Instant createdAt, Instant updatedAt) {
+        this(id, username, null, false, passwordHash, fullName, active, failedLoginAttempts, lockedUntil, createdAt, updatedAt);
+    }
+
+    public Administrator(Long id, String username, String email, boolean emailVerified,
+                         String passwordHash, String fullName,
+                         boolean active, int failedLoginAttempts, Instant lockedUntil,
+                         Instant createdAt, Instant updatedAt) {
         super(id, fullName, "", createdAt, updatedAt);
         this.username = safeTrim(username);
+        this.email = normalizeOptionalEmail(email);
+        this.emailVerified = emailVerified;
         this.passwordHash = passwordHash != null ? passwordHash : "";
         this.active = active;
         this.failedLoginAttempts = failedLoginAttempts;
         this.lockedUntil = lockedUntil;
+    }
+
+    private static String normalizeOptionalEmail(String email) {
+        if (email == null) {
+            return null;
+        }
+        String t = email.trim().toLowerCase(Locale.ROOT);
+        return t.isEmpty() ? null : t;
     }
 
     public String getUsername() {
@@ -41,6 +63,22 @@ public class Administrator extends Person implements Identifiable {
             throw new ValidationException("Username must be at least 3 characters.");
         }
         this.username = trimmed;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = normalizeOptionalEmail(email);
+    }
+
+    public boolean isEmailVerified() {
+        return emailVerified;
+    }
+
+    public void setEmailVerified(boolean emailVerified) {
+        this.emailVerified = emailVerified;
     }
 
     public String getPasswordHash() {

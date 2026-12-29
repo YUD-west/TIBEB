@@ -42,9 +42,9 @@ public class SqliteAdministratorDao implements AdministratorDao {
 
     private static final String INSERT_SQL = """
             INSERT INTO administrators (
-                username, password_hash, full_name, active,
+                username, email, email_verified, password_hash, full_name, active,
                 failed_login_attempts, locked_until, created_at, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """;
 
     @Override
@@ -94,14 +94,16 @@ public class SqliteAdministratorDao implements AdministratorDao {
 
     private static void bindInsert(PreparedStatement ps, Administrator admin, Instant now) throws SQLException {
         ps.setString(1, admin.getUsername());
-        ps.setString(2, admin.getPasswordHash());
-        ps.setString(3, admin.getFullName());
-        ps.setInt(4, admin.isActive() ? 1 : 0);
-        ps.setInt(5, admin.getFailedLoginAttempts());
-        JdbcSupport.setNullableString(ps, 6,
+        JdbcSupport.setNullableString(ps, 2, admin.getEmail());
+        ps.setInt(3, admin.isEmailVerified() ? 1 : 0);
+        ps.setString(4, admin.getPasswordHash());
+        ps.setString(5, admin.getFullName());
+        ps.setInt(6, admin.isActive() ? 1 : 0);
+        ps.setInt(7, admin.getFailedLoginAttempts());
+        JdbcSupport.setNullableString(ps, 8,
                 admin.getLockedUntil() == null ? null : admin.getLockedUntil().toString());
-        ps.setString(7, now.toString());
-        ps.setString(8, now.toString());
+        ps.setString(9, now.toString());
+        ps.setString(10, now.toString());
     }
 
     @Override
@@ -114,6 +116,22 @@ public class SqliteAdministratorDao implements AdministratorDao {
                     ps.setLong(3, adminId);
                 },
                 "Failed to update administrator profile");
+        if (updated == 0) {
+            throw new PersistenceException("Administrator not found with id=" + adminId);
+        }
+    }
+
+    @Override
+    public void updateEmail(long adminId, String email, boolean emailVerified) {
+        int updated = JdbcSupport.executeUpdate(tx,
+                "UPDATE administrators SET email = ?, email_verified = ?, updated_at = ? WHERE id = ?",
+                ps -> {
+                    JdbcSupport.setNullableString(ps, 1, email);
+                    ps.setInt(2, emailVerified ? 1 : 0);
+                    ps.setString(3, Instant.now().toString());
+                    ps.setLong(4, adminId);
+                },
+                "Failed to update administrator email");
         if (updated == 0) {
             throw new PersistenceException("Administrator not found with id=" + adminId);
         }
@@ -190,6 +208,18 @@ public class SqliteAdministratorDao implements AdministratorDao {
     }
 
     @Override
+    public Optional<Administrator> findByEmail(String email) {
+        String norm = email == null ? "" : email.trim().toLowerCase(java.util.Locale.ROOT);
+        if (norm.isEmpty()) {
+            return Optional.empty();
+        }
+        return JdbcSupport.queryOne(tx,
+                "SELECT * FROM administrators WHERE email IS NOT NULL AND lower(trim(email)) = ?",
+                ps -> ps.setString(1, norm),
+                SqliteAdministratorDao::mapRow);
+    }
+
+    @Override
     public List<Administrator> findAll() {
         return JdbcSupport.queryList(tx,
                 "SELECT * FROM administrators ORDER BY username COLLATE NOCASE ASC",
@@ -201,6 +231,8 @@ public class SqliteAdministratorDao implements AdministratorDao {
         return new Administrator(
                 rs.getLong("id"),
                 rs.getString("username"),
+                rs.getString("email"),
+                rs.getInt("email_verified") == 1,
                 rs.getString("password_hash"),
                 rs.getString("full_name"),
                 rs.getInt("active") == 1,

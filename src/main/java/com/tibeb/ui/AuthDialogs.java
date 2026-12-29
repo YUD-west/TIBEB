@@ -124,14 +124,14 @@ public final class AuthDialogs {
             form.add(usernameField, fieldGbc(0));
             form.add(new JLabel("Full Name:"), labelGbc(1));
             form.add(fullNameField, fieldGbc(1));
-            form.add(new JLabel("Password (12+ chars):"), labelGbc(2));
+            form.add(new JLabel("Password (" + PasswordPolicy.MIN_LENGTH + "+ chars):"), labelGbc(2));
             form.add(passwordField, fieldGbc(2));
             form.add(new JLabel("Confirm Password:"), labelGbc(3));
             form.add(confirmField, fieldGbc(3));
 
-            JLabel policyNote = new JLabel("<html><body style='width:360px'>Password must be at least "
+            JLabel policyNote = new JLabel("<html><body style='width:360px'>Use at least "
                     + PasswordPolicy.MIN_LENGTH
-                    + " characters, non-blank, not a common weak password, and not identical to your username.</body></html>");
+                    + " characters and avoid common words, simple sequences, or your username.</body></html>");
             policyNote.setFont(TibebTheme.FONT_SMALL);
             policyNote.setForeground(TibebTheme.MUTED_SLATE);
             GridBagConstraints noteGbc = fieldGbc(4);
@@ -266,7 +266,7 @@ public final class AuthDialogs {
             JPanel form = new JPanel(new GridBagLayout());
             form.add(new JLabel("Current Password:"), labelGbc(0));
             form.add(currentField, fieldGbc(0));
-            form.add(new JLabel("New Password (12+ chars):"), labelGbc(1));
+            form.add(new JLabel("New Password (" + PasswordPolicy.MIN_LENGTH + "+ chars):"), labelGbc(1));
             form.add(newField, fieldGbc(1));
             form.add(new JLabel("Confirm New Password:"), labelGbc(2));
             form.add(confirmField, fieldGbc(2));
@@ -281,7 +281,8 @@ public final class AuthDialogs {
 
             setContentPane(createDialogShell(
                     "Change Password",
-                    "New password must be at least 12 characters, non-blank, and not weak or identical to your username.",
+                    "Use at least " + PasswordPolicy.MIN_LENGTH
+                            + " characters and avoid common words, simple sequences, or your username.",
                     form, buttons));
             pack();
             setResizable(false);

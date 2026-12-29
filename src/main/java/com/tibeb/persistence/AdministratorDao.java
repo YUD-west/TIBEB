@@ -25,6 +25,8 @@ public interface AdministratorDao extends Dao<Administrator, Long> {
 
     void updateProfile(long adminId, String fullName);
 
+    void updateEmail(long adminId, String email, boolean emailVerified);
+
     void updatePasswordHash(long adminId, String newPasswordHash);
 
     void updateActive(long adminId, boolean active);
@@ -34,4 +36,6 @@ public interface AdministratorDao extends Dao<Administrator, Long> {
     void resetLoginFailures(long adminId);
 
     Optional<Administrator> findByUsername(String username);
+
+    Optional<Administrator> findByEmail(String email);
 }

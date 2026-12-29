@@ -1,0 +1,942 @@
+/* TIBEB Desktop JavaFX 24 Theme
+ * Authoritative palette & rules:
+ * Header #1F120C | Sidebar #3B2218 | Page #FBF4E8 | Cream #F6EBD7
+ * Red #A8321F    | Gold #E0A12E    | Green #3F6A3A
+ * Controls: 30px height, 3px corners, no drop shadows or gradients
+ */
+
+.root {
+    -fx-font-family: "Hanken Grotesk", "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #FBF4E8;
+    -fx-text-fill: #3B2218;
+    -fx-focus-color: #E0A12E;
+    -fx-faint-focus-color: transparent;
+}
+
+.label {
+    -fx-text-fill: #3B2218;
+}
+
+.tibeb-body-text {
+    -fx-text-fill: #3B2218;
+}
+
+.tibeb-ethiopic-input {
+    -fx-font-family: "Ebrima", "Noto Sans Ethiopic", sans-serif;
+}
+
+.scroll-pane {
+    -fx-background: #FFFDF9;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.tibeb-scroll-light {
+    -fx-background: #FFFDF9;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.tibeb-page-scroll {
+    -fx-background: #FBF4E8;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+/* Typography */
+.tibeb-brand-word {
+    -fx-font-family: "Cormorant Garamond SemiBold", "Georgia", serif;
+    -fx-font-size: 20px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #FBF4E8;
+}
+
+.tibeb-brand-geez {
+    -fx-font-family: "Noto Sans Ethiopic", "Nyala", sans-serif;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #E0A12E;
+}
+
+.tibeb-brand-tag {
+    -fx-font-size: 10px;
+    -fx-text-fill: rgba(246, 235, 215, 0.72);
+}
+
+.tibeb-title {
+    -fx-font-family: "Cormorant Garamond SemiBold", "Georgia", serif;
+    -fx-font-size: 26px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #1F120C;
+}
+
+.tibeb-subtitle {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #6B574A;
+}
+
+.tibeb-section-title {
+    -fx-font-family: "Cormorant Garamond SemiBold", "Georgia", serif;
+    -fx-font-size: 18px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #1F120C;
+}
+
+.tibeb-geez-eyebrow {
+    -fx-font-family: "Noto Sans Ethiopic", "Nyala", sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #A8321F;
+}
+
+.tibeb-mono {
+    -fx-font-family: "Consolas", monospace;
+    -fx-font-size: 12px;
+}
+
+.tibeb-mono.tibeb-ethiopic-input {
+    -fx-font-family: "Ebrima", "Noto Sans Ethiopic", "Consolas", sans-serif;
+}
+
+/* Top Header (#1F120C) */
+.tibeb-header-wrapper {
+    -fx-background-color: #1F120C;
+}
+
+.tibeb-header {
+    -fx-background-color: #1F120C;
+    -fx-padding: 7px 10px 7px 10px;
+}
+
+.tibeb-header .button {
+    -fx-padding: 0 8px;
+}
+
+.tibeb-header .tibeb-nav-tab {
+    -fx-padding: 0 5px;
+}
+
+.tibeb-nav-tab {
+    -fx-background-color: transparent;
+    -fx-text-fill: rgba(251, 244, 232, 0.82);
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-min-height: 30px;
+    -fx-pref-height: 30px;
+    -fx-max-height: 30px;
+    -fx-padding: 0 6px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 2px 0;
+    -fx-cursor: hand;
+}
+
+.tibeb-nav-tab:hover {
+    -fx-text-fill: #FBF4E8;
+    -fx-background-color: rgba(246, 235, 215, 0.08);
+}
+
+.tibeb-nav-tab-en {
+    -fx-text-fill: rgba(251, 244, 232, 0.85);
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+}
+
+.tibeb-nav-tab-geez {
+    -fx-font-family: "Noto Sans Ethiopic", "Ebrima", sans-serif;
+    -fx-text-fill: rgba(246, 235, 215, 0.78);
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+}
+
+.tibeb-nav-tab:hover .tibeb-nav-tab-en {
+    -fx-text-fill: #FBF4E8;
+}
+
+.tibeb-nav-tab-active {
+    -fx-text-fill: #E0A12E;
+    -fx-border-color: transparent transparent #E0A12E transparent;
+    -fx-border-width: 0 0 2px 0;
+}
+
+.tibeb-nav-tab-active .tibeb-nav-tab-en,
+.tibeb-nav-tab-active .tibeb-nav-tab-geez {
+    -fx-text-fill: #E0A12E;
+}
+
+.tibeb-nav-menu-btn {
+    -fx-background-color: rgba(246, 235, 215, 0.08);
+    -fx-text-fill: #FBF4E8;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-min-height: 30px;
+    -fx-pref-height: 30px;
+    -fx-max-height: 30px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-border-color: rgba(224, 161, 46, 0.45);
+    -fx-border-width: 1px;
+    -fx-cursor: hand;
+}
+
+.tibeb-nav-menu-btn > .label {
+    -fx-text-fill: #FBF4E8;
+    -fx-padding: 0 2px 0 6px;
+}
+
+.tibeb-nav-menu-btn > .arrow-button > .arrow {
+    -fx-background-color: #E0A12E;
+}
+
+.tibeb-mode-pill-visitor {
+    -fx-background-color: #3F6A3A;
+    -fx-text-fill: #FBF4E8;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 600;
+    -fx-padding: 4px 7px;
+    -fx-background-radius: 3px;
+}
+
+.tibeb-mode-pill-admin {
+    -fx-background-color: #E0A12E;
+    -fx-text-fill: #1F120C;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 4px 7px;
+    -fx-background-radius: 3px;
+}
+
+.tibeb-mode-pill-user {
+    -fx-background-color: #6B574A;
+    -fx-text-fill: #FBF4E8;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 600;
+    -fx-padding: 4px 7px;
+    -fx-background-radius: 3px;
+}
+
+.tibeb-link-subtle {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: #9C3220;
+    -fx-underline: true;
+    -fx-font-size: 12px;
+    -fx-padding: 2px 4px;
+    -fx-cursor: hand;
+}
+
+.tibeb-link-subtle:hover {
+    -fx-text-fill: #7C2214;
+}
+
+/* Header Search Box & Floating Route Hint */
+.tibeb-search-box {
+    -fx-background-color: rgba(251, 244, 232, 0.09);
+    -fx-border-color: rgba(246, 235, 215, 0.28);
+    -fx-border-width: 1px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-min-height: 30px;
+    -fx-pref-height: 30px;
+    -fx-max-height: 30px;
+    -fx-padding: 0 6px;
+}
+
+.tibeb-search-box-focused {
+    -fx-border-color: #E0A12E;
+    -fx-background-color: rgba(251, 244, 232, 0.14);
+}
+
+.tibeb-search-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: #FBF4E8;
+    -fx-prompt-text-fill: rgba(246, 235, 215, 0.62);
+    -fx-font-size: 12.5px;
+    -fx-min-height: 28px;
+    -fx-pref-height: 28px;
+    -fx-padding: 0 4px;
+}
+
+.tibeb-route-hint {
+    -fx-background-color: #1F120C;
+    -fx-border-color: #E0A12E;
+    -fx-border-width: 1px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-padding: 5px 10px;
+}
+
+.tibeb-route-hint-label {
+    -fx-text-fill: #F6EBD7;
+    -fx-font-size: 12px;
+}
+
+/* Left Sidebar (#3B2218) */
+.tibeb-sidebar {
+    -fx-background-color: #3B2218;
+    -fx-padding: 14px 10px;
+    -fx-min-width: 196px;
+    -fx-pref-width: 204px;
+    -fx-max-width: 204px;
+}
+
+.tibeb-sidebar-heading {
+    -fx-text-fill: #E0A12E;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 6px 8px 4px 8px;
+}
+
+.tibeb-sidebar-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #F6EBD7;
+    -fx-alignment: CENTER_LEFT;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-min-height: 30px;
+    -fx-pref-height: 30px;
+    -fx-max-height: 30px;
+    -fx-max-width: Infinity;
+    -fx-padding: 0 10px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 0 3px;
+    -fx-cursor: hand;
+}
+
+.tibeb-sidebar-btn:hover {
+    -fx-background-color: rgba(246, 235, 215, 0.10);
+    -fx-text-fill: #FBF4E8;
+}
+
+.tibeb-sidebar-btn-active {
+    -fx-background-color: rgba(251, 244, 232, 0.14);
+    -fx-text-fill: #FBF4E8;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent transparent transparent #E0A12E;
+    -fx-border-width: 0 0 0 3px;
+}
+
+.tibeb-sidebar-meta {
+    -fx-text-fill: rgba(246, 235, 215, 0.65);
+    -fx-font-size: 11px;
+    -fx-padding: 8px 8px 0 8px;
+}
+
+/* Standard Buttons & ToggleButtons: 30px tall, 3px corners, flat (no shadows/gradients) */
+.button, .toggle-button {
+    -fx-min-height: 30px;
+    -fx-pref-height: 30px;
+    -fx-max-height: 30px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-padding: 0 14px;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.button:disabled, .toggle-button:disabled {
+    -fx-opacity: 0.55;
+    -fx-cursor: default;
+}
+
+.tibeb-btn-primary {
+    -fx-background-color: #A8321F;
+    -fx-text-fill: #FBF4E8;
+    -fx-border-color: #A8321F;
+    -fx-border-width: 1px;
+}
+
+.tibeb-btn-primary:hover {
+    -fx-background-color: #8E2818;
+    -fx-border-color: #8E2818;
+}
+
+.tibeb-btn-gold {
+    -fx-background-color: #E0A12E;
+    -fx-text-fill: #1F120C;
+    -fx-border-color: #E0A12E;
+    -fx-border-width: 1px;
+}
+
+.tibeb-btn-gold:hover {
+    -fx-background-color: #C98D22;
+    -fx-border-color: #C98D22;
+}
+
+.tibeb-btn-secondary {
+    -fx-background-color: #F6EBD7;
+    -fx-text-fill: #3B2218;
+    -fx-border-color: #D7C6AC;
+    -fx-border-width: 1px;
+}
+
+.tibeb-btn-secondary:hover {
+    -fx-background-color: #EDE0C7;
+}
+
+.tibeb-toggle-inline {
+    -fx-background-color: #F6EBD7;
+    -fx-text-fill: #3B2218;
+    -fx-border-color: #D7C6AC;
+    -fx-border-width: 1px;
+    -fx-padding: 0 10px;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 600;
+}
+
+.tibeb-toggle-inline:hover {
+    -fx-background-color: #EDE0C7;
+}
+
+.tibeb-toggle-inline:selected {
+    -fx-background-color: #3B2218;
+    -fx-text-fill: #FBF4E8;
+    -fx-border-color: #3B2218;
+}
+
+.tibeb-btn-green {
+    -fx-background-color: #3F6A3A;
+    -fx-text-fill: #FBF4E8;
+    -fx-border-color: #3F6A3A;
+    -fx-border-width: 1px;
+}
+
+.tibeb-btn-green:hover {
+    -fx-background-color: #33572E;
+}
+
+.tibeb-btn-quiet {
+    -fx-background-color: transparent;
+    -fx-text-fill: #3B2218;
+    -fx-border-color: transparent;
+}
+
+.tibeb-btn-quiet:hover {
+    -fx-background-color: #F6EBD7;
+}
+
+.tibeb-btn-danger-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: #A8321F;
+    -fx-border-color: transparent;
+    -fx-underline: true;
+    -fx-padding: 0 8px;
+}
+
+.tibeb-btn-danger-link:hover {
+    -fx-background-color: rgba(168, 50, 31, 0.08);
+}
+
+.tibeb-btn-header-ghost {
+    -fx-background-color: transparent;
+    -fx-text-fill: #FBF4E8;
+    -fx-border-color: rgba(246, 235, 215, 0.36);
+    -fx-border-width: 1px;
+}
+
+.tibeb-btn-header-ghost:hover {
+    -fx-background-color: rgba(246, 235, 215, 0.12);
+}
+
+/* Form Inputs */
+.text-field, .password-field, .combo-box-base {
+    -fx-background-color: #FFFDF9;
+    -fx-border-color: #D7C6AC;
+    -fx-border-width: 1px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-min-height: 30px;
+    -fx-pref-height: 30px;
+    -fx-text-fill: #1F120C;
+    -fx-prompt-text-fill: #8A7566;
+}
+
+.text-field:focused, .password-field:focused, .combo-box-base:focused, .text-area:focused {
+    -fx-border-color: #A8321F;
+}
+
+.text-area {
+    -fx-background-color: #FFFDF9;
+    -fx-border-color: #D7C6AC;
+    -fx-border-width: 1px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-text-fill: #1F120C;
+}
+
+.text-area .content {
+    -fx-background-color: #FFFDF9;
+}
+
+.tibeb-field-error {
+    -fx-border-color: #A8321F;
+    -fx-background-color: #FDF2F0;
+}
+
+.tibeb-error-hint {
+    -fx-text-fill: #A8321F;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 600;
+}
+
+/* Cards & Dividers */
+.tibeb-page {
+    -fx-background-color: #FBF4E8;
+    -fx-padding: 18px 22px;
+}
+
+.tibeb-card {
+    -fx-background-color: #FFFDF9;
+    -fx-border-color: #E2D4BE;
+    -fx-border-width: 1px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-padding: 14px 16px;
+}
+
+.tibeb-card-cream {
+    -fx-background-color: #F6EBD7;
+    -fx-border-color: #E2D4BE;
+    -fx-border-width: 1px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-padding: 14px 16px;
+}
+
+.tibeb-card-header {
+    -fx-font-family: "Cormorant Garamond SemiBold", "Georgia", serif;
+    -fx-font-size: 17px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #1F120C;
+    -fx-padding: 0 0 8px 0;
+    -fx-border-color: transparent transparent #E2D4BE transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+/* Status & Feedback Banners */
+.tibeb-banner-info, .tibeb-banner-info .label {
+    -fx-text-fill: #3B2218;
+}
+
+.tibeb-banner-info {
+    -fx-background-color: #F6EBD7;
+    -fx-border-color: #D7C6AC;
+    -fx-border-width: 1px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-padding: 8px 12px;
+}
+
+.tibeb-banner-success, .tibeb-banner-success .label {
+    -fx-text-fill: #2B4B27;
+}
+
+.tibeb-banner-success {
+    -fx-background-color: #EAF2E9;
+    -fx-border-color: #3F6A3A;
+    -fx-border-width: 1px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-padding: 8px 12px;
+}
+
+.tibeb-banner-warn, .tibeb-banner-warn .label {
+    -fx-text-fill: #5A3D08;
+}
+
+.tibeb-banner-warn {
+    -fx-background-color: #FDF3DC;
+    -fx-border-color: #E0A12E;
+    -fx-border-width: 1px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-padding: 8px 12px;
+}
+
+.tibeb-banner-danger, .tibeb-banner-danger .label {
+    -fx-text-fill: #7C2214;
+}
+
+.tibeb-banner-danger {
+    -fx-background-color: #FAE9E6;
+    -fx-border-color: #A8321F;
+    -fx-border-width: 1px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-padding: 8px 12px;
+}
+
+/* Badges */
+.tibeb-badge-active {
+    -fx-background-color: #EAF2E9;
+    -fx-text-fill: #3F6A3A;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-padding: 2px 8px;
+    -fx-background-radius: 3px;
+}
+
+.tibeb-badge-danger {
+    -fx-background-color: #FAE9E6;
+    -fx-text-fill: #A8321F;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-padding: 2px 8px;
+    -fx-background-radius: 3px;
+}
+
+.tibeb-badge-gold {
+    -fx-background-color: #FDF3DC;
+    -fx-text-fill: #7A520B;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-padding: 2px 8px;
+    -fx-background-radius: 3px;
+}
+
+/* TableView */
+.table-view {
+    -fx-background-color: #FFFDF9;
+    -fx-border-color: #E2D4BE;
+    -fx-border-width: 1px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #F6EBD7;
+    -fx-border-color: transparent transparent #D7C6AC transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: #F6EBD7;
+    -fx-size: 32px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #3B2218;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.table-row-cell {
+    -fx-background-color: #FFFDF9;
+    -fx-border-color: transparent transparent #F1E8D8 transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-cell-size: 32px;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #FBF6EC;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #F6EBD7;
+    -fx-text-fill: #1F120C;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: #1F120C;
+}
+
+/* Footer Status Bar */
+.tibeb-statusbar {
+    -fx-background-color: #F6EBD7;
+    -fx-border-color: #E2D4BE transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+    -fx-padding: 5px 14px;
+}
+
+.tibeb-statusbar-label {
+    -fx-text-fill: #6B574A;
+    -fx-font-size: 11.5px;
+}
+
+/* Home Landing Screen (No video; vector craft hero + bottom craft strip) */
+.tibeb-hero {
+    -fx-background-color: #1F120C;
+}
+
+.tibeb-hero-eyebrow {
+    -fx-font-family: "Noto Sans Ethiopic", "Nyala", sans-serif;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #E0A12E;
+}
+
+.tibeb-hero-title {
+    -fx-font-family: "Cormorant Garamond SemiBold", "Georgia", serif;
+    -fx-font-size: 44px;
+    -fx-fill: #FBF4E8;
+}
+
+.tibeb-hero-title-gold {
+    -fx-font-family: "Cormorant Garamond SemiBold", "Georgia", serif;
+    -fx-font-size: 44px;
+    -fx-font-style: italic;
+    -fx-fill: #E0A12E;
+}
+
+.tibeb-hero-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: rgba(246, 235, 215, 0.84);
+}
+
+.tibeb-btn-hero-outline {
+    -fx-background-color: transparent;
+    -fx-text-fill: #FBF4E8;
+    -fx-border-color: rgba(246, 235, 215, 0.62);
+    -fx-border-width: 1px;
+}
+
+.tibeb-btn-hero-outline:hover {
+    -fx-background-color: rgba(246, 235, 215, 0.12);
+    -fx-border-color: #E0A12E;
+}
+
+.tibeb-hero-shortcut-hint {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: rgba(246, 235, 215, 0.62);
+}
+
+.tibeb-craft-strip {
+    -fx-background-color: #F6EBD7;
+    -fx-border-color: #E2D4BE transparent #E2D4BE transparent;
+    -fx-border-width: 1px 0 1px 0;
+    -fx-padding: 10px 28px;
+}
+
+.tibeb-craft-link {
+    -fx-background-color: #FFFDF9;
+    -fx-text-fill: #3B2218;
+    -fx-border-color: #D7C6AC;
+    -fx-border-width: 1px;
+    -fx-padding: 0 14px;
+}
+
+.tibeb-craft-link:hover {
+    -fx-background-color: #FBF4E8;
+    -fx-border-color: #A8321F;
+    -fx-text-fill: #A8321F;
+}
+
+.tibeb-craft-geez {
+    -fx-font-family: "Noto Sans Ethiopic", "Nyala", sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #A8321F;
+}
+
+/* Catalogue Screen: filter chips, product cards, empty state, quote banner */
+.tibeb-chip {
+    -fx-background-color: #FFFDF9;
+    -fx-text-fill: #3B2218;
+    -fx-border-color: #D7C6AC;
+    -fx-border-width: 1px;
+    -fx-padding: 0 12px;
+}
+
+.tibeb-chip:hover {
+    -fx-background-color: #F6EBD7;
+    -fx-border-color: #A8321F;
+}
+
+.tibeb-chip-active {
+    -fx-background-color: #1F120C;
+    -fx-text-fill: #FBF4E8;
+    -fx-border-color: #1F120C;
+}
+
+.tibeb-chip-active:hover {
+    -fx-background-color: #3B2218;
+    -fx-border-color: #3B2218;
+}
+
+.tibeb-toggle-pill {
+    -fx-background-color: #F6EBD7;
+    -fx-text-fill: #3B2218;
+    -fx-border-color: #D7C6AC;
+    -fx-border-width: 1px;
+}
+
+.tibeb-toggle-pill:selected {
+    -fx-background-color: #1F120C;
+    -fx-text-fill: #E0A12E;
+    -fx-border-color: #1F120C;
+}
+
+.tibeb-product-card {
+    -fx-background-color: #FFFDF9;
+    -fx-border-color: #E2D4BE;
+    -fx-border-width: 1px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-cursor: hand;
+}
+
+.tibeb-product-card:hover {
+    -fx-border-color: #A8321F;
+}
+
+.tibeb-product-card-selected {
+    -fx-border-color: #E0A12E;
+    -fx-border-width: 2px;
+}
+
+.tibeb-product-card-art {
+    -fx-background-color: #F6EBD7;
+    -fx-border-color: transparent transparent #E2D4BE transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.tibeb-product-title {
+    -fx-font-family: "Cormorant Garamond SemiBold", "Georgia", serif;
+    -fx-font-size: 18px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #1F120C;
+}
+
+.tibeb-product-price {
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #A8321F;
+}
+
+.tibeb-quote-banner {
+    -fx-background-color: #1F120C;
+    -fx-padding: 12px 18px;
+    -fx-background-radius: 3px;
+}
+
+.tibeb-quote-text {
+    -fx-font-family: "Cormorant Garamond SemiBold", "Georgia", serif;
+    -fx-font-size: 16px;
+    -fx-font-weight: normal;
+    -fx-font-style: italic;
+    -fx-text-fill: #F6EBD7;
+}
+
+/* Story Access Screen */
+.tibeb-story-art-panel {
+    -fx-background-color: #1F120C;
+    -fx-background-radius: 3px;
+    -fx-border-color: #3B2218;
+    -fx-border-width: 1px;
+    -fx-border-radius: 3px;
+}
+
+.tibeb-story-art-code {
+    -fx-font-family: "Consolas", monospace;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #E0A12E;
+}
+
+.tibeb-story-art-caption {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #F6EBD7;
+}
+
+.tibeb-story-narrative-card {
+    -fx-background-color: #FBF4E8;
+    -fx-border-color: #E2D4BE;
+    -fx-border-width: 1px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-padding: 12px 14px;
+}
+
+.tibeb-story-section-divider {
+    -fx-border-color: #E2D4BE transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+    -fx-padding: 12px 0 0 0;
+}
+
+/* Admin SplitPane, Tabs & Spinners */
+.split-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.split-pane > .split-pane-divider {
+    -fx-background-color: transparent;
+    -fx-padding: 0 5px;
+}
+
+.tab-pane > .tab-header-area {
+    -fx-padding: 0 0 6px 0;
+}
+
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #E2D4BE transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #F6EBD7;
+    -fx-background-radius: 3px 3px 0 0;
+    -fx-border-color: #E2D4BE;
+    -fx-border-width: 1px 1px 0 1px;
+    -fx-border-radius: 3px 3px 0 0;
+    -fx-padding: 4px 14px;
+    -fx-cursor: hand;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #1F120C;
+    -fx-border-color: #1F120C;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #3B2218;
+    -fx-font-weight: 600;
+    -fx-font-size: 12.5px;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #E0A12E;
+}
+
+.spinner {
+    -fx-background-color: #FFFDF9;
+    -fx-border-color: #D7C6AC;
+    -fx-border-width: 1px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-min-height: 30px;
+    -fx-pref-height: 30px;
+}
+
+.spinner .text-field {
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+    -fx-min-height: 28px;
+    -fx-pref-height: 28px;
+}
+
+.tibeb-qr-frame {
+    -fx-background-color: #FFFDF9;
+    -fx-border-color: #E2D4BE;
+    -fx-border-width: 1px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+}
+
+.tibeb-metric-val {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: #3F6A3A;
+}

@@ -199,7 +199,7 @@ public class AdminReportsPanel extends JPanel implements TibebView {
         addRow(forms, r++, "Selected Full Name:", editFullNameField);
         addRow(forms, r++, "New Username *:", newUsernameField);
         addRow(forms, r++, "New Full Name *:", newFullNameField);
-        addRow(forms, r++, "New Password (12+) *:", newPasswordField);
+        addRow(forms, r++, "New Password (8+) *:", newPasswordField);
         addRow(forms, r, "Confirm Password *:", confirmPasswordField);
         rightCard.add(forms, BorderLayout.CENTER);
 

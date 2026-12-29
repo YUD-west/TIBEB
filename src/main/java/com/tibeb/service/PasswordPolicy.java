@@ -2,42 +2,25 @@ package com.tibeb.service;
 
 import com.tibeb.domain.ValidationException;
 
+import java.util.Locale;
 import java.util.Set;
 
 /**
- * Validates administrator passwords strictly against the owner-approved TIBEB password policy:
- * minimum 12 characters, no max cap, no character-class combination formula, no uniform-character
- * or full-name reuse restriction, while rejecting blank/whitespace-only passwords, common weak
- * passwords, and case-insensitive username reuse.
+ * Validates account passwords against the TIBEB password policy:
+ * minimum 8 characters, rejects blank inputs, username/email reuse,
+ * repeated characters, simple sequences (such as 12345678), and common passwords.
  */
 public final class PasswordPolicy {
 
-    public static final int MIN_LENGTH = 12;
+    public static final int MIN_LENGTH = 8;
 
-    private static final Set<String> WEAK_PASSWORDS = Set.of(
-            "password1234",
-            "password12345",
-            "password123456",
-            "123456789012",
-            "1234567890123",
-            "12345678901234",
-            "qwerty123456",
-            "qwertyuiop12",
-            "qwertyuiopas",
-            "administrator",
-            "admin1234567",
-            "adminpassword",
-            "tibebadmin12",
-            "tibebadmin123",
-            "tibebdesktop",
-            "welcome12345",
-            "changeme1234",
-            "letmein12345",
-            "passphrase12",
-            "iloveyou1234",
-            "trustno12345",
-            "abc123def456",
-            "ethiopia1234"
+    private static final Set<String> COMMON_PASSWORDS = Set.of(
+            "password", "password1", "password12", "password123", "password1234",
+            "passw0rd", "pass1234", "qwerty12", "qwerty123", "qwertyui", "qwertyuiop",
+            "asdf1234", "admin123", "admin1234", "administrator", "welcome1", "welcome123",
+            "letmein1", "iloveyou", "abc12345", "changeme", "trustno1",
+            "football", "baseball", "superman", "sunshine", "princess",
+            "dragon12", "tibeb123", "tibeb2026"
     );
 
     private PasswordPolicy() {
@@ -58,12 +41,55 @@ public final class PasswordPolicy {
 
         String trimmedUsername = username == null ? "" : username.trim();
         if (!trimmedUsername.isEmpty() && equalsSliceIgnoreCase(password, bounds[0], bounds[1], trimmedUsername)) {
-            throw new ValidationException("Password cannot reuse the administrator username.");
+            throw new ValidationException("Password cannot match your email or username.");
         }
+        if (isAllSameCharacter(password, bounds[0], bounds[1])) {
+            throw new ValidationException("Password is too easy to guess. Avoid repeating a single character.");
+        }
+        if (isMonotonicSequence(password, bounds[0], bounds[1])) {
+            throw new ValidationException("Password is too easy to guess. Avoid simple sequences like 12345678.");
+        }
+        if (isCommonPassword(password, bounds[0], bounds[1])) {
+            throw new ValidationException("That password is too common or easy to guess. Choose a stronger password.");
+        }
+    }
 
-        if (matchesWeakDenylist(password, bounds[0], bounds[1])) {
-            throw new ValidationException("Password is too common or weak. Choose a stronger passphrase.");
+    private static boolean isAllSameCharacter(char[] candidate, int start, int end) {
+        char first = Character.toLowerCase(candidate[start]);
+        for (int i = start + 1; i < end; i++) {
+            if (Character.toLowerCase(candidate[i]) != first) {
+                return false;
+            }
         }
+        return true;
+    }
+
+    private static boolean isMonotonicSequence(char[] candidate, int start, int end) {
+        int len = end - start;
+        if (len < 2) {
+            return false;
+        }
+        boolean asc = true;
+        boolean desc = true;
+        for (int i = start + 1; i < end; i++) {
+            int prev = Character.toLowerCase(candidate[i - 1]);
+            int cur = Character.toLowerCase(candidate[i]);
+            if (cur - prev != 1) {
+                asc = false;
+            }
+            if (prev - cur != 1) {
+                desc = false;
+            }
+            if (!asc && !desc) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static boolean isCommonPassword(char[] candidate, int start, int end) {
+        String normalized = new String(candidate, start, end - start).toLowerCase(Locale.ROOT);
+        return COMMON_PASSWORDS.contains(normalized);
     }
 
     private static int[] trimmedBounds(char[] chars) {
@@ -91,14 +117,5 @@ public final class PasswordPolicy {
             }
         }
         return true;
-    }
-
-    private static boolean matchesWeakDenylist(char[] candidate, int start, int end) {
-        for (String weak : WEAK_PASSWORDS) {
-            if (equalsSliceIgnoreCase(candidate, start, end, weak)) {
-                return true;
-            }
-        }
-        return false;
     }
 }
