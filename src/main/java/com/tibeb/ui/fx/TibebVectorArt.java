@@ -1,20 +1,26 @@
 package com.tibeb.ui.fx;
 
+import javafx.scene.Node;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.StrokeLineCap;
 import javafx.scene.shape.StrokeLineJoin;
 
+import java.io.InputStream;
 import java.util.Locale;
 
 /**
- * Pure JavaFX Canvas / geometry Ethiopian craft artwork:
- * diamond brand emblem, diamond tibeb border, mesob basket, jebena pottery, netela weaving, and woodwork.
+ * Official TIBEB logo node and JavaFX Canvas Ethiopian craft artwork:
+ * bundled official emblem (/assets/tibeb-mark.png), diamond tibeb border,
+ * mesob basket, jebena pottery, netela weaving, and woodwork.
  */
 public final class TibebVectorArt {
 
+    private static final String OFFICIAL_MARK_RESOURCE = "/assets/tibeb-mark.png";
     private static final Color C_HEADER = Color.web("#1F120C");
     private static final Color C_SIDEBAR = Color.web("#3B2218");
     private static final Color C_PAGE = Color.web("#FBF4E8");
@@ -24,12 +30,55 @@ public final class TibebVectorArt {
     private static final Color C_GREEN = Color.web("#3F6A3A");
     private static final Color C_MUTED = Color.web("#6B574A");
 
+    private static volatile Image cachedBrandMark;
+    private static volatile boolean brandMarkLookupDone;
+
     private TibebVectorArt() {
+    }
+
+    private static Image loadBrandMarkImage() {
+        if (!brandMarkLookupDone) {
+            synchronized (TibebVectorArt.class) {
+                if (!brandMarkLookupDone) {
+                    try (InputStream in = TibebVectorArt.class.getResourceAsStream(OFFICIAL_MARK_RESOURCE)) {
+                        if (in != null) {
+                            Image img = new Image(in);
+                            if (!img.isError() && img.getWidth() > 0) {
+                                cachedBrandMark = img;
+                            }
+                        }
+                    } catch (Exception ignored) {
+                        cachedBrandMark = null;
+                    } finally {
+                        brandMarkLookupDone = true;
+                    }
+                }
+            }
+        }
+        return cachedBrandMark;
+    }
+
+    public static Node brandMark(double size) {
+        Image img = loadBrandMarkImage();
+        if (img != null) {
+            ImageView view = new ImageView(img);
+            view.setFitWidth(size);
+            view.setFitHeight(size);
+            view.setPreserveRatio(true);
+            view.setSmooth(true);
+            return view;
+        }
+        return brandEmblem(size);
     }
 
     public static Canvas brandEmblem(double size) {
         Canvas canvas = new Canvas(size, size);
         GraphicsContext gc = canvas.getGraphicsContext2D();
+        Image img = loadBrandMarkImage();
+        if (img != null) {
+            gc.drawImage(img, 0, 0, size, size);
+            return canvas;
+        }
         double cx = size * 0.5;
         double cy = size * 0.5;
         double rOuter = size * 0.44;

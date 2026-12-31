@@ -140,7 +140,7 @@ public final class HomeScreen extends BorderPane implements FxView {
         showcaseFooter.setAlignment(Pos.CENTER_LEFT);
 
         HBox topTag = new HBox(6,
-                TibebVectorArt.brandEmblem(18),
+                TibebVectorArt.brandMark(20),
                 labelWithClass("HERITAGE ARCHIVE VISUAL", "tibeb-hero-eyebrow"));
         topTag.setAlignment(Pos.CENTER_LEFT);
 

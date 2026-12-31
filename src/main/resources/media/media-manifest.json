@@ -286,6 +286,183 @@
                       "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
                   },
                   {
+                      "id":  "craft-pottery-adigrat-jebena",
+                      "fileName":  "adigrat-black-clay-jebena.jpg",
+                      "resourcePath":  "/media/crafts/pottery/adigrat-black-clay-jebena.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Pottery",
+                      "categoryMatches":  [
+                                              "Pottery",
+                                              "Ceramics",
+                                              "Coffee"
+                                          ],
+                      "regionMatches":  [
+                                            "Adigrat",
+                                            "Tigray"
+                                        ],
+                      "keywords":  [
+                                       "pottery",
+                                       "clay",
+                                       "ceramic",
+                                       "jebena",
+                                       "adigrat",
+                                       "burnished",
+                                       "black"
+                                   ],
+                      "description":  "Glossy burnished black clay Ethiopian Jebena coffee vessel with dotted chevron shoulder bands from Adigrat",
+                      "sourceUrl":  "Local project media: /media/crafts/pottery/adigrat-black-clay-jebena.jpg",
+                      "creator":  "Supplied by TIBEB project owner (Adigrat Pottery Archive)",
+                      "license":  "Owner-supplied project media",
+                      "attributionRequired":  false,
+                      "attribution":  "TIBEB Owner-Supplied Pottery Archive (Adigrat)",
+                      "licenseUrl":  "assets/LICENSES.txt",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-pottery-salale-hearthware",
+                      "fileName":  "salale-redblack-culinary-clayware.jpg",
+                      "resourcePath":  "/media/crafts/pottery/salale-redblack-culinary-clayware.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Pottery",
+                      "categoryMatches":  [
+                                              "Pottery",
+                                              "Ceramics",
+                                              "Traditional Cultural Household Objects"
+                                          ],
+                      "regionMatches":  [
+                                            "Salale",
+                                            "Selale",
+                                            "Oromia",
+                                            "Fiche"
+                                        ],
+                      "keywords":  [
+                                       "pottery",
+                                       "clay",
+                                       "ceramic",
+                                       "salale",
+                                       "hearth",
+                                       "ware",
+                                       "burnished"
+                                   ],
+                      "description":  "Hand-burnished Salale red and blackened clay hearth set with lidded cooking Dist, brazier stove, and shallow pan",
+                      "sourceUrl":  "Local project media: /media/crafts/pottery/salale-redblack-culinary-clayware.jpg",
+                      "creator":  "Supplied by TIBEB project owner (Salale Pottery Archive)",
+                      "license":  "Owner-supplied project media",
+                      "attributionRequired":  false,
+                      "attribution":  "TIBEB Owner-Supplied Pottery Archive (Salale)",
+                      "licenseUrl":  "assets/LICENSES.txt",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-pottery-sidama-dist",
+                      "fileName":  "sidama-lidded-dist-cooking-pots.jpg",
+                      "resourcePath":  "/media/crafts/pottery/sidama-lidded-dist-cooking-pots.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Pottery",
+                      "categoryMatches":  [
+                                              "Pottery",
+                                              "Ceramics",
+                                              "Traditional Cultural Household Objects"
+                                          ],
+                      "regionMatches":  [
+                                            "Sidama",
+                                            "Hawassa",
+                                            "Aleta Wondo"
+                                        ],
+                      "keywords":  [
+                                       "pottery",
+                                       "clay",
+                                       "ceramic",
+                                       "sidama",
+                                       "lidded",
+                                       "dist",
+                                       "cooking",
+                                       "artisan"
+                                   ],
+                      "description":  "Sidama women potters presenting freshly formed red-clay lidded Dist cooking vessels over green enset leaves",
+                      "sourceUrl":  "Local project media: /media/crafts/pottery/sidama-lidded-dist-cooking-pots.jpg",
+                      "creator":  "Supplied by TIBEB project owner (Sidama Pottery Archive)",
+                      "license":  "Owner-supplied project media",
+                      "attributionRequired":  false,
+                      "attribution":  "TIBEB Owner-Supplied Pottery Archive (Sidama)",
+                      "licenseUrl":  "assets/LICENSES.txt",
+                      "modifications":  "Original size (735x491) re-encoded cleanly for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-pottery-gojjam-jebena",
+                      "fileName":  "gojjam-highland-jebena-gorge.jpg",
+                      "resourcePath":  "/media/crafts/pottery/gojjam-highland-jebena-gorge.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Pottery",
+                      "categoryMatches":  [
+                                              "Pottery",
+                                              "Ceramics",
+                                              "Coffee"
+                                          ],
+                      "regionMatches":  [
+                                            "Gojjam",
+                                            "Amhara",
+                                            "Debre Markos"
+                                        ],
+                      "keywords":  [
+                                       "pottery",
+                                       "clay",
+                                       "ceramic",
+                                       "jebena",
+                                       "gojjam",
+                                       "gorge",
+                                       "incised"
+                                   ],
+                      "description":  "Hand-fired red and blackened highland clay Jebena with grooved neck rings overlooking gorge cliffs in Gojjam",
+                      "sourceUrl":  "Local project media: /media/crafts/pottery/gojjam-highland-jebena-gorge.jpg",
+                      "creator":  "Supplied by TIBEB project owner (Gojjam Pottery Archive)",
+                      "license":  "Owner-supplied project media",
+                      "attributionRequired":  false,
+                      "attribution":  "TIBEB Owner-Supplied Pottery Archive (Gojjam)",
+                      "licenseUrl":  "assets/LICENSES.txt",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-pottery-dorze-artisan",
+                      "fileName":  "dorze-handthrown-clay-jar.jpg",
+                      "resourcePath":  "/media/crafts/pottery/dorze-handthrown-clay-jar.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Pottery",
+                      "categoryMatches":  [
+                                              "Pottery",
+                                              "Ceramics"
+                                          ],
+                      "regionMatches":  [
+                                            "Dorze",
+                                            "Gamo",
+                                            "South Ethiopia",
+                                            "SNNPR"
+                                        ],
+                      "keywords":  [
+                                       "pottery",
+                                       "clay",
+                                       "ceramic",
+                                       "dorze",
+                                       "ensera",
+                                       "ribbed",
+                                       "handled",
+                                       "artisan"
+                                   ],
+                      "description":  "Ethiopian potter from Dorze shaping a ribbed twin-handled clay Ensera water vessel on a traditional turntable",
+                      "sourceUrl":  "Local project media: /media/crafts/pottery/dorze-handthrown-clay-jar.jpg",
+                      "creator":  "Supplied by TIBEB project owner (Dorze Pottery Archive)",
+                      "license":  "Owner-supplied project media",
+                      "attributionRequired":  false,
+                      "attribution":  "TIBEB Owner-Supplied Pottery Archive (Dorze)",
+                      "licenseUrl":  "assets/LICENSES.txt",
+                      "modifications":  "Original aspect (333x499) re-encoded cleanly for offline desktop archive"
+                  },
+                  {
                       "id":  "craft-basketry-harar",
                       "fileName":  "harari-woven-baskets.jpg",
                       "resourcePath":  "/media/crafts/basketry/harari-woven-baskets.jpg",
@@ -557,6 +734,1185 @@
                       "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
                   },
                   {
+      "id":  "craft-metalwork-debark-cuffs",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+                              "Metalwork & Crosses",
+                              "Jewelry"
+                          ],
+      "keywords":  [
+                       "debark",
+                       "chased",
+                       "silver",
+                       "cuffs",
+                       "coil",
+                       "bracelets",
+                       "metalwork"
+                   ],
+      "resourcePath":  "/media/crafts/jewelry/debark-engraved-silver-cuffs.jpg",
+      "title":  "Debark Chased Silver Cuffs & Coil Rings",
+      "description":  "Hand-chased highland Ethiopian silver cuffs, coiled filigree bracelets, and wirework rings from Debark, Amhara",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Debark Metalwork, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to JPEG (735x616) for offline desktop archive"
+  },
+  {
+      "id":  "craft-jewelry-adwa-rosette",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+                              "Jewelry",
+                              "Metalwork & Crosses"
+                          ],
+      "keywords":  [
+                       "adwa",
+                       "tigray",
+                       "rosette",
+                       "suite",
+                       "filigree",
+                       "gold",
+                       "jewelry"
+                   ],
+      "resourcePath":  "/media/crafts/jewelry/adwa-gold-filigree-suite.jpg",
+      "title":  "Adwa Gold Filigree Rosette Suite",
+      "description":  "Traditional northern Ethiopian gold-tone filigree rosette cuff bracelet, medallion pendant, earrings, and matching ring from Adwa, Tigray",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Adwa Jewelry, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to JPEG (480x480) for offline desktop archive"
+  },
+  {
+      "id":  "craft-jewelry-shakiso-medallion",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+                              "Jewelry",
+                              "Metalwork & Crosses"
+                          ],
+      "keywords":  [
+                       "shakiso",
+                       "guji",
+                       "ceremonial",
+                       "medallion",
+                       "necklace",
+                       "bridal",
+                       "jewelry"
+                   ],
+      "resourcePath":  "/media/crafts/jewelry/shakiso-filigree-medallion-set.jpg",
+      "title":  "Shakiso Ceremonial Medallion Necklace",
+      "description":  "Scalloped gold filigree ceremonial medallion necklace, earrings, and matching ring crafted in Shakiso, Oromia",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Shakiso Jewelry, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Trimmed lower white margin and converted to JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-metalwork-sodo-ring",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+                              "Metalwork & Crosses",
+                              "Jewelry"
+                          ],
+      "keywords":  [
+                       "sodo",
+                       "wolaita",
+                       "conical",
+                       "studded",
+                       "silver",
+                       "ring",
+                       "metalwork"
+                   ],
+      "resourcePath":  "/media/crafts/jewelry/sodo-studded-silver-ring.jpg",
+      "title":  "Sodo Conical-Studded Silver Ring",
+      "description":  "Hand-forged southern Ethiopian conical-boss studded silver heirloom ring on a triple band from Sodo, South Ethiopia",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Sodo Metalwork, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Trimmed lower white margin and converted to JPEG for offline desktop archive"
+  },
+{
+      "id":  "craft-leather-wollo-vessel",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Leatherwork"
+        ],
+      "keywords":  [
+     "wollo",
+     "burnished",
+     "rawhide",
+     "lidded",
+     "provision",
+     "vessel"
+ ],
+      "resourcePath":  "/media/crafts/leather/wollo-burnished-rawhide-vessel.jpg",
+      "title":  "Wollo Burnished Rawhide Provision Vessel",
+      "description":  "Dark cured highland leather lidded storage vessel with sewn carrying straps from Wollo, Amhara",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Wollo Leatherwork, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-leather-bale-ciicoo",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Leatherwork"
+        ],
+      "keywords":  [
+     "bale",
+     "ciicoo",
+     "milk",
+     "strapped",
+     "harness",
+     "gourd"
+ ],
+      "resourcePath":  "/media/crafts/leather/bale-leather-strapped-ciicoo.jpg",
+      "title":  "Bale Leather-Strapped Milk Vessel (Ciicoo)",
+      "description":  "Traditional woven fiber dairy vessel cradled in hand-cut stitched Oromia leather straps from Bale",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Bale Leatherwork, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-leather-shawa-headdress",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Leatherwork"
+        ],
+      "keywords":  [
+     "shawa",
+     "oromo",
+     "gutu",
+     "mane",
+     "headdress",
+     "ceremonial"
+ ],
+      "resourcePath":  "/media/crafts/leather/shawa-oromo-mane-headdress.jpg",
+      "title":  "Shawa Oromo Ceremonial Hide & Mane Headdress",
+      "description":  "Traditional Oromo ceremonial headdress crafted from cured animal hide with leather chin cordage in Shawa Oromo",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Shawa Oromo Leatherwork, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-leather-ambo-lamd",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Leatherwork"
+        ],
+      "keywords":  [
+     "ambo",
+     "lamd",
+     "cape",
+     "cloak",
+     "velvet",
+     "hide"
+ ],
+      "resourcePath":  "/media/crafts/leather/ambo-embroidered-hide-lamd.jpg",
+      "title":  "Ambo Embroidered Ceremonial Hide Cloak (Lamd)",
+      "description":  "Ceremonial cured sheepskin and fleece cape bound with embroidered crimson borders and headband from Ambo",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Ambo Leatherwork, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-leather-asalla-collar",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Leatherwork"
+        ],
+      "keywords":  [
+     "asalla",
+     "asella",
+     "collar",
+     "breastplate",
+     "plumage",
+     "feathers"
+ ],
+      "resourcePath":  "/media/crafts/leather/asalla-cowrie-feather-collar.jpg",
+      "title":  "Asalla Cowrie & Plumage Leather Collar",
+      "description":  "Hand-stitched Oromia ceremonial leather breastplate collar inlaid with cowrie shells and dark feathers from Asalla",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Asalla Leatherwork, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-leather-arsi-hanfalaa",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Leatherwork"
+        ],
+      "keywords":  [
+     "arsi",
+     "hanfalaa",
+     "suede",
+     "belt",
+     "sash",
+     "tassels"
+ ],
+      "resourcePath":  "/media/crafts/leather/arsi-cowrie-suede-hanfalaa.jpg",
+      "title":  "Arsi Cowrie-Studded Suede Belt (Hanfalaa)",
+      "description":  "Ochre-dyed tanned leather ceremonial belt patterned with aligned cowrie shell columns and braided tassels from Arsi",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Arsi Leatherwork, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+{
+      "id":  "craft-basketry-adere-sefed",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Basketry"
+        ],
+      "keywords":  [
+     "adere",
+     "polychrome",
+     "star",
+     "sefed",
+     "tray",
+     "coiled"
+ ],
+      "resourcePath":  "/media/crafts/basketry/adere-polychrome-star-sefed.jpg",
+      "title":  "Adere Polychrome Star Wall Sefed",
+      "description":  "Multi-pointed dyed grass Adere star tray coiled in crimson, emerald, saffron, and cobalt hues with leather rim",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Adere Basketry, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-basketry-woliso-agelgil",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Basketry"
+        ],
+      "keywords":  [
+     "woliso",
+     "conical",
+     "striped",
+     "leatherbound",
+     "cover",
+     "lidded"
+ ],
+      "resourcePath":  "/media/crafts/basketry/woliso-conical-striped-agelgil.jpg",
+      "title":  "Woliso Striped Conical Food Cover",
+      "description":  "Highland conical grass food cover finished with red goat-hide rim banding from Woliso, Oromia",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Woliso Basketry, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-basketry-bekoji-mesob",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Basketry"
+        ],
+      "keywords":  [
+     "bekoji",
+     "diamond",
+     "crimson",
+     "pedestal",
+     "table",
+     "lidded"
+ ],
+      "resourcePath":  "/media/crafts/basketry/bekoji-diamond-woven-mesob.jpg",
+      "title":  "Bekoji Crimson-Diamond Pedestal Mesob",
+      "description":  "Highland pedestal Mesob woven with crisp crimson zig-zag diamond ribs and leather-wrapped lip from Bekoji",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Bekoji Basketry, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-basketry-adama-mesob",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Basketry"
+        ],
+      "keywords":  [
+     "adama",
+     "festive",
+     "tricolor",
+     "chevron",
+     "ceremonial",
+     "table"
+ ],
+      "resourcePath":  "/media/crafts/basketry/adama-festive-chevron-mesob.jpg",
+      "title":  "Adama Festive Tricolor Chevron Mesob",
+      "description":  "Hand-coiled ceremonial Mesob patterned in red, emerald, and golden straw chevrons crafted in Adama, Oromia",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Adama Basketry, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-basketry-owner-harar-muday",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Basketry"
+        ],
+      "keywords":  [
+     "harar",
+     "muday",
+     "cowrie",
+     "trimmed",
+     "suite",
+     "showcase"
+ ],
+      "resourcePath":  "/media/crafts/basketry/harar-muday-cowrie-collection.jpg",
+      "title":  "Harar Cowrie-Trimmed Muday & Sefed Suite",
+      "description":  "Ensemble of conical cowrie-draped Muday containers and braided crimson sefed platters displayed inside Harar",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Harar Basketry, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-basketry-diredawa-archive",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Basketry"
+        ],
+      "keywords":  [
+     "diredawa",
+     "dire",
+     "dawa",
+     "smoked",
+     "muday",
+     "eastern"
+ ],
+      "resourcePath":  "/media/crafts/basketry/diredawa-eastern-basketry-archive.jpg",
+      "title":  "Dire Dawa Smoked Muday & Tray Archive",
+      "description":  "Eastern Ethiopian heritage ensemble of smoked conical muday jars, terracotta platters, and leather ties from Dire Dawa",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Dire Dawa Basketry, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+{
+      "id":  "craft-textiles-dorze-loom",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Traditional Weaving"
+        ],
+      "keywords":  [
+     "dorze",
+     "pitloom",
+     "bamboo",
+     "enset",
+     "courtyard",
+     "shawl"
+ ],
+      "resourcePath":  "/media/crafts/textiles/dorze-bamboo-pitloom-weaving.jpg",
+      "title":  "Dorze Courtyard Loom-Woven Shawl",
+      "description":  "Master weaver at a backyard bamboo pit loom surrounded by enset plants in Dorze highlands",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Dorze Weaving, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-textiles-gamo-buluko",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Traditional Weaving"
+        ],
+      "keywords":  [
+     "gamo",
+     "buluko",
+     "dunguze",
+     "crimson",
+     "saffron",
+     "wrap"
+ ],
+      "resourcePath":  "/media/crafts/textiles/gamo-buluko-striped-cotton.jpg",
+      "title":  "Gamo Crimson & Saffron Buluko Wrap",
+      "description":  "Highland artisan in striped crimson-and-black woven Gamo shawl holding freshly harvested raw cotton bolls",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Gamo Weaving, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-textiles-wolayita-loom",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Traditional Weaving"
+        ],
+      "keywords":  [
+     "wolayita",
+     "pedal",
+     "cobalt",
+     "amber",
+     "scarves",
+     "gabi"
+ ],
+      "resourcePath":  "/media/crafts/textiles/wolayita-striped-scarf-loom.jpg",
+      "title":  "Wolayita Cobalt & Amber Striped Gabi",
+      "description":  "Master Wolayita weaver working wooden treadle loom beside vibrant sapphire, indigo, and saffron cloth strips",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Wolayita Weaving, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-textiles-gurage-loom",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Traditional Weaving"
+        ],
+      "keywords":  [
+     "gurage",
+     "checkered",
+     "treadle",
+     "shemma",
+     "fence",
+     "warp"
+ ],
+      "resourcePath":  "/media/crafts/textiles/gurage-outdoor-frame-loom.jpg",
+      "title":  "Gurage Courtyard Treadle-Woven Shemma",
+      "description":  "Barefoot Gurage weaver guiding foot-treadle loom warps along a traditional split-bamboo rural compound",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Gurage Weaving, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-textiles-shewa-kemis",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Traditional Weaving"
+        ],
+      "keywords":  [
+     "shewa",
+     "habesha",
+     "kemis",
+     "embroidered",
+     "crossmotif",
+     "spindle"
+ ],
+      "resourcePath":  "/media/crafts/textiles/shewa-kemis-cotton-spinning.jpg",
+      "title":  "Shewa Handspun Kemis & Embroidered Shawl",
+      "description":  "Shewa artisan in embroidered cross-motif Habesha Kemis spinning fluffy white cotton from twin baskets",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Shewa Weaving, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Trimmed dark side letterbox border and converted to JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-textiles-mekele-enzirt",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Traditional Weaving"
+        ],
+      "keywords":  [
+     "mekele",
+     "enzirt",
+     "whorl",
+     "gossamer",
+     "thread",
+     "yarn"
+ ],
+      "resourcePath":  "/media/crafts/textiles/mekele-enzirt-cotton-spinning.jpg",
+      "title":  "Mekele Hand-Spun Fine Enzirt Thread Cloth",
+      "description":  "Spinner in Mekele drawing gossamer cotton thread onto wooden Enzirt spindle whorl from raw fleece mounds",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Mekele Weaving, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-textiles-asosa-spinning",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Traditional Weaving"
+        ],
+      "keywords":  [
+     "asosa",
+     "roving",
+     "crimson",
+     "drafting",
+     "baskets",
+     "wrap"
+ ],
+      "resourcePath":  "/media/crafts/textiles/asosa-bamboo-courtyard-spinning.jpg",
+      "title":  "Asosa Crimson-Edged Handspun Wrap",
+      "description":  "Artisan seated beside woven bamboo enclosure stretching cotton roving at full arm-span in Asosa",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Asosa Weaving, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-textiles-addis-atelier",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Traditional Weaving"
+        ],
+      "keywords":  [
+     "addis",
+     "ababa",
+     "atelier",
+     "shiromeda",
+     "couture",
+     "metallic"
+ ],
+      "resourcePath":  "/media/crafts/textiles/addis-atelier-metallic-kemis.jpg",
+      "title":  "Addis Ababa Shiro Meda Pleated Tibeb Dress",
+      "description":  "Contemporary Addis Ababa couture Habesha garment with metallic bodice trim spun in traditional hand-spindle pose",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Addis Ababa Weaving, Ethiopia",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+{
+      "id":  "craft-coffee-ceremony-tasting",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Ethiopian Coffee Ceremony"
+        ],
+      "keywords":  [
+     "tasting",
+     "first",
+     "incense",
+     "smoke",
+     "rekebot",
+     "buna"
+ ],
+      "resourcePath":  "/media/crafts/coffee/coffee-ceremony-smoke-tasting.jpg",
+      "title":  "Ethiopian Coffee Ceremony — Incense Tasting & First Sip",
+      "description":  "Hostess sipping the first round (Abol) amid curling frankincense smoke beside carved Rekebot stand",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Ethiopian Coffee Ceremony (All Ethiopia)",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-coffee-ceremony-festive",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Ethiopian Coffee Ceremony"
+        ],
+      "keywords":  [
+     "highpour",
+     "festive",
+     "diffo",
+     "hospitality",
+     "golden",
+     "bread"
+ ],
+      "resourcePath":  "/media/crafts/coffee/coffee-ceremony-festive-pouring.jpg",
+      "title":  "Ethiopian Coffee Ceremony — High-Pour Hospitality & Bread",
+      "description":  "Graceful pouring from black clay Jebena into Cini cups arranged beside freshly baked Diffo Dabo bread",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Ethiopian Coffee Ceremony (All Ethiopia)",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-coffee-ceremony-earthen",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Ethiopian Coffee Ceremony"
+        ],
+      "keywords":  [
+     "classic",
+     "earthen",
+     "kneeling",
+     "olive",
+     "matte",
+     "tray"
+ ],
+      "resourcePath":  "/media/crafts/coffee/coffee-ceremony-painted-rekebot.jpg",
+      "title":  "Ethiopian Coffee Ceremony — Classic Earthen Jebena Pour",
+      "description":  "Poised single-stream coffee pour from matte clay Jebena onto painted wooden Rekebot cups",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Ethiopian Coffee Ceremony (All Ethiopia)",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-coffee-ceremony-panroast",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Ethiopian Coffee Ceremony"
+        ],
+      "keywords":  [
+     "panroasting",
+     "menkeshkesh",
+     "stirring",
+     "green",
+     "spatula",
+     "embers"
+ ],
+      "resourcePath":  "/media/crafts/coffee/coffee-ceremony-roasting-pan.jpg",
+      "title":  "Ethiopian Coffee Ceremony — Pan-Roasting Green Beans",
+      "description":  "Turning raw washed coffee beans over smoking embers so guests share the first aromatic roast smoke",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Ethiopian Coffee Ceremony (All Ethiopia)",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-coffee-ceremony-skillet",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Ethiopian Coffee Ceremony"
+        ],
+      "keywords":  [
+     "skillet",
+     "matot",
+     "trivet",
+     "darkroast",
+     "saucer",
+     "floral"
+ ],
+      "resourcePath":  "/media/crafts/coffee/coffee-ceremony-skillet-trivet.jpg",
+      "title":  "Ethiopian Coffee Ceremony — Dark Roast Skillet & Matot Stand",
+      "description":  "Skillet of freshly roasted Arabica beans presented beside clay Jebena seated on coiled straw Matot ring",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Ethiopian Coffee Ceremony (All Ethiopia)",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-coffee-ceremony-aksum-rekebot",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Ethiopian Coffee Ceremony"
+        ],
+      "keywords":  [
+     "aksum",
+     "stelae",
+     "ingredients",
+     "kolo",
+     "mukecha",
+     "barley"
+ ],
+      "resourcePath":  "/media/crafts/coffee/coffee-ceremony-carved-rekebot.jpg",
+      "title":  "Ethiopian Coffee Ceremony — Aksum-Motif Rekebot & Five Ingredients",
+      "description":  "Carved timber Rekebot stand accompanied by green beans, roasted beans, ground buna, toasted Kolo, and mortar",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Ethiopian Coffee Ceremony (All Ethiopia)",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-coffee-ceremony-fendisha",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Ethiopian Coffee Ceremony"
+        ],
+      "keywords":  [
+     "ketema",
+     "fendisha",
+     "popcorn",
+     "twin",
+     "grass",
+     "bamboo"
+ ],
+      "resourcePath":  "/media/crafts/coffee/coffee-ceremony-ketema-fendisha.jpg",
+      "title":  "Ethiopian Coffee Ceremony — Ketema Grass, Popcorn & Twin Jebenas",
+      "description":  "Full ceremony floor spread over cut green Ketema grass with twin Jebenas, popcorn (Fendisha), and mortar",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Ethiopian Coffee Ceremony (All Ethiopia)",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-coffee-ceremony-morning",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Ethiopian Coffee Ceremony"
+        ],
+      "keywords":  [
+     "holiday",
+     "saffron",
+     "morning",
+     "sunlight",
+     "chalice",
+     "filigree"
+ ],
+      "resourcePath":  "/media/crafts/coffee/coffee-ceremony-holiday-morning.jpg",
+      "title":  "Ethiopian Coffee Ceremony — Holiday Morning Saffron Dress & Itan",
+      "description":  "Sunlit holiday coffee preparation accented with gold headpiece, glowing Jebena burner, and rising Itan incense",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Ethiopian Coffee Ceremony (All Ethiopia)",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-coffee-ceremony-neighbors",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Ethiopian Coffee Ceremony"
+        ],
+      "keywords":  [
+     "neighbors",
+     "gathering",
+     "twelve",
+     "community",
+     "amber",
+     "hospitality"
+ ],
+      "resourcePath":  "/media/crafts/coffee/coffee-ceremony-community-cups.jpg",
+      "title":  "Ethiopian Coffee Ceremony — Gathering Twelve Cups for Neighbors",
+      "description":  "Smiling hostess pouring Abol brew for neighbors across twelve neatly aligned white porcelain Cini cups",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Ethiopian Coffee Ceremony (All Ethiopia)",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-coffee-ceremony-veil",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Ethiopian Coffee Ceremony"
+        ],
+      "keywords":  [
+     "celebration",
+     "crimson",
+     "henna",
+     "mahogany",
+     "veil",
+     "wedding"
+ ],
+      "resourcePath":  "/media/crafts/coffee/coffee-ceremony-henna-burnished.jpg",
+      "title":  "Ethiopian Coffee Ceremony — Celebration Pour in Crimson Veil",
+      "description":  "Festive ceremonial pour with henna-decorated fingers lifting a burnished mahogany clay Jebena",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Ethiopian Coffee Ceremony (All Ethiopia)",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-coffee-ceremony-hearth",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Ethiopian Coffee Ceremony"
+        ],
+      "keywords":  [
+     "mother",
+     "hearth",
+     "maragebiya",
+     "tin",
+     "stove",
+     "elder"
+ ],
+      "resourcePath":  "/media/crafts/coffee/coffee-ceremony-mother-roasting.jpg",
+      "title":  "Ethiopian Coffee Ceremony — Mother's Hearth Roasting Over Midija",
+      "description":  "Elder mother swirling fresh beans above her glowing tin Midija brazier beside woven grass Maragebiya fan",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Ethiopian Coffee Ceremony (All Ethiopia)",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Trimmed dark top/bottom borders and optimized to JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-coffee-ceremony-frothy",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Ethiopian Coffee Ceremony"
+        ],
+      "keywords":  [
+     "frothy",
+     "abol",
+     "tulip",
+     "crema",
+     "spoon",
+     "brimming"
+ ],
+      "resourcePath":  "/media/crafts/coffee/coffee-ceremony-frothy-cini.jpg",
+      "title":  "Ethiopian Coffee Ceremony — Frothy Abol Pour in Tulip Cini",
+      "description":  "Briskly poured frothy dark Ethiopian coffee topped with natural bubbles inside traditional floral Cini cup",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Ethiopian Coffee Ceremony (All Ethiopia)",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-coffee-ceremony-outdoor",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Ethiopian Coffee Ceremony"
+        ],
+      "keywords":  [
+     "outdoor",
+     "sunshine",
+     "frankincense",
+     "burner",
+     "timber",
+     "courtyard"
+ ],
+      "resourcePath":  "/media/crafts/coffee/coffee-ceremony-outdoor-etan.jpg",
+      "title":  "Ethiopian Coffee Ceremony — Outdoor Sunshine Cini & Incense Smoke",
+      "description":  "Sun-warmed Cini coffee saucer beside smoking green-painted clay Itan frankincense chalice outdoors",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Ethiopian Coffee Ceremony (All Ethiopia)",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-coffee-ceremony-sizzle",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Ethiopian Coffee Ceremony"
+        ],
+      "keywords":  [
+     "aromatics",
+     "sizzling",
+     "ironpan",
+     "roast",
+     "oils",
+     "closeup"
+ ],
+      "resourcePath":  "/media/crafts/coffee/coffee-ceremony-sizzling-roast.jpg",
+      "title":  "Ethiopian Coffee Ceremony — Aromatics Rising from the Iron Roast Pan",
+      "description":  "Close-up of glistening Arabica beans releasing fragrant smoke inside a shallow iron roasting pan",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Ethiopian Coffee Ceremony (All Ethiopia)",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Optimized to max 900px JPEG for offline desktop archive"
+  },
+  {
+      "id":  "craft-coffee-ceremony-coals",
+      "domain":  "CRAFT",
+      "categoryMatches":  [
+            "Ethiopian Coffee Ceremony"
+        ],
+      "keywords":  [
+     "simmering",
+     "kdad",
+     "stopper",
+     "coals",
+     "glowing",
+     "brazier"
+ ],
+      "resourcePath":  "/media/crafts/coffee/coffee-ceremony-simmering-jebena.jpg",
+      "title":  "Ethiopian Coffee Ceremony — Black Clay Jebena Brewing Over Glowing Coals",
+      "description":  "Smoke-burnished clay Jebena settling over glowing charcoal embers capped cleanly with a traditional Kdad stopper",
+      "sourceUrl":  "Local project archive supplied by TIBEB owner (Yusuf Dergu)",
+      "creator":  "Ethiopian Artisan Craft Collection (Owner Archive)",
+      "license":  "Owner-Supplied Project Archive",
+      "attribution":  "TIBEB Project Owner Archive — Ethiopian Coffee Ceremony (All Ethiopia)",
+      "licenseUrl":  "https://github.com/YUD-west/TIBEB/blob/ui/javafx-rebuild/src/main/resources/assets/LICENSES.txt",
+      "modifications":  "Trimmed dark frame edges and converted to JPEG for offline desktop archive"
+  },
+{
+                      "id":  "craft-woodwork-gondar-relief",
+                      "fileName":  "gondar-ceremonial-relief-panel.jpg",
+                      "resourcePath":  "/media/crafts/woodwork/gondar-ceremonial-relief-panel.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Wood Carving",
+                      "categoryMatches":  [
+                                              "Wood Carving",
+                                              "Woodwork"
+                                          ],
+                      "regionMatches":  [
+                                            "Gondar",
+                                            "Amhara"
+                                        ],
+                      "keywords":  [
+                                       "wood",
+                                       "carving",
+                                       "woodwork",
+                                       "gondar",
+                                       "relief",
+                                       "panel",
+                                       "debab",
+                                       "procession"
+                                   ],
+                      "description":  "Hand-carved hardwood figurative relief panel depicting ceremonial Debab umbrella procession and musicians in Gondar style",
+                      "sourceUrl":  "Local project media: /media/crafts/woodwork/gondar-ceremonial-relief-panel.jpg",
+                      "creator":  "Supplied by TIBEB project owner (Gondar Woodcraft Archive)",
+                      "license":  "Owner-supplied project media",
+                      "attributionRequired":  false,
+                      "attribution":  "TIBEB Owner-Supplied Wood Carving Archive (Gondar)",
+                      "licenseUrl":  "assets/LICENSES.txt",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-woodwork-borana-borkota",
+                      "fileName":  "borana-borkota-headrest.jpg",
+                      "resourcePath":  "/media/crafts/woodwork/borana-borkota-headrest.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Wood Carving",
+                      "categoryMatches":  [
+                                              "Wood Carving",
+                                              "Woodwork"
+                                          ],
+                      "regionMatches":  [
+                                            "Borana",
+                                            "Oromia"
+                                        ],
+                      "keywords":  [
+                                       "wood",
+                                       "carving",
+                                       "woodwork",
+                                       "borana",
+                                       "borkota",
+                                       "barkuma",
+                                       "headrest"
+                                   ],
+                      "description":  "Single-piece Borana carved acacia wood headrest (Borkota) with turned conical base and incised zigzag border",
+                      "sourceUrl":  "Local project media: /media/crafts/woodwork/borana-borkota-headrest.jpg",
+                      "creator":  "Supplied by TIBEB project owner (Borana Woodcraft Archive)",
+                      "license":  "Owner-supplied project media",
+                      "attributionRequired":  false,
+                      "attribution":  "TIBEB Owner-Supplied Wood Carving Archive (Borana)",
+                      "licenseUrl":  "assets/LICENSES.txt",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-woodwork-jimma-berchuma",
+                      "fileName":  "jimma-berchuma-stool.jpg",
+                      "resourcePath":  "/media/crafts/woodwork/jimma-berchuma-stool.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Wood Carving",
+                      "categoryMatches":  [
+                                              "Wood Carving",
+                                              "Woodwork"
+                                          ],
+                      "regionMatches":  [
+                                            "Jimma",
+                                            "Oromia"
+                                        ],
+                      "keywords":  [
+                                       "wood",
+                                       "carving",
+                                       "woodwork",
+                                       "jimma",
+                                       "berchuma",
+                                       "stool",
+                                       "monolithic",
+                                       "tripod"
+                                   ],
+                      "description":  "Monolithic three-legged carved wooden stool (Berchuma) sculpted without nails or joints in Jimma",
+                      "sourceUrl":  "Local project media: /media/crafts/woodwork/jimma-berchuma-stool.jpg",
+                      "creator":  "Supplied by TIBEB project owner (Jimma Woodcraft Archive)",
+                      "license":  "Owner-supplied project media",
+                      "attributionRequired":  false,
+                      "attribution":  "TIBEB Owner-Supplied Wood Carving Archive (Jimma)",
+                      "licenseUrl":  "assets/LICENSES.txt",
+                      "modifications":  "Original size (616x529) re-encoded cleanly for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-woodwork-konso-combs",
+                      "fileName":  "konso-painted-wood-combs.jpg",
+                      "resourcePath":  "/media/crafts/woodwork/konso-painted-wood-combs.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Wood Carving",
+                      "categoryMatches":  [
+                                              "Wood Carving",
+                                              "Woodwork"
+                                          ],
+                      "regionMatches":  [
+                                            "Konso",
+                                            "South Ethiopia",
+                                            "SNNPR"
+                                        ],
+                      "keywords":  [
+                                       "wood",
+                                       "carving",
+                                       "woodwork",
+                                       "konso",
+                                       "comb",
+                                       "combs",
+                                       "painted"
+                                   ],
+                      "description":  "Carved hardwood hair combs decorated with polychrome geometric lines and figurative face motifs from Konso",
+                      "sourceUrl":  "Local project media: /media/crafts/woodwork/konso-painted-wood-combs.jpg",
+                      "creator":  "Supplied by TIBEB project owner (Konso Woodcraft Archive)",
+                      "license":  "Owner-supplied project media",
+                      "attributionRequired":  false,
+                      "attribution":  "TIBEB Owner-Supplied Wood Carving Archive (Konso)",
+                      "licenseUrl":  "assets/LICENSES.txt",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-woodwork-arsi-chair",
+                      "fileName":  "arsi-relief-carved-chair.jpg",
+                      "resourcePath":  "/media/crafts/woodwork/arsi-relief-carved-chair.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Wood Carving",
+                      "categoryMatches":  [
+                                              "Wood Carving",
+                                              "Woodwork"
+                                          ],
+                      "regionMatches":  [
+                                            "Arsi",
+                                            "Oromia"
+                                        ],
+                      "keywords":  [
+                                       "wood",
+                                       "carving",
+                                       "woodwork",
+                                       "arsi",
+                                       "chair",
+                                       "chain",
+                                       "slatted"
+                                   ],
+                      "description":  "Carved timber ceremonial chair with chain-link stiles and openwork sun and wildlife reliefs from Arsi",
+                      "sourceUrl":  "Local project media: /media/crafts/woodwork/arsi-relief-carved-chair.jpg",
+                      "creator":  "Supplied by TIBEB project owner (Arsi Woodcraft Archive)",
+                      "license":  "Owner-supplied project media",
+                      "attributionRequired":  false,
+                      "attribution":  "TIBEB Owner-Supplied Wood Carving Archive (Arsi)",
+                      "licenseUrl":  "assets/LICENSES.txt",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-woodwork-guji-goblet",
+                      "fileName":  "guji-ceremonial-wooden-goblet.jpg",
+                      "resourcePath":  "/media/crafts/woodwork/guji-ceremonial-wooden-goblet.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Wood Carving",
+                      "categoryMatches":  [
+                                              "Wood Carving",
+                                              "Woodwork"
+                                          ],
+                      "regionMatches":  [
+                                            "Guji",
+                                            "Oromia"
+                                        ],
+                      "keywords":  [
+                                       "wood",
+                                       "carving",
+                                       "woodwork",
+                                       "guji",
+                                       "goblet",
+                                       "chalice",
+                                       "cup"
+                                   ],
+                      "description":  "Sculpted wooden ceremonial goblet featuring carved cradling hands and basketweave rim incisions from Guji",
+                      "sourceUrl":  "Local project media: /media/crafts/woodwork/guji-ceremonial-wooden-goblet.jpg",
+                      "creator":  "Supplied by TIBEB project owner (Guji Woodcraft Archive)",
+                      "license":  "Owner-supplied project media",
+                      "attributionRequired":  false,
+                      "attribution":  "TIBEB Owner-Supplied Wood Carving Archive (Guji)",
+                      "licenseUrl":  "assets/LICENSES.txt",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-woodwork-ilu-mukecha",
+                      "fileName":  "ilu-mukecha-mortar-pestle.jpg",
+                      "resourcePath":  "/media/crafts/woodwork/ilu-mukecha-mortar-pestle.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Wood Carving",
+                      "categoryMatches":  [
+                                              "Wood Carving",
+                                              "Woodwork"
+                                          ],
+                      "regionMatches":  [
+                                            "Ilu",
+                                            "Ilubabor",
+                                            "Oromia"
+                                        ],
+                      "keywords":  [
+                                       "wood",
+                                       "carving",
+                                       "woodwork",
+                                       "ilubabor",
+                                       "mukecha",
+                                       "mortar",
+                                       "pestle"
+                                   ],
+                      "description":  "Hand-turned wooden Mukecha mortar and Zenezena pestle with geometric burnt-rim trim from Ilubabor (Ilu)",
+                      "sourceUrl":  "Local project media: /media/crafts/woodwork/ilu-mukecha-mortar-pestle.jpg",
+                      "creator":  "Supplied by TIBEB project owner (Ilubabor Woodcraft Archive)",
+                      "license":  "Owner-supplied project media",
+                      "attributionRequired":  false,
+                      "attribution":  "TIBEB Owner-Supplied Wood Carving Archive (Ilu / Ilubabor)",
+                      "licenseUrl":  "assets/LICENSES.txt",
+                      "modifications":  "Original size (362x607) re-encoded cleanly for offline desktop archive"
+                  },
+                  {
                       "id":  "craft-leather-cases",
                       "fileName":  "ethiopian-leather-cases.jpg",
                       "resourcePath":  "/media/crafts/leather/ethiopian-leather-cases.jpg",
@@ -656,6 +2012,177 @@
                       "attribution":  "CC0 Public Domain (Metropolitan Museum of Art via Wikimedia Commons)",
                       "licenseUrl":  "https://creativecommons.org/publicdomain/zero/1.0/",
                       "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-painting-harar-domestic",
+                      "fileName":  "harar-domestic-basketry-painting.jpg",
+                      "resourcePath":  "/media/crafts/paintings/harar-domestic-basketry-painting.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Traditional Painting \u0026 Manuscripts",
+                      "categoryMatches":  [
+                                              "Traditional Painting \u0026 Manuscripts",
+                                              "Paintings",
+                                              "Painting"
+                                          ],
+                      "regionMatches":  [
+                                            "Harar",
+                                            "Harari"
+                                        ],
+                      "keywords":  [
+                                       "painting",
+                                       "canvas",
+                                       "harar",
+                                       "harari",
+                                       "domestic",
+                                       "scene",
+                                       "basketry"
+                                   ],
+                      "description":  "Warm figurative oil painting depicting Harari women crafting traditional coiled baskets inside a Gey Gar home",
+                      "sourceUrl":  "Local project media: /media/crafts/paintings/harar-domestic-basketry-painting.jpg",
+                      "creator":  "Supplied by TIBEB project owner (Harar Painting Archive)",
+                      "license":  "Owner-supplied project media",
+                      "attributionRequired":  false,
+                      "attribution":  "TIBEB Owner-Supplied Painting Archive (Harar)",
+                      "licenseUrl":  "assets/LICENSES.txt",
+                      "modifications":  "Downscaled cleanly (750x525 JPEG) for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-manuscript-adwa-folio",
+                      "fileName":  "adwa-geez-manuscript-folio.jpg",
+                      "resourcePath":  "/media/crafts/paintings/adwa-geez-manuscript-folio.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Traditional Painting \u0026 Manuscripts",
+                      "categoryMatches":  [
+                                              "Traditional Painting \u0026 Manuscripts",
+                                              "Manuscripts"
+                                          ],
+                      "regionMatches":  [
+                                            "Adwa",
+                                            "Tigray"
+                                        ],
+                      "keywords":  [
+                                       "manuscript",
+                                       "geez",
+                                       "adwa",
+                                       "tigray",
+                                       "calligraphy",
+                                       "chronicle",
+                                       "folio",
+                                       "seal"
+                                   ],
+                      "description":  "Historic Ethiopian Ge\u0027ez calligraphy manuscript folio with stamped seal and archival portrait study linked to Adwa chronicle heritage",
+                      "sourceUrl":  "Local project media: /media/crafts/paintings/adwa-geez-manuscript-folio.jpg",
+                      "creator":  "Supplied by TIBEB project owner (Adwa Manuscript Archive)",
+                      "license":  "Owner-supplied project media",
+                      "attributionRequired":  false,
+                      "attribution":  "TIBEB Owner-Supplied Manuscript Archive (Adwa)",
+                      "licenseUrl":  "assets/LICENSES.txt",
+                      "modifications":  "Downscaled to max 900px JPEG for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-painting-addis-portrait",
+                      "fileName":  "addis-heritage-monochrome-print.jpg",
+                      "resourcePath":  "/media/crafts/paintings/addis-heritage-monochrome-print.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Traditional Painting \u0026 Manuscripts",
+                      "categoryMatches":  [
+                                              "Traditional Painting \u0026 Manuscripts",
+                                              "Paintings",
+                                              "Painting"
+                                          ],
+                      "regionMatches":  [
+                                            "Addis Ababa",
+                                            "Addis",
+                                            "Shewa"
+                                        ],
+                      "keywords":  [
+                                       "painting",
+                                       "print",
+                                       "addis",
+                                       "ababa",
+                                       "portrait",
+                                       "study",
+                                       "archive"
+                                   ],
+                      "description":  "Monochrome archival Ethiopian community portrait print from Addis Ababa heritage collections",
+                      "sourceUrl":  "Local project media: /media/crafts/paintings/addis-heritage-monochrome-print.jpg",
+                      "creator":  "Supplied by TIBEB project owner (Addis Ababa Heritage Archive)",
+                      "license":  "Owner-supplied project media",
+                      "attributionRequired":  false,
+                      "attribution":  "TIBEB Owner-Supplied Heritage Archive (Addis Ababa)",
+                      "licenseUrl":  "assets/LICENSES.txt",
+                      "modifications":  "Original aspect (552x465) re-encoded cleanly for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-painting-lalibela-mural",
+                      "fileName":  "lalibela-rockchurch-mural-painting.jpg",
+                      "resourcePath":  "/media/crafts/paintings/lalibela-rockchurch-mural-painting.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Traditional Painting \u0026 Manuscripts",
+                      "categoryMatches":  [
+                                              "Traditional Painting \u0026 Manuscripts",
+                                              "Paintings",
+                                              "Painting"
+                                          ],
+                      "regionMatches":  [
+                                            "Lalibela",
+                                            "Amhara",
+                                            "Lasta"
+                                        ],
+                      "keywords":  [
+                                       "painting",
+                                       "mural",
+                                       "fresco",
+                                       "lalibela",
+                                       "church",
+                                       "rock"
+                                   ],
+                      "description":  "Lalibela rock-hewn sanctuary fresco study displaying circular haloed figures, harege knotwork ceiling ribs, and equestrian mural motifs",
+                      "sourceUrl":  "Local project media: /media/crafts/paintings/lalibela-rockchurch-mural-painting.jpg",
+                      "creator":  "Supplied by TIBEB project owner (Lalibela Mural Archive)",
+                      "license":  "Owner-supplied project media",
+                      "attributionRequired":  false,
+                      "attribution":  "TIBEB Owner-Supplied Painting Archive (Lalibela)",
+                      "licenseUrl":  "assets/LICENSES.txt",
+                      "modifications":  "Original aspect (400x593) re-encoded cleanly for offline desktop archive"
+                  },
+                  {
+                      "id":  "craft-painting-bishoftu-lake",
+                      "fileName":  "bishoftu-craterlake-canvas-painting.jpg",
+                      "resourcePath":  "/media/crafts/paintings/bishoftu-craterlake-canvas-painting.jpg",
+                      "mediaType":  "image/jpeg",
+                      "domain":  "CRAFT",
+                      "craftCategory":  "Traditional Painting \u0026 Manuscripts",
+                      "categoryMatches":  [
+                                              "Traditional Painting \u0026 Manuscripts",
+                                              "Paintings",
+                                              "Painting"
+                                          ],
+                      "regionMatches":  [
+                                            "Bishoftu",
+                                            "Debre Zeit",
+                                            "Oromia"
+                                        ],
+                      "keywords":  [
+                                       "painting",
+                                       "canvas",
+                                       "bishoftu",
+                                       "crater",
+                                       "lake",
+                                       "twilight"
+                                   ],
+                      "description":  "Ethiopian highland crater lake twilight oil painting depicting shoreline trees, water reflection, and artist studio scene in Bishoftu",
+                      "sourceUrl":  "Local project media: /media/crafts/paintings/bishoftu-craterlake-canvas-painting.jpg",
+                      "creator":  "Supplied by TIBEB project owner (Bishoftu Painting Archive)",
+                      "license":  "Owner-supplied project media",
+                      "attributionRequired":  false,
+                      "attribution":  "TIBEB Owner-Supplied Painting Archive (Bishoftu)",
+                      "licenseUrl":  "assets/LICENSES.txt",
+                      "modifications":  "Original aspect (385x740) re-encoded cleanly for offline desktop archive"
                   },
                   {
                       "id":  "craft-coffee-axum-jebena",
@@ -1073,6 +2600,82 @@
                       "attribution":  "TIBEB Owner-Supplied Cultural Heritage Film",
                       "licenseUrl":  "",
                       "modifications":  "Original owner-supplied MP4 reel (unmodified)"
+                  },
+                  {
+                      "id":  "video-woodwork-gamo",
+                      "fileName":  "gamo-wood-carving.mp4",
+                      "resourcePath":  "/videos/crafts/woodwork/gamo-wood-carving.mp4",
+                      "mediaType":  "video/mp4",
+                      "domain":  "VIDEO",
+                      "craftCategory":  "Wood Carving",
+                      "categoryMatches":  [
+                                              "Wood Carving",
+                                              "Woodwork"
+                                          ],
+                      "regionMatches":  [
+                                            "Gamo",
+                                            "South Ethiopia",
+                                            "Dorze",
+                                            "Arba Minch",
+                                            "Konso"
+                                        ],
+                      "keywords":  [
+                                       "wood",
+                                       "carving",
+                                       "woodwork",
+                                       "gamo",
+                                       "borkota",
+                                       "berchuma",
+                                       "mukecha",
+                                       "process",
+                                       "craft"
+                                   ],
+                      "description":  "Traditional wood carving craftsmanship process of the Gamo people in southern Ethiopia",
+                      "sourceUrl":  "Local project resource: /videos/crafts/woodwork/gamo-wood-carving.mp4",
+                      "creator":  "Supplied by TIBEB project owner (Gamo People Craft Documentation)",
+                      "license":  "Owner-supplied project media (see assets/LICENSES.txt)",
+                      "attributionRequired":  false,
+                      "attribution":  "TIBEB Owner-Supplied Craft Film — Gamo People",
+                      "licenseUrl":  "",
+                      "modifications":  "Original owner-supplied H.264/AAC MP4 video (unmodified)"
+                  },
+                  {
+                      "id":  "video-pottery-decorating",
+                      "fileName":  "pottery-decorating-clay.mp4",
+                      "resourcePath":  "/videos/crafts/pottery/pottery-decorating-clay.mp4",
+                      "mediaType":  "video/mp4",
+                      "domain":  "VIDEO",
+                      "craftCategory":  "Pottery",
+                      "categoryMatches":  [
+                                              "Pottery",
+                                              "Ceramics",
+                                              "Coffee"
+                                          ],
+                      "regionMatches":  [
+                                            "Sidama",
+                                            "Adigrat",
+                                            "Gojjam",
+                                            "Salale",
+                                            "Dorze",
+                                            "Ethiopia"
+                                        ],
+                      "keywords":  [
+                                       "pottery",
+                                       "clay",
+                                       "ceramic",
+                                       "decorating",
+                                       "burnishing",
+                                       "coiling",
+                                       "process"
+                                   ],
+                      "description":  "Traditional Ethiopian pottery clay shaping and geometric surface decorating process",
+                      "sourceUrl":  "Local project resource: /videos/crafts/pottery/pottery-decorating-clay.mp4",
+                      "creator":  "Supplied by TIBEB project owner (Ethiopian Pottery Craft Film)",
+                      "license":  "Owner-supplied project media (see assets/LICENSES.txt)",
+                      "attributionRequired":  false,
+                      "attribution":  "TIBEB Owner-Supplied Craft Film — Pottery Decorating",
+                      "licenseUrl":  "",
+                      "modifications":  "Original owner-supplied H.264/AAC MP4 pottery film (unmodified)"
                   }
               ]
 }

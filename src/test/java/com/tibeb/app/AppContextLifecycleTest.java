@@ -45,8 +45,17 @@ class AppContextLifecycleTest {
             assertNotNull(ctx.backupService());
         }
 
-        // Visual system & multi-resolution ICO export
+        // Visual system & multi-resolution official logo ICO export
         TibebTheme.install();
+        assertNotNull(AppContextLifecycleTest.class.getResource("/assets/tibeb-mark.png"),
+                "Missing bundled official mark /assets/tibeb-mark.png");
+        assertNotNull(AppContextLifecycleTest.class.getResource("/assets/tibeb-logo.png"),
+                "Missing bundled official full logo /assets/tibeb-logo.png");
+        BufferedImage officialMark64 = TibebBrandIcon.renderImage(64);
+        assertEquals(0, (officialMark64.getRGB(0, 0) >>> 24), "Official emblem must keep transparent outer corners");
+        int centerRgb = officialMark64.getRGB(32, 32);
+        assertTrue(((centerRgb >> 16) & 0xFF) > 150 && ((centerRgb >> 8) & 0xFF) > 120,
+                "Center of official TIBEB emblem must retain gold diamond motif");
         List<BufferedImage> icons = TibebBrandIcon.renderWindowIcons();
         assertEquals(4, icons.size());
         Path icoFile = tempDir.resolve("tibeb.ico");

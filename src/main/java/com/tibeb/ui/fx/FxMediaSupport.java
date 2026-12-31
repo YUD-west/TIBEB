@@ -269,23 +269,38 @@ public final class FxMediaSupport {
      * Opens an offline on-demand heritage film viewer dialog without blocking app startup or HomeScreen.
      */
     public static void openHeritageVideoDialog(Window owner, MediaCatalogService catalog) {
+        openCraftVideoDialog(owner, catalog, null);
+    }
+
+    /**
+     * Opens the offline craft-process film matching {@code categoryName} (such as Gamo wood carving
+     * for Wood Carving) or falls back to the general cultural heritage reel.
+     */
+    public static void openCraftVideoDialog(Window owner, MediaCatalogService catalog, String categoryName) {
         MediaAssetRecord videoRec = catalog != null
-                ? catalog.findHeritageVideo().orElse(null)
+                ? catalog.selectVideoForCategory(categoryName).orElse(null)
                 : null;
+        String videoResourcePath = videoRec != null
+                ? videoRec.resourcePath()
+                : "/videos/cultural-heritage/tibeb-bg-1080.mp4";
+        boolean craftSpecific = videoRec != null && !"video-heritage-background".equals(videoRec.id());
         Stage dialog = new Stage();
         if (owner != null) {
             dialog.initOwner(owner);
         }
+        TibebFxApp.applyWindowIcons(dialog);
         dialog.initModality(Modality.APPLICATION_MODAL);
-        dialog.setTitle("TIBEB — Offline Cultural Heritage Film");
+        dialog.setTitle(craftSpecific
+                ? "TIBEB — " + videoRec.craftCategory() + " Craft Film"
+                : "TIBEB — Offline Cultural Heritage Film");
 
         BorderPane root = new BorderPane();
         root.getStyleClass().add("tibeb-dialog-root");
         root.setPadding(new Insets(14));
 
         HBox header = FxTheme.screenHeader(
-                "የጥበብ ባህላዊ ፊልም",
-                "Ethiopian Cultural Heritage Film",
+                craftSpecific ? "የእጅ ጥበብ ሂደት ፊልም" : "የጥበብ ባህላዊ ፊልም",
+                craftSpecific ? videoRec.craftCategory() + " Craft Film" : "Ethiopian Cultural Heritage Film",
                 videoRec != null
                         ? videoRec.description() + " (" + videoRec.license() + ")"
                         : "Bundled offline heritage reel (/videos/cultural-heritage/tibeb-bg-1080.mp4)",
@@ -349,7 +364,7 @@ public final class FxMediaSupport {
         dialog.setMinWidth(580);
         dialog.setMinHeight(500);
 
-        CompletableFuture.supplyAsync(HomeVideoCatalog::resolvePrimaryVideoUri, FxAsyncRunner.executor())
+        CompletableFuture.supplyAsync(() -> HomeVideoCatalog.resolveVideoUri(videoResourcePath), FxAsyncRunner.executor())
                 .thenAccept(uriOpt -> Platform.runLater(() -> {
                     if (!dialog.isShowing()) {
                         return;

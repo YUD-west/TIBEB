@@ -210,7 +210,9 @@ public final class MediaCatalogService {
             boolean isPracticeAsset = item.domain() == MediaDomain.ARTISAN
                     || "craft-textiles-loom-01".equals(item.id())
                     || "craft-textiles-shemane".equals(item.id())
-                    || "craft-coffee-laketana".equals(item.id());
+                    || "craft-coffee-laketana".equals(item.id())
+                    || "craft-pottery-dorze-artisan".equals(item.id())
+                    || "craft-pottery-sidama-dist".equals(item.id());
             if (isPracticeAsset && matchesTextTokens(item, spec)) {
                 pool.add(item);
             }
@@ -277,7 +279,32 @@ public final class MediaCatalogService {
     }
 
     public Optional<MediaAssetRecord> findHeritageVideo() {
-        return listByDomain(MediaDomain.VIDEO).stream().findFirst();
+        List<MediaAssetRecord> videos = listByDomain(MediaDomain.VIDEO);
+        for (MediaAssetRecord v : videos) {
+            if ("video-heritage-background".equals(v.id())) {
+                return Optional.of(v);
+            }
+        }
+        return videos.stream().findFirst();
+    }
+
+    /**
+     * Selects a bundled offline craft-process film matching the specified category
+     * (for example, Gamo wood-carving film for Wood Carving), falling back to the primary heritage film.
+     */
+    public Optional<MediaAssetRecord> selectVideoForCategory(String categoryName) {
+        String normCat = normalize(categoryName);
+        if (!normCat.isEmpty()) {
+            List<MediaAssetRecord> videos = listByDomain(MediaDomain.VIDEO);
+            for (MediaAssetRecord v : videos) {
+                if (!"video-heritage-background".equals(v.id())
+                        && (hasExactMatch(v.categoryMatches(), normCat)
+                        || normalize(v.craftCategory()).equals(normCat))) {
+                    return Optional.of(v);
+                }
+            }
+        }
+        return findHeritageVideo();
     }
 
     private static List<MediaAssetRecord> matchExplicitKeywords(List<MediaAssetRecord> craftItems, String text) {

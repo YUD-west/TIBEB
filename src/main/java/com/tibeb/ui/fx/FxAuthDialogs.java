@@ -119,10 +119,13 @@ public final class FxAuthDialogs {
             if (owner != null) {
                 initOwner(owner);
             }
+            TibebFxApp.applyWindowIcons(this);
             setResizable(false);
 
             Label eyebrow = new Label(geezEyebrow);
             eyebrow.getStyleClass().add("tibeb-geez-eyebrow");
+            HBox eyebrowRow = new HBox(8, TibebVectorArt.brandMark(24), eyebrow);
+            eyebrowRow.setAlignment(Pos.CENTER_LEFT);
 
             Label titleLbl = new Label(heading);
             titleLbl.getStyleClass().add("tibeb-title");
@@ -142,7 +145,7 @@ public final class FxAuthDialogs {
             root.setMaxWidth(556);
             root.setStyle("-fx-background-color: #FFFDF9; -fx-border-color: #E2D4BE; -fx-border-width: 1px;");
 
-            VBox inner = new VBox(12, eyebrow, titleLbl, subLbl, errorBannerHost, formCardBody);
+            VBox inner = new VBox(12, eyebrowRow, titleLbl, subLbl, errorBannerHost, formCardBody);
             inner.setPadding(new Insets(18, 22, 20, 22));
             inner.setMaxWidth(554);
             root.getChildren().addAll(TibebVectorArt.tibebBorder(8), inner);

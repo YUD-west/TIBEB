@@ -20,6 +20,8 @@ public final class HomeVideoCatalog {
 
     private static final String[] RESOURCE_FOLDERS = {
             "cultural-heritage",
+            "crafts/woodwork",
+            "crafts/pottery",
             "landscapes",
             "artisans",
             "national-identity"
@@ -29,6 +31,26 @@ public final class HomeVideoCatalog {
     private static final String FALLBACK_720 = "/videos/cultural-heritage/tibeb-bg-720.mp4";
 
     private HomeVideoCatalog() {
+    }
+
+    public static Optional<String> resolveVideoUri(String resourcePath) {
+        if (resourcePath == null || resourcePath.isBlank()) {
+            return resolvePrimaryVideoUri();
+        }
+        String clean = resourcePath.trim();
+        if (!clean.startsWith("/videos/") || clean.contains("..") || clean.contains("\\")
+                || !isSupportedVideoFileName(clean)) {
+            return Optional.empty();
+        }
+        String relUnderVideos = clean.substring("/videos/".length());
+        for (Path root : List.of(Path.of("src", "main", "resources", "videos"), Path.of("videos"))) {
+            Path localCandidate = root.resolve(relUnderVideos);
+            if (Files.isRegularFile(localCandidate)) {
+                return Optional.of(localCandidate.toUri().toASCIIString());
+            }
+        }
+        String fileName = Path.of(relUnderVideos).getFileName().toString();
+        return extractClasspathVideo(clean, fileName).map(p -> p.toUri().toASCIIString());
     }
 
     public static Optional<String> resolvePrimaryVideoUri() {

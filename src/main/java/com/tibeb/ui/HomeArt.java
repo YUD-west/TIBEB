@@ -4,6 +4,7 @@ import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.geom.Path2D;
+import java.awt.image.BufferedImage;
 
 /**
  * Vector Java 2D artwork for the landing header emblem, woven diamond trim, and flag stripe.
@@ -47,19 +48,11 @@ final class HomeArt {
     }
 
     static void paintMark(Graphics2D g0, double x, double y, double size) {
+        int pxSize = Math.max(16, (int) Math.round(size));
+        BufferedImage logo = TibebBrandIcon.renderImage(pxSize);
         Graphics2D g = (Graphics2D) g0.create();
         HomeFonts.aa(g);
-        g.translate(x, y);
-        double k = size / 48.0;
-        g.scale(k, k);
-        g.setStroke(new BasicStroke(1.7f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_ROUND));
-        g.setColor(new Color(0x14, 0x35, 0x28));
-        g.fill(diamond(24, 24, 21));
-        g.setColor(TibebTheme.HERITAGE_GOLD);
-        g.draw(diamond(24, 24, 21));
-        g.draw(diamond(24, 24, 13));
-        g.setColor(GOLD_HI);
-        g.fill(diamond(24, 24, 7));
+        g.drawImage(logo, (int) Math.round(x), (int) Math.round(y), pxSize, pxSize, null);
         g.dispose();
     }
 

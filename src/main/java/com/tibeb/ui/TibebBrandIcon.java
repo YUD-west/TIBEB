@@ -2,7 +2,6 @@ package com.tibeb.ui;
 
 import javax.imageio.ImageIO;
 import java.awt.BasicStroke;
-import java.awt.Color;
 import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Graphics2D;
@@ -11,6 +10,7 @@ import java.awt.geom.Path2D;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.file.Files;
@@ -19,15 +19,86 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Pure Java 2D geometric TIBEB emblem renderer and Windows .ico generator.
- * Uses only original geometric motifs in Forest Green, Heritage Gold, and Ivory.
+ * Official TIBEB brand emblem renderer and Windows .ico generator.
+ * Renders the bundled official emblem (/assets/tibeb-mark.png) with progressive
+ * high-quality downscaling and falls back to pure Java 2D vector geometry if absent.
  */
 public final class TibebBrandIcon {
+
+    private static final String OFFICIAL_MARK_RESOURCE = "/assets/tibeb-mark.png";
+    private static volatile BufferedImage cachedMark;
+    private static volatile boolean markLookupDone;
 
     private TibebBrandIcon() {
     }
 
+    private static BufferedImage loadOfficialMark() {
+        if (!markLookupDone) {
+            synchronized (TibebBrandIcon.class) {
+                if (!markLookupDone) {
+                    try (InputStream in = TibebBrandIcon.class.getResourceAsStream(OFFICIAL_MARK_RESOURCE)) {
+                        if (in != null) {
+                            cachedMark = ImageIO.read(in);
+                        }
+                    } catch (IOException ignored) {
+                        cachedMark = null;
+                    } finally {
+                        markLookupDone = true;
+                    }
+                }
+            }
+        }
+        return cachedMark;
+    }
+
     public static BufferedImage renderImage(int size) {
+        int target = Math.max(8, size);
+        BufferedImage source = loadOfficialMark();
+        if (source != null) {
+            return scaleProgressive(source, target);
+        }
+        return renderFallbackImage(target);
+    }
+
+    private static BufferedImage scaleProgressive(BufferedImage src, int target) {
+        int w = src.getWidth();
+        int h = src.getHeight();
+        if (w == target && h == target && src.getType() == BufferedImage.TYPE_INT_ARGB) {
+            return src;
+        }
+        BufferedImage current = src;
+        while (w / 2 >= target && h / 2 >= target) {
+            w = Math.max(target, w / 2);
+            h = Math.max(target, h / 2);
+            BufferedImage step = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+            Graphics2D g = step.createGraphics();
+            try {
+                g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+                g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+                g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g.drawImage(current, 0, 0, w, h, null);
+            } finally {
+                g.dispose();
+            }
+            current = step;
+        }
+        if (current.getWidth() == target && current.getHeight() == target && current.getType() == BufferedImage.TYPE_INT_ARGB) {
+            return current;
+        }
+        BufferedImage out = new BufferedImage(target, target, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g = out.createGraphics();
+        try {
+            g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+            g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+            g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            g.drawImage(current, 0, 0, target, target, null);
+        } finally {
+            g.dispose();
+        }
+        return out;
+    }
+
+    private static BufferedImage renderFallbackImage(int size) {
         BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
         Graphics2D g = img.createGraphics();
         try {

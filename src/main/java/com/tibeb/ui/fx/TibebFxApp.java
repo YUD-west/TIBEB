@@ -97,7 +97,10 @@ public final class TibebFxApp extends Application {
         FxFonts.ensureLoaded();
     }
 
-    private static void applyWindowIcons(Stage stage) {
+    public static void applyWindowIcons(Stage stage) {
+        if (stage == null || !stage.getIcons().isEmpty()) {
+            return;
+        }
         try {
             List<BufferedImage> icons = TibebBrandIcon.renderWindowIcons();
             for (BufferedImage bi : icons) {

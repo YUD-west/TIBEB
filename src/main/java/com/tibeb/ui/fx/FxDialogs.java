@@ -181,6 +181,7 @@ public final class FxDialogs {
         if (owner != null) {
             dialog.initOwner(owner);
         }
+        TibebFxApp.applyWindowIcons(dialog);
         dialog.setResizable(false);
         return dialog;
     }

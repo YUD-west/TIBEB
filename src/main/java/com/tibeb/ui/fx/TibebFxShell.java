@@ -151,7 +151,7 @@ public final class TibebFxShell extends StackPane {
         word.getStyleClass().add("tibeb-brand-word");
         Label geez = new Label("ጥበብ");
         geez.getStyleClass().add("tibeb-brand-geez");
-        brandBox.getChildren().addAll(TibebVectorArt.brandEmblem(32), word, geez);
+        brandBox.getChildren().addAll(TibebVectorArt.brandMark(34), word, geez);
         brandBox.setOnMouseClicked(e -> navigate(FxRoute.HOME));
 
         // Top nav tabs: Home, Catalogue, Story Access + Admin Manage dropdown (visible when signed in)

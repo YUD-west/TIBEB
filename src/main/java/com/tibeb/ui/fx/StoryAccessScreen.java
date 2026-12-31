@@ -189,8 +189,10 @@ public final class StoryAccessScreen extends BorderPane implements FxView {
         lookupSkuButton.setOnAction(e -> lookupBySku(productSkuField.getText()));
         productSkuField.setOnAction(e -> lookupBySku(productSkuField.getText()));
         clearButton.setOnAction(e -> resetView());
-        watchFilmButton.setOnAction(e -> FxMediaSupport.openHeritageVideoDialog(
-                FxAdminUi.windowOf(this), MediaCatalogService.bundled()));
+        watchFilmButton.setOnAction(e -> FxMediaSupport.openCraftVideoDialog(
+                FxAdminUi.windowOf(this),
+                MediaCatalogService.bundled(),
+                lastResult.map(v -> v.craftCategory().getName()).orElse(null)));
         nextPhotoButton.setOnAction(e -> {
             FxMediaSupport.advanceRotationEpoch();
             if (lastResult.isPresent()) {
@@ -268,6 +270,7 @@ public final class StoryAccessScreen extends BorderPane implements FxView {
                 "Enter a Passport code or SKU above to inspect craft origin and artisan stories.", 11.5,
                 javafx.scene.paint.Color.web("#F6EBD7"), false, false, true);
         artBadgeRow.getChildren().setAll(FxTheme.statusBadge("READY"));
+        watchFilmButton.setText("Watch Heritage Film");
 
         detailContent.getChildren().setAll(emptyHintBox(
                 "Verify a craft story offline",
@@ -338,6 +341,12 @@ public final class StoryAccessScreen extends BorderPane implements FxView {
         artBadgeRow.getChildren().setAll(
                 FxTheme.statusBadge(p.getStatus().name()),
                 FxTheme.statusBadge(di != null ? di.getStatus().name() : "UNISSUED"));
+        Optional<MediaAssetRecord> matchedFilm = mediaCatalog.selectVideoForCategory(c.getName());
+        boolean hasDedicatedCraftFilm = matchedFilm.isPresent()
+                && !"video-heritage-background".equals(matchedFilm.get().id());
+        watchFilmButton.setText(hasDedicatedCraftFilm
+                ? "Watch " + c.getName() + " Film"
+                : "Watch Heritage Film");
 
         // Populate complete structured narrative sections on right
         detailContent.getChildren().clear();

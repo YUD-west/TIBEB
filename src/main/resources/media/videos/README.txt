@@ -1,8 +1,10 @@
 TIBEB Offline Craft Video Directory
 ===================================
 
-The bundled offline cultural-heritage film resides at:
-  /videos/cultural-heritage/tibeb-bg-1080.mp4 (1920x1080 H.264/AVC MP4, ~13.7 MB)
+The bundled offline cultural-heritage and craft videos reside at:
+  - /videos/cultural-heritage/tibeb-bg-1080.mp4 (1920x1080 H.264/AVC MP4, ~13.7 MB)
+  - /videos/crafts/woodwork/gamo-wood-carving.mp4 (Gamo People traditional wood carving H.264/AVC + AAC MP4, ~8.2 MB)
+  - /videos/crafts/pottery/pottery-decorating-clay.mp4 (Ethiopian pottery decorating clay H.264/AVC + AAC MP4, ~13.9 MB)
 
 Architectural notes:
 1. Application startup and HomeScreen intentionally keep zero automatic video decoding to guarantee sub-second cold boot and low memory consumption.
